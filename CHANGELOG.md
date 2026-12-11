@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 - `scripts/gen-themes.mjs` now reads the canonical version from `SKILL.md` frontmatter instead of a hardcoded `v4.0.0`, so regenerating the theme CSS no longer regresses the generated file headers.
+- Removed a duplicated `FieldEnvelope` helper introduced by merging the parallel v3.6.0 line, and corrected a stale `5-canvas/8-accent` reference in the Section 9 form policy to the current 12-canvas/12-accent engine.
 
 ## [4.2.0] - 2026-12-05
 

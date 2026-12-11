@@ -250,7 +250,7 @@ When designing, reviewing, or refactoring UI/UX, verify patterns against the 5 e
 
 ## 9. STRICT COMPONENTIZED FORM POLICY (Zero Raw Native Forms & Unified Consistency)
 
-Agents are **STRICTLY PROHIBITED** from using unstyled raw native browser/OS form widgets anywhere in an interface. Every single form field MUST use a dedicated `r-ui` Form Component so height, border radius, focus rings, validation states, keyboard navigation, and 5-canvas/8-accent theming stay 100% consistent.
+Agents are **STRICTLY PROHIBITED** from using unstyled raw native browser/OS form widgets anywhere in an interface. Every single form field MUST use a dedicated `r-ui` Form Component so height, border radius, focus rings, validation states, keyboard navigation, and 12-canvas/12-accent theming stay 100% consistent.
 
 ### Banned Raw Native Controls & Mandatory `r-ui` Component Replacements
 1. **Dropdown & Selection**: `<select>` / `<option>` are **STRICTLY BANNED** (OS Win32/Cocoa popups break dark themes and lack search/chips).
