@@ -1,5 +1,5 @@
 /**
- * r-ui Core Icon Set (v4.6.6)
+ * r-ui Core Icon Set (v4.6.7)
  * 38 bespoke glyphs on the 24x24 optical grid, 1.5px stroke, currentColor only.
  * No third-party icon package, no sprite sheet, no runtime fetch: import the
  * single icon a surface needs and let the theme carry the colour.

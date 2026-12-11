@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.6)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.7)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.
@@ -1339,6 +1339,8 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
 
 ## 15. Single-Screen Viewport-Fit Cockpit Layout
 Strict 100dvh zero-page-scroll architecture with independent bounded scroll zones.
+
+> **Showcase mapping:** the interactive showcase implements this same anatomy in its Card 0 demo with demo-scoped names — `.r-ui-cockpit-demo` (viewport), `.r-ui-cockpit-demo-header`, `.r-ui-cockpit-body` (workspace), `.r-ui-cockpit-demo-sidebar`, `.r-ui-cockpit-demo-main`, `.r-ui-cockpit-scroll-pane` (bounded pane). The unprefixed names below are the consumer-facing shell pattern; anatomy and behavior are identical.
 
 ```css
 /* Root Cockpit Framework */

@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.6)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.7)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -3079,7 +3079,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.6.6)
+   EXTENDED COMPONENT SUITE (v4.6.7)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3626,7 +3626,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.6.6)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.6.7)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.
@@ -3652,7 +3652,7 @@ export function AreaChart({
   width = 560,
   height = 180,
   showGrid = true,
-  label = 'Area chart',
+  label,
   unstyled = false,
   className = '',
 }: {
@@ -3667,6 +3667,12 @@ export function AreaChart({
 }) {
   const flat = series.flatMap((entry) => entry.values);
   const { min, max } = rUiChartRange(flat);
+  const computedLabel = label ?? `Area chart: ${series
+    .map((entry) => {
+      const last = entry.values[entry.values.length - 1] ?? 0;
+      return `${entry.label} (min ${Math.min(...entry.values, last)}, max ${Math.max(...entry.values, last)}, latest ${last})`;
+    })
+    .join('; ')}`;
   const pad = 10;
   const innerHeight = Math.max(1, height - pad * 2);
   const point = (value: number, index: number, count: number): [number, number] => {
@@ -3677,7 +3683,7 @@ export function AreaChart({
 
   return (
     <figure className={unstyled ? className : `r-ui-chart ${className}`}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} preserveAspectRatio="none" className={unstyled ? '' : 'r-ui-chart__canvas'}>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={computedLabel} preserveAspectRatio="none" className={unstyled ? '' : 'r-ui-chart__canvas'}>
         {showGrid &&
           [0, 0.25, 0.5, 0.75, 1].map((ratio) => (
             <line
@@ -3725,7 +3731,7 @@ export function BarChart({
   bars,
   width = 560,
   height = 180,
-  label = 'Bar chart',
+  label,
   tone = 'accent',
   unstyled = false,
   className = '',
@@ -3742,9 +3748,11 @@ export function BarChart({
   const gap = 8;
   const barWidth = bars.length > 0 ? Math.max(2, (width - gap * (bars.length - 1)) / bars.length) : width;
 
+  const computedLabel = label ?? `Bar chart: ${bars.map((bar) => `${bar.label} ${bar.value}`).join('; ')}`;
+
   return (
     <figure className={unstyled ? className : `r-ui-chart ${className}`}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} preserveAspectRatio="none" className={unstyled ? '' : 'r-ui-chart__canvas'}>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={computedLabel} preserveAspectRatio="none" className={unstyled ? '' : 'r-ui-chart__canvas'}>
         {bars.map((bar, index) => {
           const barHeight = Math.max(1, (bar.value / max) * height);
           return (
@@ -3773,7 +3781,7 @@ export function DonutChart({
   segments,
   size = 168,
   thickness = 16,
-  label = 'Donut chart',
+  label,
   centerValue,
   centerLabel,
   unstyled = false,
@@ -3793,9 +3801,13 @@ export function DonutChart({
   const circumference = 2 * Math.PI * radius;
   let offset = 0;
 
+  const computedLabel = label ?? `Donut chart: ${segments
+    .map((segment) => `${segment.label} ${Math.round((Math.max(0, segment.value) / total) * 100)}%`)
+    .join('; ')}`;
+
   return (
-    <figure className={unstyled ? className : `r-ui-chart ${className}`} aria-label={label} role="group">
-      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} role="img" aria-label={label}>
+    <figure className={unstyled ? className : `r-ui-chart ${className}`}>
+      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} role="img" aria-label={computedLabel}>
         <circle cx={size / 2} cy={size / 2} r={radius} fill="none" strokeWidth={thickness} className={unstyled ? '' : 'r-ui-chart__track'} />
         {segments.map((segment) => {
           const length = (Math.max(0, segment.value) / total) * circumference;
@@ -3872,7 +3884,7 @@ export function Gauge({
   const path = `M ${centerX - radius} ${centerY} A ${radius} ${radius} 0 0 1 ${centerX + radius} ${centerY}`;
 
   return (
-    <figure className={unstyled ? className : `r-ui-chart ${className}`} aria-label={label} role="group">
+    <figure className={unstyled ? className : `r-ui-chart ${className}`}>
       <svg viewBox={`0 0 ${size} ${size / 2 + thickness}`} width={size} height={size / 2 + thickness} role="img" aria-label={label ?? `Gauge at ${Math.round(ratio * 100)} percent`}>
         <path d={path} fill="none" strokeWidth={thickness} strokeLinecap="round" className={unstyled ? '' : 'r-ui-chart__track'} />
         <path

@@ -566,6 +566,27 @@ await page.keyboard.press('Enter');
 await new Promise((r) => setTimeout(r, 250));
 check('DateTimePicker: Enter on day 15 sets date, preserves time', (await text('#dateTimeValue')) === '2026-12-15 09:00', await text('#dateTimeValue'));
 
+// ---------- Charts accessible data labels ----------
+const chartLabels = await page.evaluate(() => {
+  const svgLabel = (id) => document.querySelector(`#${id} svg[role="img"]`)?.getAttribute('aria-label') || '';
+  const figureLabel = (id) => document.querySelector(`#${id} figure`)?.getAttribute('aria-label');
+  return {
+    area: svgLabel('chartArea'),
+    bars: svgLabel('chartBars'),
+    donut: svgLabel('chartDonut'),
+    donutFigure: figureLabel('chartDonut'),
+    gauge: svgLabel('chartGauge'),
+    gaugeFigure: figureLabel('chartGauge'),
+    spark: svgLabel('chartSpark'),
+  };
+});
+check('AreaChart: default aria-label summarizes series values', chartLabels.area.includes('Requests (min 820, max 1240, latest 1240)'), chartLabels.area);
+check('BarChart: default aria-label lists bar values', chartLabels.bars.includes('Mon 42') && chartLabels.bars.includes('Tue 58'), chartLabels.bars);
+check('DonutChart: default aria-label lists segment percentages', chartLabels.donut.includes('API 68%') && chartLabels.donut.includes('Webhooks 22%'), chartLabels.donut);
+check('DonutChart: figure carries no duplicate aria-label', chartLabels.donutFigure === null, String(chartLabels.donutFigure));
+check('Gauge: explicit label wins over computed percent', chartLabels.gauge === 'Monthly API quota' && chartLabels.gaugeFigure === null, chartLabels.gauge);
+check('Sparkline: explicit label applied', chartLabels.spark === 'Latency trend', chartLabels.spark);
+
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);
 await browser.close();

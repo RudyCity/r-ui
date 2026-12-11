@@ -9,6 +9,8 @@ import { createRoot } from 'react-dom/client';
 import {
   Accordion,
   Alert,
+  AreaChart,
+  BarChart,
   Breadcrumb,
   CheckboxCardGroup,
   CheckboxGroup,
@@ -21,11 +23,13 @@ import {
   DateRangePicker,
   DateTimePicker,
   DestructiveConfirmDialog,
+  DonutChart,
   Drawer,
   DropdownMenu,
   Dropzone,
   DualRangeSlider,
   FadeRail,
+  Gauge,
   InputWithSelect,
   JsonViewer,
   KeyValueListInput,
@@ -41,6 +45,7 @@ import {
   SegmentedControl,
   Select,
   SliderField,
+  Sparkline,
   Stepper,
   SwitchField,
   Tabs,
@@ -586,6 +591,45 @@ function App() {
         <h2>DateTimePicker</h2>
         <DateTimePicker label="Maintenance window" value={dateTimeValue} onChange={setDateTimeValue} />
         <div id="dateTimeValue">{dateTimeValue.date} {dateTimeValue.time}</div>
+      </section>
+
+      <section id="fixture-charts">
+        <h2>Charts (AT labels)</h2>
+        <div id="chartArea">
+          <AreaChart
+            series={[{ label: 'Requests', values: [820, 940, 1240] }]}
+            labels={['00:00', '12:00', '18:00']}
+            width={320}
+            height={120}
+          />
+        </div>
+        <div id="chartBars">
+          <BarChart
+            bars={[
+              { label: 'Mon', value: 42 },
+              { label: 'Tue', value: 58 },
+            ]}
+            width={320}
+            height={120}
+          />
+        </div>
+        <div id="chartDonut">
+          <DonutChart
+            segments={[
+              { label: 'API', value: 68 },
+              { label: 'Webhooks', value: 22 },
+              { label: 'Batch', value: 10 },
+            ]}
+            centerValue="68%"
+            centerLabel="API"
+          />
+        </div>
+        <div id="chartGauge">
+          <Gauge value={72} label="Monthly API quota" />
+        </div>
+        <div id="chartSpark">
+          <Sparkline data={[1, 5, 3]} label="Latency trend" />
+        </div>
       </section>
     </main>
     </ToastProvider>

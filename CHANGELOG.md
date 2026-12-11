@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.7] - 2026-12-11
+
+### Added
+- React runtime audit coverage extended from 69 to 75 assertions: chart accessible data labels for `AreaChart` (series min/max/latest summary), `BarChart` (per-bar values), `DonutChart` (segment percentages, no duplicate figure label), `Gauge` (explicit label wins), and `Sparkline` (explicit label).
+
+### Fixed
+- Chart components now expose their data to assistive tech by default: `AreaChart`, `BarChart`, and `DonutChart` compute a data-summary `aria-label` (values/percentages per series, bar, and segment) when no `label` prop is passed, instead of the generic "Area chart"/"Bar chart"/"Donut chart" names that conveyed no data. `DonutChart` and `Gauge` no longer duplicate the same accessible name on both `<figure role="group">` and the inner `role="img"` SVG.
+- Showcase tooltip CSS now reveals on `:focus-within` as well as `:hover` (the spec CSS already had both; the showcase copy had drifted to hover-only).
+- Component-spec cockpit section now documents the mapping to the showcase demo's scoped class names (`.r-ui-cockpit-demo`, `-demo-header`, `-demo-sidebar`, `-demo-main`, scroll pane), which implement the same anatomy.
+
 ## [4.6.6] - 2026-12-11
 
 ### Added
