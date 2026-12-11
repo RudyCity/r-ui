@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-11
+
+### Added
+- Showcase Card 13: `SearchableSelect` demo with in-popover search filtering (distinct from the plain Card 2 select), a structured form-page demo grouping `FormSection` + `FormGrid` + `TextField` fields with a `FormErrorSummary` validation state and equal-height `FormActions` (valid submit pushes a real `ToastItem` through the Card 6 `ToastStack`), a pausable `Spinner` loading demo, and honest cross-references to the already-live `DropdownMenu`, `FadeRail`, `InputWithSelect`, `ColorSwatchPicker`, and `CopyButton` demos in earlier cards. Showcase coverage is now 70/70 exported components by name.
+- Showcase Card 14: framework-adapter examples with accurate props — React (`StatCard`/`AreaChart` with a working `CopyButton` snippet copier), Vue 3 SFC, Svelte 5 runes, Ink terminal row, and Tailwind CSS v4 `@theme` token mapping — pointing at the full guide in `references/r-ui-framework-adapters.md`.
+
 ## [4.4.0] - 2026-12-11
 
 ### Added
