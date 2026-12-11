@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.7.6] - 2026-12-11
+
+### Added
+- Axe-core structural audit inside the React fixture (wcag2a/wcag2aa, excluding color-contrast/target-size which are gated by the token generator + Lighthouse): zero violations required across every mounted component. Bootstrap installs `axe-core` into the fixture.
+- Component-spec contract-types reference (§24) listing all 27 exported `RUi*` types grouped by concern — previously 23 types were mentioned nowhere in the docs.
+- React runtime audit coverage now totals 92 assertions with the final untested exports: `CopyButton`, `EmptyState`, `FieldGroup`, `Form` composition, `ProgressBar`, `Spinner`, `Textarea`, and direct `ToastItem`/`ToastStack` rendering. All 69 exported components are now mounted and exercised.
+
+### Fixed
+- Combobox-family triggers (`Select`, `SearchableSelect`, `MultiSelect`, `Combobox`, `InputWithSelect`) now carry a computed `aria-label` (field label + current value/placeholder) and an id linked to their `<label>`: axe showed name-from-content is not a valid naming source for `role="combobox"`, so these triggers previously had no accessible name at all.
+- `JsonViewer` branch toggles carry `aria-label` ("Expand/Collapse <label>") instead of icon-only unnamed buttons.
+- `SliderField` input is associated with its visible label via `htmlFor`/`id` (with an `aria-label` fallback when no label is given); previously the label was a sibling `<div>` and the range had no accessible name.
+- `ProgressBar` exposes its name to assistive tech via `aria-labelledby` pointing at the visible label (or a computed `Progress: N%` aria-label when unlabeled); previously `role="progressbar"` was unnamed.
+- Showcase tooltip CSS now also reveals on `:focus-within` (matching the spec), so keyboard focus on the trigger shows it.
+
 ## [4.7.5] - 2026-12-11
 
 ### Added

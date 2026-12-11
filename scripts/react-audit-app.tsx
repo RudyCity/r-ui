@@ -293,6 +293,11 @@ function App() {
             { id: 'access', label: 'Access' },
           ]}
         />
+        <div role="tabpanel" id={`r-ui-tab-panel-${tabValue}`} aria-labelledby={`r-ui-tab-${tabValue}`}>
+          {tabValue === 'overview' && <p>Gateway overview content</p>}
+          {tabValue === 'telemetry' && <p>Telemetry streams content</p>}
+          {tabValue === 'access' && <p>Access grants content</p>}
+        </div>
         <div id="tabValue">{tabValue}</div>
       </section>
 

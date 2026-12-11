@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.7.5)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.7.6)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -327,6 +327,8 @@ interface SelectContextValue {
   optionValues: string[];
   registerOption: (val: string, register: boolean) => void;
   baseId: string;
+  id: string;
+  label?: string;
 }
 const SelectContext = createContext<SelectContextValue>({
   value: '',
@@ -338,10 +340,13 @@ const SelectContext = createContext<SelectContextValue>({
   setActiveValue: () => {},
   optionValues: [],
   registerOption: () => {},
-  baseId: 'r-ui-select'
+  baseId: 'r-ui-select',
+  id: '',
+  label: undefined
 });
 
 export interface SelectProps {
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -355,6 +360,7 @@ export interface SelectProps {
 }
 
 export function Select({
+  id,
   value,
   onChange,
   label,
@@ -366,6 +372,7 @@ export function Select({
   children
 }: SelectProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const resolvedId = id ?? useId().replace(/:/g, '');
   const [activeValue, setActiveValue] = useState(value);
   const [optionValues, setOptionValues] = useState<string[]>([]);
   const baseId = useId().replace(/:/g, '');
@@ -382,8 +389,8 @@ export function Select({
   }, []);
 
   return (
-    <FieldEnvelope label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
-      <SelectContext.Provider value={{ value, onChange, isOpen, setIsOpen, unstyled, activeValue, setActiveValue, optionValues, registerOption, baseId }}>
+    <FieldEnvelope id={resolvedId} label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
+      <SelectContext.Provider value={{ value, onChange, isOpen, setIsOpen, unstyled, activeValue, setActiveValue, optionValues, registerOption, baseId, id: resolvedId, label }}>
         <div
           className={unstyled ? className : `r-ui-custom-select ${isOpen ? 'is-open' : ''}`}
           onBlur={(e) => {
@@ -408,14 +415,18 @@ Select.Trigger = function SelectTrigger({
   className?: string;
   children?: React.ReactNode;
 }) {
-  const { value, onChange, isOpen, setIsOpen, unstyled, activeValue, setActiveValue, optionValues, baseId } = useContext(SelectContext);
+  const { value, onChange, isOpen, setIsOpen, unstyled, activeValue, setActiveValue, optionValues, baseId, id: triggerId, label: selectLabel } = useContext(SelectContext);
+  const displayText = typeof children === 'string' || typeof children === 'number' ? String(children) : (value || placeholder);
+  const triggerAriaLabel = selectLabel ? `${selectLabel}: ${displayText}` : displayText;
 
   return (
     <button
+      id={triggerId}
       type="button"
       role="combobox"
       aria-expanded={isOpen}
       aria-haspopup="listbox"
+      aria-label={triggerAriaLabel}
       aria-activedescendant={isOpen && activeValue ? `${baseId}-opt-${activeValue}` : undefined}
       className={unstyled ? className : `r-ui-select-trigger ${className}`}
       onClick={() => setIsOpen(!isOpen)}
@@ -1055,6 +1066,7 @@ export function NumberStepper({
 
 /* 8.3 Searchable MultiSelect with Removable Chips */
 export interface MultiSelectProps {
+  id?: string;
   options: RUiSelectOption[];
   selectedValues: string[];
   onChange: (values: string[]) => void;
@@ -1069,6 +1081,7 @@ export interface MultiSelectProps {
 }
 
 export function MultiSelect({
+  id,
   options,
   selectedValues,
   onChange,
@@ -1087,6 +1100,7 @@ export function MultiSelect({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const listboxId = useId();
+  const resolvedId = id ?? useId().replace(/:/g, '');
 
   const toggle = (val: string) => {
     onChange(
@@ -1137,8 +1151,13 @@ export function MultiSelect({
     }
   };
 
+  const selectedLabelsText = selectedValues
+    .map((val) => options.find((o) => o.value === val)?.label || val)
+    .join(', ');
+  const triggerLabelText = selectedLabelsText || placeholder;
+
   return (
-    <FieldEnvelope label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
+    <FieldEnvelope id={resolvedId} label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
     <div
       className={unstyled ? className : `r-ui-multi-select ${isOpen ? 'is-open' : ''}`}
       onBlur={(e) => {
@@ -1147,10 +1166,12 @@ export function MultiSelect({
     >
       <button
         ref={triggerRef}
+        id={resolvedId}
         type="button"
         role="combobox"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
+        aria-label={label ? `${label}: ${triggerLabelText}` : triggerLabelText}
         aria-controls={listboxId}
         aria-activedescendant={isOpen && searchable === false && filtered[activeIndex] ? `${listboxId}-opt-${filtered[activeIndex].value}` : undefined}
         className={unstyled ? '' : 'r-ui-multi-trigger'}
@@ -1840,6 +1861,7 @@ export function InputWithSelect({
         aria-haspopup="listbox"
         aria-controls={listboxId}
         aria-activedescendant={open && activeValue ? `${listboxId}-opt-${activeValue}` : undefined}
+        aria-label={label ? `${label}: ${currentOpt ? currentOpt.label : value.selected}` : (currentOpt ? currentOpt.label : value.selected)}
         className={unstyled ? '' : 'r-ui-select-trigger'}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onTriggerKeyDown}
@@ -1932,6 +1954,7 @@ export function SearchableSelect({
   const [activeIndex, setActiveIndex] = useState(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const listboxId = useId();
+  const resolvedId = id ?? useId().replace(/:/g, '');
   const active = options.find((o) => o.value === value);
   const filtered = options.filter((o) => o.label.toLowerCase().includes(query.trim().toLowerCase()));
 
@@ -1953,7 +1976,7 @@ export function SearchableSelect({
   return (
     <div className={unstyled ? className : `r-ui-field-group ${error ? 'is-error' : ''} ${className}`}>
       {label && (
-        <label htmlFor={id} className={unstyled ? '' : 'r-ui-field-label'}>
+        <label htmlFor={resolvedId} className={unstyled ? '' : 'r-ui-field-label'}>
           <span>{label}{required && <span className={unstyled ? '' : 'r-ui-field-required'}>*</span>}</span>
         </label>
       )}
@@ -1964,11 +1987,12 @@ export function SearchableSelect({
         }}
       >
         <button
-          id={id}
+          id={resolvedId}
           type="button"
           role="combobox"
           aria-expanded={isOpen}
           aria-haspopup="listbox"
+          aria-label={label ? `${label}: ${active ? active.label : placeholder}` : (active ? active.label : placeholder)}
           className={unstyled ? '' : 'r-ui-select-trigger'}
           onClick={() => setIsOpen((o) => !o)}
         >
@@ -2404,15 +2428,17 @@ export function SliderField({
   unstyled?: boolean;
   className?: string;
 }) {
+  const inputId = useId().replace(/:/g, '');
+
   return (
     <div className={unstyled ? className : `r-ui-slider-field ${className}`}>
       {label && (
-        <div className={unstyled ? '' : 'r-ui-field-label'}>
+        <label htmlFor={inputId} className={unstyled ? '' : 'r-ui-field-label'}>
           <span>{label}</span>
           <strong className={unstyled ? '' : 'r-ui-mono'}>{value}{unit}</strong>
-        </div>
+        </label>
       )}
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className={unstyled ? '' : 'r-ui-slider'} />
+      <input id={inputId} type="range" min={min} max={max} step={step} value={value} aria-label={label ? undefined : 'Slider value'} onChange={(e) => onChange(Number(e.target.value))} className={unstyled ? '' : 'r-ui-slider'} />
       {hint && <span className={unstyled ? '' : 'r-ui-field-hint'}>{hint}</span>}
     </div>
   );
@@ -2496,6 +2522,7 @@ export function Combobox({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const listboxId = useId();
+  const resolvedId = id ?? useId().replace(/:/g, '');
   const active = options.find((o) => o.value === value);
   const q = query.trim();
   const filtered = options.filter((o) => o.label.toLowerCase().includes(q.toLowerCase()));
@@ -2558,9 +2585,9 @@ export function Combobox({
   };
 
   return (
-    <FieldEnvelope id={id} label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
+    <FieldEnvelope id={resolvedId} label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
       <div className={unstyled ? '' : `r-ui-custom-select ${isOpen ? 'is-open' : ''}`} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsOpen(false); }}>
-        <button ref={triggerRef} id={id} type="button" role="combobox" aria-expanded={isOpen} aria-haspopup="listbox" aria-controls={listboxId} className={unstyled ? '' : 'r-ui-select-trigger'} onClick={() => setIsOpen((o) => !o)} onKeyDown={(e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setIsOpen(true); } }}>
+        <button ref={triggerRef} id={resolvedId} type="button" role="combobox" aria-expanded={isOpen} aria-haspopup="listbox" aria-controls={listboxId} aria-label={label ? `${label}: ${active ? active.label : (value || placeholder)}` : (active ? active.label : (value || placeholder))} className={unstyled ? '' : 'r-ui-select-trigger'} onClick={() => setIsOpen((o) => !o)} onKeyDown={(e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setIsOpen(true); } }}>
           <span>{active ? active.label : (value || placeholder)}</span>
           <span aria-hidden="true"><RUiIcon name="chevron-down" size={14} /></span>
         </button>
@@ -2925,10 +2952,11 @@ export function Spinner({ size = 16, label = 'Loading...', unstyled = false }: {
 
 export function ProgressBar({ value, max = 100, label, unstyled = false }: { value: number; max?: number; label?: string; unstyled?: boolean }) {
   const pct = Math.min(100, Math.max(0, Math.round((value / Math.max(1, max)) * 100)));
+  const labelId = useId().replace(/:/g, '');
   return (
     <div className={unstyled ? '' : 'r-ui-field-group'}>
-      {label && <div className={unstyled ? '' : 'r-ui-field-label'}><span>{label}</span><span className={unstyled ? '' : 'r-ui-mono'}>{pct}%</span></div>}
-      <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className={unstyled ? '' : 'r-ui-progress-track'}>
+      {label && <div className={unstyled ? '' : 'r-ui-field-label'}><span id={labelId}>{label}</span><span className={unstyled ? '' : 'r-ui-mono'}>{pct}%</span></div>}
+      <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-labelledby={label ? labelId : undefined} aria-label={label ? undefined : `Progress: ${pct}%`} className={unstyled ? '' : 'r-ui-progress-track'}>
         <div className={unstyled ? '' : 'r-ui-progress-fill'} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -3079,7 +3107,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.7.5)
+   EXTENDED COMPONENT SUITE (v4.7.6)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3575,7 +3603,7 @@ function JsonBranch({
     <div className={unstyled ? '' : 'r-ui-json__node'}>
       <div className={unstyled ? '' : 'r-ui-json__row'}>
         {isBranch ? (
-          <button type="button" onClick={() => setOpen((state) => !state)} aria-expanded={open} className={unstyled ? '' : 'r-ui-json__toggle'}>
+          <button type="button" onClick={() => setOpen((state) => !state)} aria-expanded={open} aria-label={`${open ? 'Collapse' : 'Expand'} ${label}`} className={unstyled ? '' : 'r-ui-json__toggle'}>
             {open ? <RUiIcon name="chevron-down" size={12} /> : <RUiIcon name="chevron-right" size={12} />}
           </button>
         ) : (
@@ -3626,7 +3654,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.7.5)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.7.6)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.

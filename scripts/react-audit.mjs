@@ -29,7 +29,7 @@ if (!fs.existsSync(path.join(fixture, 'node_modules', 'react'))) {
     fs.writeFileSync(manifest, JSON.stringify({ name: 'r-ui-react-audit-fixture', private: true, type: 'module' }, null, 2), 'utf8');
   }
   console.log(`installing fixture dependencies into ${fixture} (first run only)`);
-  const install = spawnSync('bun', ['add', 'react', 'react-dom', 'puppeteer-core'], { cwd: fixture, stdio: 'inherit' });
+  const install = spawnSync('bun', ['add', 'react', 'react-dom', 'puppeteer-core', 'axe-core'], { cwd: fixture, stdio: 'inherit' });
   if (install.status !== 0) throw new Error('fixture dependency install failed (bun is required for the first run)');
 }
 

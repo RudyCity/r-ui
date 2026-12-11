@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.7.5)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.7.6)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.
@@ -3075,4 +3075,18 @@ The palette opens on `Ctrl+K` or `Cmd+K`, focuses the search input, filters on l
 3. **Accessible by default**: `role="img"` with a metric label, plus a real caption for the axis or legend.
 4. **Reduced motion**: charts are static, so there is no entry animation to disable.
 5. **Light and dark parity**: strokes and tracks are theme tokens, so no line disappears on a light canvas.
+
+---
+
+## 24. Contract Types Reference (`r-ui-contract-types.ts`)
+
+Every exported type from the contract module, grouped by concern. These are the shared prop/value shapes the compound components consume; import them from `r-ui/types` (or the contract file) instead of redefining them locally.
+
+- **Core variant axes**: `RUiVariant` (primary/secondary/ghost/destructive/outline), `RUiSize` (xs–lg), `RUiControlSize` (sm/md/lg form-control heights), `RUiIntent` (default/info/success/warning/error), `RUiValidationState` (default/error/warning/success), `RUiState` (idle/loading/disabled), `RUiComponentContract` (the shared `unstyled`/`className` base contract).
+- **Theming**: `RUiCanvasTheme` (12 canvas ids), `RUiColorAccent` (12 accent ids).
+- **Feedback**: `RUiToastItem` / `RUiToastProps` (toast payload + stack props), `RUiAlertPosition` (inline vs above-form), `RUiAlertProps` (Alert props extending HTML attributes without the DOM `onCopy` clash).
+- **Selection & forms**: `RUiSelectOption` (value/label/description/badge/disabled), `RUiInputWithSelectValue` (text + selected pair), `RUiFormFieldBaseProps` (label/hint/error/required/controlSize base), `RUiFormErrorItem` (fieldId/label/message for `FormErrorSummary`), `RUiKeyValuePair` (env/key-value rows).
+- **Dates**: `RUiDateRangeValue` (start/end/preset), `RUiDatePreset` (labelled `getRange` factory), `RUiDateTimeValue` (date + HH:mm time).
+- **Files**: `RUiDropzoneFile` (id/name/size/type/status).
+- **Data display**: `RUiTableColumn` (key/header/sortable/numeric/render), `RUiTreeNode` (id/label/badge/children), `RUiBreadcrumbItem` (id/label/href/onClick), `RUiDropdownItem` (id/label/shortcut/destructive/onSelect), `RUiColorSwatchOption` (value/label).
 

@@ -3,6 +3,8 @@
 // Node + puppeteer-core against the bundled fixture app in Chrome.
 // Usage: node react-audit-runner.mjs <app.html> [browser-exe]
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
 const appPath = process.argv[2];
@@ -692,6 +694,21 @@ await page.evaluate(() => {
 await page.keyboard.press('Enter');
 await new Promise((r) => setTimeout(r, 250));
 check('ToastItem direct: dismiss fires onDismiss', (await text('#toastDirectValue')) === 'item-direct', await text('#toastDirectValue'));
+
+// ---------- axe structural audit (all components mounted above) ----------
+// Color-contrast and target-size are excluded here: the fixture carries
+// no component CSS by design; both are gated by gen-themes + Lighthouse.
+await page.addScriptTag({
+  path: path.join(path.dirname(fileURLToPath(import.meta.url)), 'node_modules', 'axe-core', 'axe.min.js'),
+});
+const axeViolations = await page.evaluate(async () => {
+  const res = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } });
+  const skip = new Set(['color-contrast', 'target-size']);
+  return res.violations
+    .filter((v) => !skip.has(v.id))
+    .map((v) => `${v.id} :: ${v.nodes[0]?.target?.join(' ') || ''} :: ${(v.nodes[0]?.failureSummary || '').split('\n')[1] || ''}`);
+});
+check('axe structural rules (wcag2a/aa minus contrast/target-size): zero violations', axeViolations.length === 0, axeViolations.slice(0, 4).join(' | '));
 
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);

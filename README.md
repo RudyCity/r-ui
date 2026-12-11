@@ -6,7 +6,7 @@
 
 *A production-grade, anti-slop, project-adaptive design system & AI skill. Zero-dependency, zero-neon, anti-heavy shadows, strict componentized form policy, kinetic spring physics, WCAG 2.2 AAA accessibility, and 100% intellectual property (HAKI) compliant.*
 
-[![Version](https://img.shields.io/badge/version-4.7.5-blue.svg?style=flat-square)](https://github.com/RudyCity/r-ui)
+[![Version](https://img.shields.io/badge/version-4.7.6-blue.svg?style=flat-square)](https://github.com/RudyCity/r-ui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](LICENSE)
 [![Zero Dependency](https://img.shields.io/badge/dependencies-0-violet.svg?style=flat-square)](#)
 [![WCAG](https://img.shields.io/badge/WCAG-2.2_AAA-yellow.svg?style=flat-square)](#)
@@ -453,8 +453,8 @@ Every UI component, screen, or dashboard kit engineered with `r-ui` must pass th
 
 ```text
 r-ui/
-├── SKILL.md                                        # Main operational AI skill manual (v4.7.5)
-├── README.md                                       # Public repository documentation (v4.7.5)
+├── SKILL.md                                        # Main operational AI skill manual (v4.7.6)
+├── README.md                                       # Public repository documentation (v4.7.6)
 ├── CHANGELOG.md                                    # Keep a Changelog history and release rules
 ├── LICENSE                                         # MIT License
 ├── scripts/
