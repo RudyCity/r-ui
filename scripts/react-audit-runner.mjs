@@ -231,6 +231,136 @@ check('Modal: Escape closes dialog', modalGone);
 const focusRestored = await page.evaluate(() => document.activeElement?.id === 'openModalBtn');
 check('Modal: focus returns to trigger on close', focusRestored);
 
+// ---------- CheckboxGroup ----------
+const checkboxFocus = await page.evaluate(() => {
+  const label = Array.from(document.querySelectorAll('#fixture-checkboxgroup label')).find((l) => l.textContent.includes('PagerDuty'));
+  const input = label?.querySelector('input[type="checkbox"]');
+  (input || label)?.focus();
+  return document.activeElement?.textContent?.includes('PagerDuty') || document.activeElement === input;
+});
+check('CheckboxGroup: option is keyboard-focusable', Boolean(checkboxFocus));
+await page.keyboard.press(' ');
+await new Promise((r) => setTimeout(r, 200));
+check('CheckboxGroup: Space toggles PagerDuty on', (await text('#checkValue')).split(',').includes('pager'), await text('#checkValue'));
+
+// ---------- SwitchField ----------
+await page.focus('#fixture-switch [role="switch"]');
+await page.keyboard.press(' ');
+await new Promise((r) => setTimeout(r, 200));
+check('SwitchField: Space toggles on', (await text('#switchValue')) === 'true', await text('#switchValue'));
+
+// ---------- SliderField + DualRangeSlider ----------
+await page.focus('#fixture-slider input[type="range"]');
+await page.keyboard.press('ArrowRight');
+await new Promise((r) => setTimeout(r, 150));
+check('SliderField: ArrowRight increments to 41', (await text('#sliderValue')) === '41', await text('#sliderValue'));
+await page.evaluate(() => {
+  // inputs: [SliderField, DualRange low, DualRange high] — focus the high thumb
+  document.querySelectorAll('#fixture-slider input[type="range"]')[2]?.focus();
+});
+await page.keyboard.press('ArrowLeft');
+await new Promise((r) => setTimeout(r, 150));
+check('DualRangeSlider: ArrowLeft on max thumb -> 20-79', (await text('#dualValue')) === '20-79', await text('#dualValue'));
+
+// ---------- TagInput ----------
+await page.focus('#fixture-taginput input');
+await page.keyboard.type('canary');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('TagInput: type + Enter adds tag', (await text('#tagValue')).split(',').includes('canary'), await text('#tagValue'));
+await page.evaluate(() => {
+  document.querySelector('#fixture-taginput .r-ui-chip__close')?.focus();
+});
+await page.keyboard.press(' ');
+await new Promise((r) => setTimeout(r, 200));
+check('TagInput: Space on chip close removes first tag', !(await text('#tagValue')).split(',').includes('edge'), await text('#tagValue'));
+
+// ---------- NumberStepper ----------
+await page.focus('#fixture-stepper button[aria-label="Increase value"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('NumberStepper: Enter on + increments to 3', (await text('#stepValue')) === '3', await text('#stepValue'));
+
+// ---------- OtpInput ----------
+await page.focus('#fixture-otp input');
+// Human cadence: discrete key events must flush between keystrokes for
+// the auto-advance focus move to land (delay 0 outruns the frame budget).
+await page.keyboard.type('4821', { delay: 80 });
+await new Promise((r) => setTimeout(r, 250));
+check('OtpInput: typing 4821 auto-advances and fills value', (await text('#otpValue')) === '4821', await text('#otpValue'));
+
+// ---------- ColorSwatchPicker ----------
+await page.focus('#fixture-swatch button[aria-label="Emerald"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('ColorSwatchPicker: Enter on Emerald swatch selects it', (await text('#swatchValue')) === '#10b981', await text('#swatchValue'));
+
+// ---------- Dropzone ----------
+await page.evaluate(() => {
+  window.__dzClicks = 0;
+  document.querySelector('#fixture-dropzone input[type="file"]')?.addEventListener('click', () => { window.__dzClicks += 1; });
+});
+await page.evaluate(() => {
+  document.querySelector('#fixture-dropzone [role="button"]')?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+const dzClicks = await page.evaluate(() => window.__dzClicks || 0);
+check('Dropzone: Enter on focusable zone activates file input', dzClicks >= 1, `clicks=${dzClicks}`);
+
+// ---------- Accordion ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-accordion button')).find((b) => b.textContent.includes('Retention'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+const accordionOpen = await page.evaluate(() =>
+  Array.from(document.querySelectorAll('#fixture-accordion [role="region"]')).some((el) => el.textContent.includes('30 days')),
+);
+check('Accordion: Enter expands panel', accordionOpen);
+
+// ---------- SegmentedControl ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-segmented [role="tab"]')).find((b) => b.getAttribute('aria-selected') === 'true')?.focus();
+});
+await page.keyboard.press('ArrowRight');
+await new Promise((r) => setTimeout(r, 200));
+check('SegmentedControl: ArrowRight selects 30d + focuses it', (await text('#segmentValue')) === '30d', await text('#segmentValue'));
+
+// ---------- RadioCardGroup ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-radiogroup [role="radio"]')).find((el) => el.textContent.includes('Manual'))?.focus();
+});
+await page.keyboard.press(' ');
+await new Promise((r) => setTimeout(r, 200));
+check('RadioCardGroup: Space selects Manual', (await text('#radioValue')) === 'manual', await text('#radioValue'));
+
+// ---------- Drawer ----------
+await page.focus('#openDrawerBtn');
+await page.keyboard.press('Enter');
+await page.waitForSelector('#fixture-drawer [role="dialog"]', { timeout: 5000 }).catch(() => null);
+await new Promise((r) => setTimeout(r, 200));
+const drawerFocusIn = await page.evaluate(() =>
+  Boolean(document.activeElement && document.querySelector('#fixture-drawer [role="dialog"]')?.contains(document.activeElement)),
+);
+check('Drawer: focus moves inside on open', drawerFocusIn);
+await page.keyboard.press('Escape');
+await new Promise((r) => setTimeout(r, 200));
+const drawerGone = await page.$('#fixture-drawer [role="dialog"]').then((el) => el === null);
+check('Drawer: Escape closes + focus returns to trigger', drawerGone && (await page.evaluate(() => document.activeElement?.id)) === 'openDrawerBtn');
+
+// ---------- DropdownMenu ----------
+await page.focus('#fixture-dropdown button[aria-haspopup="menu"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 150));
+const menuFocusText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+check('DropdownMenu: ArrowDown focuses first menuitem', menuFocusText.includes('Restart node'), menuFocusText);
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('DropdownMenu: Enter runs Restart node', (await text('#menuValue')) === 'restart', await text('#menuValue'));
+
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);
 await browser.close();

@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.2)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.3)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.
@@ -544,6 +544,13 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   background-color: var(--r-ui-color-accent-primary);
   border-color: var(--r-ui-color-accent-primary);
   color: var(--r-ui-color-text-inverse);
+}
+/* Visually-hidden native checkbox keeps real keyboard/focus semantics;
+   the double-ring lands on the visible box via the sibling selector. */
+.r-ui-checkbox__input:focus-visible + .r-ui-checkbox__box {
+  outline: 2px solid var(--r-ui-color-accent-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--r-ui-color-canvas);
 }
 .r-ui-radio__circle {
   width: 16px;

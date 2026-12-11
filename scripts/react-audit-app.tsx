@@ -7,15 +7,29 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
+  Accordion,
+  CheckboxGroup,
+  ColorSwatchPicker,
   Combobox,
   CommandPalette,
   DataTable,
   DatePicker,
+  Drawer,
+  DropdownMenu,
+  Dropzone,
+  DualRangeSlider,
   Modal,
   MultiSelect,
+  NumberStepper,
+  OtpInput,
+  RadioCardGroup,
   SearchableSelect,
+  SegmentedControl,
   Select,
+  SliderField,
+  SwitchField,
   Tabs,
+  TagInput,
   TimePicker,
   TreeView,
 } from '../references/r-ui-compound-components';
@@ -43,6 +57,19 @@ function App() {
   const [treeSelected, setTreeSelected] = useState('eu1');
   const [tabValue, setTabValue] = useState('overview');
   const [modalOpen, setModalOpen] = useState(false);
+  const [checkValues, setCheckValues] = useState<string[]>(['email']);
+  const [switchOn, setSwitchOn] = useState(false);
+  const [sliderValue, setSliderValue] = useState(40);
+  const [dualRange, setDualRange] = useState<[number, number]>([20, 80]);
+  const [tags, setTags] = useState<string[]>(['edge', 'prod']);
+  const [stepValue, setStepValue] = useState(2);
+  const [otpValue, setOtpValue] = useState('');
+  const [swatchValue, setSwatchValue] = useState('#38bdf8');
+  const [dropFiles, setDropFiles] = useState<Array<{ id: string; name: string; size: number }>>([]);
+  const [segmentValue, setSegmentValue] = useState('7d');
+  const [radioValue, setRadioValue] = useState('auto');
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [menuResult, setMenuResult] = useState('');
 
   const sortedRows = [...TABLE_ROWS].sort((a, b) =>
     sortAsc ? a.p95 - b.p95 : b.p95 - a.p95,
@@ -211,6 +238,141 @@ function App() {
             <Modal.Close>Cancel</Modal.Close>
           </Modal.Footer>
         </Modal>
+      </section>
+
+      <section id="fixture-checkboxgroup">
+        <h2>CheckboxGroup</h2>
+        <CheckboxGroup
+          label="Alert channels"
+          options={[
+            { value: 'email', label: 'Email alerts' },
+            { value: 'pager', label: 'PagerDuty service' },
+          ]}
+          selectedValues={checkValues}
+          onChange={setCheckValues}
+        />
+        <div id="checkValue">{checkValues.join(',') || 'none'}</div>
+      </section>
+
+      <section id="fixture-switch">
+        <h2>SwitchField</h2>
+        <SwitchField title="Auto-restart on failure" checked={switchOn} onChange={setSwitchOn} />
+        <div id="switchValue">{String(switchOn)}</div>
+      </section>
+
+      <section id="fixture-slider">
+        <h2>SliderField + DualRangeSlider</h2>
+        <SliderField label="Latency budget" value={sliderValue} onChange={setSliderValue} unit="ms" />
+        <div id="sliderValue">{sliderValue}</div>
+        <DualRangeSlider label="Window" value={dualRange} onChange={setDualRange} unit="ms" />
+        <div id="dualValue">{dualRange.join('-')}</div>
+      </section>
+
+      <section id="fixture-taginput">
+        <h2>TagInput</h2>
+        <TagInput label="Tags" tags={tags} onChange={setTags} />
+        <div id="tagValue">{tags.join(',') || 'none'}</div>
+      </section>
+
+      <section id="fixture-stepper">
+        <h2>NumberStepper</h2>
+        <NumberStepper label="Replicas" value={stepValue} onChange={setStepValue} min={0} max={10} />
+        <div id="stepValue">{stepValue}</div>
+      </section>
+
+      <section id="fixture-otp">
+        <h2>OtpInput</h2>
+        <OtpInput label="Verification code" length={4} value={otpValue} onChange={setOtpValue} />
+        <div id="otpValue">{otpValue || 'none'}</div>
+      </section>
+
+      <section id="fixture-swatch">
+        <h2>ColorSwatchPicker</h2>
+        <ColorSwatchPicker
+          label="Accent"
+          value={swatchValue}
+          onChange={setSwatchValue}
+          swatches={[
+            { value: '#38bdf8', label: 'Sky' },
+            { value: '#10b981', label: 'Emerald' },
+            { value: '#f43f5e', label: 'Rose' },
+          ]}
+        />
+        <div id="swatchValue">{swatchValue}</div>
+      </section>
+
+      <section id="fixture-dropzone">
+        <h2>Dropzone</h2>
+        <Dropzone
+          files={dropFiles}
+          onFilesAdded={(list) =>
+            setDropFiles((prev) => [
+              ...prev,
+              ...Array.from(list).map((f, i) => ({ id: `${f.name}-${prev.length + i}`, name: f.name, size: f.size })),
+            ])
+          }
+          onRemoveFile={(id) => setDropFiles((prev) => prev.filter((f) => f.id !== id))}
+        />
+        <div id="dropValue">{dropFiles.map((f) => f.name).join(',') || 'none'}</div>
+      </section>
+
+      <section id="fixture-accordion">
+        <h2>Accordion</h2>
+        <Accordion
+          items={[
+            { id: 'retention', title: 'Retention policy', content: 'Telemetry retained 30 days hot.' },
+            { id: 'encryption', title: 'Encryption at rest', content: 'AES-256 with per-tenant keys.' },
+          ]}
+        />
+      </section>
+
+      <section id="fixture-segmented">
+        <h2>SegmentedControl</h2>
+        <SegmentedControl
+          value={segmentValue}
+          onChange={setSegmentValue}
+          options={[
+            { value: '24h', label: '24h' },
+            { value: '7d', label: '7d' },
+            { value: '30d', label: '30d' },
+          ]}
+        />
+        <div id="segmentValue">{segmentValue}</div>
+      </section>
+
+      <section id="fixture-radiogroup">
+        <h2>RadioCardGroup</h2>
+        <RadioCardGroup
+          value={radioValue}
+          onChange={setRadioValue}
+          options={[
+            { value: 'auto', label: 'Automatic rollout' },
+            { value: 'manual', label: 'Manual approval' },
+          ]}
+        />
+        <div id="radioValue">{radioValue}</div>
+      </section>
+
+      <section id="fixture-drawer">
+        <h2>Drawer</h2>
+        <button type="button" id="openDrawerBtn" onClick={() => setDrawerOpen(true)}>
+          Open inspector
+        </button>
+        <Drawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} title="Node inspector">
+          <p>edge-eu-01 details</p>
+        </Drawer>
+      </section>
+
+      <section id="fixture-dropdown">
+        <h2>DropdownMenu</h2>
+        <DropdownMenu
+          triggerLabel="Node actions"
+          items={[
+            { id: 'restart', label: 'Restart node', onSelect: () => setMenuResult('restart') },
+            { id: 'drain', label: 'Drain traffic', onSelect: () => setMenuResult('drain') },
+          ]}
+        />
+        <div id="menuValue">{menuResult || 'none'}</div>
       </section>
     </main>
   );

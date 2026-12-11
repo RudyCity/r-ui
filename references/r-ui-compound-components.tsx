@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.2)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.3)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -1613,7 +1613,7 @@ export function Dropzone({
         role="button"
         tabIndex={0}
         onClick={() => inputRef.current?.click()}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click(); }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click(); } }}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={(e) => {
@@ -2107,7 +2107,19 @@ export function TagInput({
         {tags.map((t) => (
           <span key={t} className={unstyled ? '' : 'r-ui-chip'}>
             <span>{t}</span>
-            <span role="button" tabIndex={0} className={unstyled ? '' : 'r-ui-chip__close'} onClick={() => onChange(tags.filter((x) => x !== t))}><RUiIcon name="x" size={12} /></span>
+            <span
+              role="button"
+              tabIndex={0}
+              aria-label={`Remove tag ${t}`}
+              className={unstyled ? '' : 'r-ui-chip__close'}
+              onClick={() => onChange(tags.filter((x) => x !== t))}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onChange(tags.filter((x) => x !== t));
+                }
+              }}
+            ><RUiIcon name="x" size={12} /></span>
           </span>
         ))}
         <input
@@ -2187,6 +2199,7 @@ export function CheckboxGroup({
   const toggle = (v: string) => {
     onChange(selectedValues.includes(v) ? selectedValues.filter((x) => x !== v) : [...selectedValues, v]);
   };
+  const baseId = useId().replace(/:/g, '');
   return (
     <div className={unstyled ? className : `r-ui-field-group ${className}`}>
       {label && <span className={unstyled ? '' : 'r-ui-field-label'}>{label}</span>}
@@ -2196,9 +2209,18 @@ export function CheckboxGroup({
           return (
             <label
               key={opt.value}
+              htmlFor={`${baseId}-${opt.value}`}
               className={unstyled ? '' : `r-ui-checkbox ${checked ? 'is-checked' : ''}`}
-              onClick={() => !opt.disabled && toggle(opt.value)}
             >
+              <input
+                id={`${baseId}-${opt.value}`}
+                type="checkbox"
+                checked={checked}
+                disabled={opt.disabled}
+                onChange={() => toggle(opt.value)}
+                className={unstyled ? '' : 'r-ui-checkbox__input'}
+                style={unstyled ? undefined : { position: 'absolute', width: 1, height: 1, opacity: 0, margin: 0 }}
+              />
               <span className={unstyled ? '' : 'r-ui-checkbox__box'}>{checked ? <RUiIcon name="check" size={12} strokeWidth={2} /> : null}</span>
               <span>{opt.label}</span>
             </label>
@@ -2690,9 +2712,58 @@ export function Tooltip({ content, placement = 'top', unstyled = false, children
 
 export function DropdownMenu({ triggerLabel = 'Actions', items, unstyled = false, className = '' }: { triggerLabel?: React.ReactNode; items: RUiDropdownItem[]; unstyled?: boolean; className?: string; }) {
   const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const menuButtons = () =>
+    Array.from(containerRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([disabled])') || []);
+
+  const onMenuKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const buttons = menuButtons();
+      if (!buttons.length) return;
+      const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      const next = e.key === 'ArrowDown'
+        ? buttons[Math.min(index + 1, buttons.length - 1)]
+        : buttons[Math.max(index - 1, 0)];
+      (next || buttons[0])?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      menuButtons()[0]?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      const buttons = menuButtons();
+      buttons[buttons.length - 1]?.focus();
+    }
+  };
+
   return (
-    <div className={unstyled ? className : `r-ui-dropdown ${className}`} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
-      <button type="button" aria-expanded={open} aria-haspopup="menu" className={unstyled ? '' : 'r-ui-dropdown-trigger'} onClick={() => setOpen((o) => !o)}>
+    <div
+      ref={containerRef}
+      className={unstyled ? className : `r-ui-dropdown ${className}`}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}
+      onKeyDown={onMenuKeyDown}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        className={unstyled ? '' : 'r-ui-dropdown-trigger'}
+        onClick={() => setOpen((o) => !o)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setOpen(true);
+            requestAnimationFrame(() => menuButtons()[0]?.focus());
+          }
+        }}
+      >
         <span>{triggerLabel}</span>
         <span className={unstyled ? '' : 'r-ui-dropdown-chevron'} aria-hidden="true"><RUiIcon name="chevron-down" size={12} /></span>
       </button>
@@ -2842,10 +2913,45 @@ export function Breadcrumb({ items, unstyled = false }: { items: RUiBreadcrumbIt
 }
 
 export function SegmentedControl({ options, value, onChange, unstyled = false }: { options: RUiSelectOption[]; value: string; onChange: (val: string) => void; unstyled?: boolean }) {
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const focusRelative = (delta: number) => {
+    const enabled = options.filter((option) => !option.disabled);
+    if (!enabled.length) return;
+    const current = Math.max(0, enabled.findIndex((option) => option.value === value));
+    const next = enabled[(current + delta + enabled.length) % enabled.length];
+    onChange(next.value);
+    buttonRefs.current[options.findIndex((option) => option.value === next.value)]?.focus();
+  };
+
   return (
-    <div role="tablist" className={unstyled ? '' : 'r-ui-segmented-control'}>
-      {options.map((opt) => (
-        <button key={opt.value} type="button" role="tab" aria-selected={opt.value === value} onClick={() => onChange(opt.value)} className={unstyled ? '' : `r-ui-segmented-btn ${opt.value === value ? 'is-active' : ''}`}>
+    <div
+      role="tablist"
+      className={unstyled ? '' : 'r-ui-segmented-control'}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          focusRelative(1);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          focusRelative(-1);
+        }
+      }}
+    >
+      {options.map((opt, index) => (
+        <button
+          key={opt.value}
+          ref={(node) => {
+            buttonRefs.current[index] = node;
+          }}
+          type="button"
+          role="tab"
+          aria-selected={opt.value === value}
+          tabIndex={opt.value === value ? 0 : -1}
+          disabled={opt.disabled}
+          onClick={() => onChange(opt.value)}
+          className={unstyled ? '' : `r-ui-segmented-btn ${opt.value === value ? 'is-active' : ''}`}
+        >
           {opt.label}
         </button>
       ))}
@@ -2921,7 +3027,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.6.2)
+   EXTENDED COMPONENT SUITE (v4.6.3)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3342,20 +3448,29 @@ export function Drawer({
   className?: string;
 }) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!isOpen) return;
-    const previous = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
+    if (isOpen && !wasOpenRef.current) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
+      wasOpenRef.current = true;
+      closeRef.current?.focus();
+    } else if (!isOpen && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      previousFocusRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape' && wasOpenRef.current) onCloseRef.current();
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      previous?.focus();
-    };
-  }, [isOpen, onClose]);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   if (!isOpen) return null;
 
@@ -3459,7 +3574,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.6.2)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.6.3)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.

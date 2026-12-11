@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.3] - 2026-12-11
+
+### Added
+- React runtime audit coverage extended from 25 to 42 assertions: `CheckboxGroup`, `SwitchField`, `SliderField`, `DualRangeSlider`, `TagInput`, `NumberStepper`, `OtpInput`, `ColorSwatchPicker`, `Dropzone`, `Accordion`, `SegmentedControl`, `RadioCardGroup`, `Drawer`, and `DropdownMenu` keyboard flows. `SwitchField`, sliders, stepper, OTP, swatches, radio cards, accordion, and drawer focus/Escape already passed unchanged.
+
+### Fixed
+- `CheckboxGroup` options are now real checkboxes: each label wraps a visually hidden native `<input type="checkbox">` (with the double-ring focus landing on the visible box via a sibling CSS rule in the spec), so options are focusable and Space toggles natively. Previously options were click-only `<label>` elements that keyboard users could not reach at all.
+- `TagInput` chip remove buttons respond to Enter/Space and carry `aria-label="Remove tag …"` (previously focusable but dead).
+- `SegmentedControl` follows the tablist pattern: roving tabindex (only the selected segment is tabbable) and ArrowRight/ArrowLeft move selection and focus together, skipping disabled options.
+- `DropdownMenu` supports Escape (close + refocus trigger), ArrowUp/ArrowDown/Home/End movement across menuitems, and ArrowDown on the trigger opens the menu and focuses the first item.
+- `Drawer` focus restore is now captured only on the closed→open transition (with a stable Escape listener via an onClose ref), so inline `onClose` props that change identity per render can no longer corrupt which element receives focus on close.
+- `Dropzone` Space activation now prevents default page scroll.
+
 ## [4.6.2] - 2026-12-11
 
 ### Added
