@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.5.1] - 2026-12-11
+
+### Fixed
+- Showcase DataTable sortable headers are now real `<button>` controls (keyboard-focusable, Enter/Space operable) with `aria-sort` on the header cells and a visible ↑/↓ direction arrow; previously sorting was mouse-click only on `<th>` elements.
+- Showcase filter chips expose toggle state with `aria-pressed`, kept in sync by both the chip handler and the empty-state reset.
+- Showcase TreeView now has complete tree semantics and keyboard support: `role="treeitem"`/`aria-selected` on nodes, `role="group"` on child groups, click-to-select, ↑/↓ focus movement across visible nodes, → expand-and-enter, ← collapse-or-jump-to-parent.
+- Showcase SearchableSelect now follows the combobox/listbox pattern: `role="option"` + `aria-selected` options, `aria-activedescendant` tracking, ↑/↓ navigation in the search input, Enter to select, Escape to close and refocus the trigger.
+- Showcase CommandPalette input is a real combobox (`aria-controls`, `aria-autocomplete`, `aria-activedescendant`) with `role="option"` items, Enter-to-run on the active item, and activedescendant reset while filtering.
+- Drawer close now returns focus to its trigger (button, overlay, or Escape); Tabs and SegmentedControl support ↑/↓/←/→ roving activation; the Dropzone responds to Space as well as Enter.
+
 ## [4.5.0] - 2026-12-11
 
 ### Added
