@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.5.2] - 2026-12-11
+
+### Added
+- `scripts/dom-audit.mjs` (+ `scripts/dom-audit-runner.mjs`): reproducible DOM runtime gate for the showcase. It installs jsdom into a temp fixture once, loads the real showcase page, and drives 30 runtime assertions — DataTable sort/filter/pagination/selection/empty-state, SearchableSelect and CommandPalette combobox keyboard flows, TreeView arrow navigation, tabs roving, drawer focus return, gateway-form validation with a real toast push, dropzone Space activation, and the TV D-Pad grid. The release checklist now requires this gate alongside version, theme, and typecheck gates.
+
+### Fixed
+- Showcase TV D-Pad handler no longer hijacks arrow keys globally: the document-level handler previously focused the first TV box on any Arrow key press anywhere on the page, stealing focus from tabs, tree, comboboxes, and sliders after their own handlers ran. It now only responds when focus is already inside the TV grid.
+- Showcase TreeView keyboard navigation now uses structural visibility (no `[hidden]` ancestor) instead of `offsetParent`, so arrow navigation works regardless of layout/positioning context.
+
 ## [4.5.1] - 2026-12-11
 
 ### Fixed
