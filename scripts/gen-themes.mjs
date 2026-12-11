@@ -20,13 +20,13 @@ const themes = [
   },
   {
     id: 'slate-obsidian', label: 'Slate Obsidian', kind: 'dark', note: 'Minimalist high-end dark tech.',
-    canvas: '#0b0f19', surface: '#111827', elevated: '#1f2937', overlay: '#374151', pressed: '#4b5563',
+    canvas: '#0b0f19', surface: '#111827', elevated: '#1f2937', overlay: '#262d39', pressed: '#4b5563',
     borderSubtle: 'rgba(255, 255, 255, 0.08)', borderStandard: 'rgba(255, 255, 255, 0.14)', borderStrong: 'rgba(255, 255, 255, 0.24)',
     textPrimary: '#f9fafb', textSecondary: '#cbd5e1', textTertiary: '#a6b2c4', textMuted: '#a8b2c0', textInverse: '#0b0f19',
   },
   {
     id: 'warm-sepia', label: 'Warm Sepia', kind: 'light', note: 'Classic paper and editorial long-read.',
-    canvas: '#fbf8f2', surface: '#f3eee3', elevated: '#eae3d5', overlay: '#dfd6c4', pressed: '#d3c7b2',
+    canvas: '#fbf8f2', surface: '#f3eee3', elevated: '#eae3d5', overlay: '#e9e2d6', pressed: '#d3c7b2',
     borderSubtle: 'rgba(60, 48, 36, 0.08)', borderStandard: 'rgba(60, 48, 36, 0.16)', borderStrong: 'rgba(60, 48, 36, 0.3)',
     textPrimary: '#2c251e', textSecondary: '#5c4f42', textTertiary: '#64574b', textMuted: '#675746', textInverse: '#fbf8f2',
   },
@@ -63,7 +63,7 @@ const themes = [
   },
   {
     id: 'sand-dune', label: 'Sand Dune', kind: 'light', note: 'Warm sand surface for hospitality and field tools.',
-    canvas: '#f6f1e6', surface: '#fffcf5', elevated: '#ede4d1', overlay: '#e0d3ba', pressed: '#cfbf9f',
+    canvas: '#f6f1e6', surface: '#fffcf5', elevated: '#ede4d1', overlay: '#eae2d1', pressed: '#cfbf9f',
     borderSubtle: 'rgba(63, 50, 33, 0.07)', borderStandard: 'rgba(63, 50, 33, 0.14)', borderStrong: 'rgba(63, 50, 33, 0.28)',
     textPrimary: '#231d15', textSecondary: '#574c3c', textTertiary: '#605749', textMuted: '#615644', textInverse: '#fffcf5',
   },
@@ -157,6 +157,8 @@ for (const t of themes) {
   check('text-muted/overlay', t.textMuted, t.overlay, 4.5);
   const accentOnCanvas = check('accent/canvas', baseline.primary, t.canvas, 4.5);
   const accentOnSurface = check('accent/surface', baseline.primary, t.surface, 4.5);
+  check('accent/elevated', baseline.primary, t.elevated, 4.5);
+  check('accent/overlay', baseline.primary, t.overlay, 4.5);
   rows.push([
     t.id,
     `${ratio(t.textPrimary, t.canvas).toFixed(1)}`,
@@ -174,9 +176,11 @@ for (const a of accents) {
     const onCanvas = ratio(variant.primary, t.canvas);
     const onSurface = ratio(variant.primary, t.surface);
     const onElevated = ratio(variant.primary, t.elevated);
+    const onOverlay = ratio(variant.primary, t.overlay);
     if (onCanvas < 4.5) failures.push(`${t.id}/${a.id}: accent/canvas ${onCanvas.toFixed(2)} < 4.5`);
     if (onSurface < 4.5) failures.push(`${t.id}/${a.id}: accent/surface ${onSurface.toFixed(2)} < 4.5`);
     if (onElevated < 4.5) failures.push(`${t.id}/${a.id}: accent/elevated ${onElevated.toFixed(2)} < 4.5`);
+    if (onOverlay < 4.5) failures.push(`${t.id}/${a.id}: accent/overlay ${onOverlay.toFixed(2)} < 4.5`);
     const inverse = ratio(t.textInverse, variant.primary);
     if (inverse < 4.5) failures.push(`${t.id}/${a.id}: text-inverse/accent ${inverse.toFixed(2)} < 4.5`);
   }

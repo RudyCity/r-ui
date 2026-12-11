@@ -143,6 +143,64 @@ for (const combo of THEME_COMBOS) {
   await auditCombo(`${combo.name} @ mobile-390`, VIEWPORTS[3], combo.theme, combo.accent, `${combo.name}-mobile.png`);
 }
 
+// All 12 canvas themes at mobile width: overflow + computed-token contrast.
+// Contrast is measured from the actual cascaded custom properties in
+// Chrome (not the generator's source data), across the four surfaces
+// text can sit on; the generator gate covers all 144 accent pairings.
+const ALL_THEMES = [
+  'dark-nebula', 'clean-light', 'slate-obsidian', 'warm-sepia', 'high-contrast', 'glass-frosted',
+  'midnight-navy', 'forest-moss', 'porcelain', 'sand-dune', 'carbon-mono', 'high-contrast-light',
+];
+async function measureTokenContrast() {
+  return page.evaluate(() => {
+    const parse = (value) => {
+      const m = value.trim().match(/rgba?\(([^)]+)\)/);
+      if (m) return m[1].split(',').slice(0, 3).map((n) => Number(n));
+      const hex = value.trim().match(/^#([0-9a-f]{6})$/i);
+      return hex ? [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16)) : null;
+    };
+    const lum = (rgb) => {
+      const [r, g, b] = rgb.map((v) => {
+        const s = v / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+    const root = document.documentElement;
+    const varRgb = (name) => parse(getComputedStyle(root).getPropertyValue(name));
+    const surfaces = ['--r-ui-color-canvas', '--r-ui-color-surface', '--r-ui-color-surface-elevated', '--r-ui-color-surface-overlay'];
+    const texts = {
+      'text-primary': '--r-ui-color-text-primary',
+      'text-secondary': '--r-ui-color-text-secondary',
+      'text-tertiary': '--r-ui-color-text-tertiary',
+      'text-muted': '--r-ui-color-text-muted',
+      'accent-primary': '--r-ui-color-accent-primary',
+    };
+    const mins = {};
+    for (const [label, name] of Object.entries(texts)) {
+      const fg = varRgb(name);
+      mins[label] = fg ? Math.min(...surfaces.map((s) => ratio(fg, varRgb(s)))) : 0;
+    }
+    return mins;
+  });
+}
+for (const theme of ALL_THEMES) {
+  await auditCombo(`${theme} @ mobile-390`, VIEWPORTS[3], theme, 'cyan', null);
+  const mins = await measureTokenContrast();
+  const contrastOk =
+    mins['text-primary'] >= 7 &&
+    mins['text-secondary'] >= 4.5 &&
+    mins['text-tertiary'] >= 4.5 &&
+    mins['text-muted'] >= 4.5 &&
+    mins['accent-primary'] >= 4.5;
+  check(
+    `${theme}: computed token contrast (primary>=7, secondary/tertiary/muted/accent>=4.5)`,
+    contrastOk,
+    Object.entries(mins).map(([k, v]) => `${k}=${v.toFixed(2)}`).join('  '),
+  );
+}
+
 // Element screenshots: charts grid (desktop) and DataTable (mobile)
 await page.setViewport({ width: 1440, height: 900 });
 await setTheme('dark-nebula', 'cyan');

@@ -1,5 +1,5 @@
 /**
- * r-ui Contract Types & Variant Engine (v4.7.4)
+ * r-ui Contract Types & Variant Engine (v4.7.5)
  * Namespace: r-ui-*
  * Principles: Zero-Dependency, Type-Safe, Multi-Theme, Anti-Slop, 100% Componentized Forms
  */
@@ -49,7 +49,7 @@ export interface RUiComponentContract {
 }
 
 /**
- * Toast Notification Contracts (v4.7.4)
+ * Toast Notification Contracts (v4.7.5)
  * Actionable toasts with tactile copy button and spring transitions.
  */
 export interface RUiToastItem {
@@ -76,7 +76,7 @@ export interface RUiToastProps extends React.HTMLAttributes<HTMLDivElement> {
 export type RUiAlertPosition = 'inline' | 'above-form';
 
 /**
- * In-Page Notification / Alert Contracts (v4.7.4)
+ * In-Page Notification / Alert Contracts (v4.7.5)
  * Contextual alerts positioned inline or anchored directly above forms.
  */
 export interface RUiAlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onCopy'> {
@@ -92,7 +92,7 @@ export interface RUiAlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 }
 
 /**
- * Unified Componentized Form Contracts (v4.7.4 - Law 9)
+ * Unified Componentized Form Contracts (v4.7.5 - Law 9)
  * 100% zero raw native widgets (select, date, date-range, time, checkbox, radio, slider, file).
  */
 export interface RUiSelectOption {

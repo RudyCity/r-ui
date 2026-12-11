@@ -1,5 +1,5 @@
 /**
- * r-ui Multi-Theme Engine (v4.7.4)
+ * r-ui Multi-Theme Engine (v4.7.5)
  * Namespace: --r-ui-*
  * Canvas themes (12): dark-nebula | clean-light | slate-obsidian | warm-sepia | high-contrast | glass-frosted | midnight-navy | forest-moss | porcelain | sand-dune | carbon-mono | high-contrast-light
  * Accent themes (12): authored in r-ui-color-themes.css
@@ -79,7 +79,7 @@
   --r-ui-color-canvas: #0b0f19;
   --r-ui-color-surface: #111827;
   --r-ui-color-surface-elevated: #1f2937;
-  --r-ui-color-surface-overlay: #374151;
+  --r-ui-color-surface-overlay: #262d39;
   --r-ui-color-surface-pressed: #4b5563;
 
   --r-ui-color-border-subtle: rgba(255, 255, 255, 0.08);
@@ -103,7 +103,7 @@
   --r-ui-color-canvas: #fbf8f2;
   --r-ui-color-surface: #f3eee3;
   --r-ui-color-surface-elevated: #eae3d5;
-  --r-ui-color-surface-overlay: #dfd6c4;
+  --r-ui-color-surface-overlay: #e9e2d6;
   --r-ui-color-surface-pressed: #d3c7b2;
 
   --r-ui-color-border-subtle: rgba(60, 48, 36, 0.08);
@@ -271,7 +271,7 @@
   --r-ui-color-canvas: #f6f1e6;
   --r-ui-color-surface: #fffcf5;
   --r-ui-color-surface-elevated: #ede4d1;
-  --r-ui-color-surface-overlay: #e0d3ba;
+  --r-ui-color-surface-overlay: #eae2d1;
   --r-ui-color-surface-pressed: #cfbf9f;
 
   --r-ui-color-border-subtle: rgba(63, 50, 33, 0.07);

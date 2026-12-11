@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.7.5] - 2026-12-11
+
+### Added
+- Visual audit now covers all 12 canvas themes at mobile width (390px): horizontal-overflow checks per canvas plus computed-token contrast spot checks measured from the actual cascaded custom properties in Chrome (text-primary ≥7:1; secondary/tertiary/muted/accent ≥4.5:1 against canvas/surface/elevated/overlay). The generator gate was extended in parallel: accent-vs-overlay is now validated for the baseline accent and for every one of the 144 accent/canvas pairings.
+
+### Fixed
+- Accent contrast on overlay surfaces: browser measurement across all 144 pairings found 16 combinations below 4.5:1 on the overlay surface (slate-obsidian × 7 accents worst at 3.46:1; warm-sepia/sand-dune light accents at ~4.0–4.4:1), a surface the generator did not gate. Overlay tokens adjusted within their hue families (slate-obsidian `#374151` → `#262d39`; warm-sepia `#dfd6c4` → `#e9e2d6`; sand-dune `#e0d3ba` → `#eae2d1`, each still ordered between elevated and pressed) and CSS regenerated; all 144 pairings now clear 4.5:1 on every surface (worst remaining: porcelain/cyan 4.51).
+
 ## [4.7.4] - 2026-12-11
 
 ### Changed
