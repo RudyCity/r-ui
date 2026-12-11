@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.3)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.4)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -1686,7 +1686,9 @@ export function TextField({
   ...props
 }: TextFieldProps) {
   const sizeClass = controlSize === 'sm' ? 'r-ui-input--sm' : controlSize === 'lg' ? 'r-ui-input--lg' : '';
-  const hasAddons = Boolean(prefix || suffix || (clearable && value));
+  // Wrapper shape must not depend on the current value: flipping branches
+  // remounts the <input> mid-typing and drops focus after the first char.
+  const hasAddons = Boolean(prefix || suffix || clearable);
 
   return (
     <div className={unstyled ? className : `r-ui-field-group ${error ? 'is-error' : ''} ${className}`}>
@@ -1779,7 +1781,50 @@ export function InputWithSelect({
   className = ''
 }: InputWithSelectProps) {
   const [open, setOpen] = useState(false);
+  const [activeValue, setActiveValue] = useState(value.selected);
+  const listboxId = useId();
   const currentOpt = options.find((o) => o.value === value.selected);
+
+  useEffect(() => {
+    if (open) setActiveValue(value.selected);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  const onTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const move = (delta: number) => {
+      const values = options.filter((o) => !o.disabled).map((o) => o.value);
+      if (!values.length) return;
+      const idx = values.indexOf(activeValue);
+      const next = idx < 0
+        ? (delta > 0 ? 0 : values.length - 1)
+        : Math.min(values.length - 1, Math.max(0, idx + delta));
+      setActiveValue(values[next]);
+    };
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) {
+        setActiveValue(value.selected);
+        setOpen(true);
+      } else {
+        move(e.key === 'ArrowDown' ? 1 : -1);
+      }
+    } else if (e.key === 'Home' && open) {
+      e.preventDefault();
+      const first = options.find((o) => !o.disabled);
+      if (first) setActiveValue(first.value);
+    } else if (e.key === 'End' && open) {
+      e.preventDefault();
+      const enabled = options.filter((o) => !o.disabled);
+      if (enabled.length) setActiveValue(enabled[enabled.length - 1].value);
+    } else if ((e.key === 'Enter' || e.key === ' ') && open) {
+      e.preventDefault();
+      onChange({ ...value, selected: activeValue });
+      setOpen(false);
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      setOpen(false);
+    }
+  };
 
   const selectEl = (
     <div
@@ -1793,21 +1838,28 @@ export function InputWithSelect({
         role="combobox"
         aria-expanded={open}
         aria-haspopup="listbox"
+        aria-controls={listboxId}
+        aria-activedescendant={open && activeValue ? `${listboxId}-opt-${activeValue}` : undefined}
         className={unstyled ? '' : 'r-ui-select-trigger'}
         onClick={() => setOpen((o) => !o)}
+        onKeyDown={onTriggerKeyDown}
       >
         <span>{currentOpt ? currentOpt.label : value.selected}</span>
         <span aria-hidden="true"><RUiIcon name="chevron-down" size={14} /></span>
       </button>
       {open && (
-        <div role="listbox" className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex', minWidth: '120px' }}>
+        <div id={listboxId} role="listbox" className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex', minWidth: '120px' }}>
           {options.map((opt) => (
             <div
               key={opt.value}
+              id={`${listboxId}-opt-${opt.value}`}
               role="option"
               aria-selected={opt.value === value.selected}
-              className={unstyled ? '' : `r-ui-select-option ${opt.value === value.selected ? 'is-selected' : ''}`}
+              aria-disabled={opt.disabled || undefined}
+              className={unstyled ? '' : `r-ui-select-option ${opt.value === value.selected ? 'is-selected' : ''} ${opt.value === activeValue ? 'is-active' : ''}`}
+              onPointerEnter={() => setActiveValue(opt.value)}
               onClick={() => {
+                if (opt.disabled) return;
                 onChange({ ...value, selected: opt.value });
                 setOpen(false);
               }}
@@ -3027,7 +3079,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.6.3)
+   EXTENDED COMPONENT SUITE (v4.6.4)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3574,7 +3626,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.6.3)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.6.4)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.

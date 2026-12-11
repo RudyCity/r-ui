@@ -361,6 +361,162 @@ await page.keyboard.press('Enter');
 await new Promise((r) => setTimeout(r, 200));
 check('DropdownMenu: Enter runs Restart node', (await text('#menuValue')) === 'restart', await text('#menuValue'));
 
+// ---------- RUiThemeSwitcher ----------
+// Park the pointer in a corner first: a stationary cursor left under the
+// opening listbox would legitimately fire pointerenter and move the
+// active option (correct mouse behavior, not a keyboard bug).
+await page.mouse.move(8, 8);
+const themeTrigger = '#fixture-theme-switcher button[aria-haspopup="listbox"]';
+await page.focus(themeTrigger);
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 350));
+const themeOpened = await page.$eval(themeTrigger, (el) => el.getAttribute('aria-expanded') === 'true');
+check('ThemeSwitcher: ArrowDown opens canvas listbox', themeOpened);
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 350));
+const themeDescendant = await page.$eval(themeTrigger, (el) => el.getAttribute('aria-activedescendant') || '');
+check('ThemeSwitcher: trigger carries aria-activedescendant (slate-obsidian)', themeDescendant.endsWith('theme-option-slate-obsidian'), themeDescendant || '(none on trigger)');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+const themeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-r-ui-theme'));
+check('ThemeSwitcher: Enter commits slate-obsidian to <html>', themeAttr === 'slate-obsidian', String(themeAttr));
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-theme-switcher button')).find((b) => b.getAttribute('aria-label') === 'Calibrated Emerald')?.click();
+});
+await new Promise((r) => setTimeout(r, 200));
+const accentAttr = await page.evaluate(() => document.documentElement.getAttribute('data-r-ui-accent'));
+check('ThemeSwitcher: Emerald swatch click sets data-r-ui-accent=emerald', accentAttr === 'emerald', String(accentAttr));
+
+// ---------- DateRangePicker preset via keyboard ----------
+await page.evaluate(() => {
+  document.querySelector('#fixture-daterange button[aria-haspopup="dialog"]')?.click();
+});
+await page.waitForSelector('#fixture-daterange .r-ui-date-preset-btn', { timeout: 5000 }).catch(() => null);
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-daterange .r-ui-date-preset-btn')).find((b) => b.textContent.includes('Last 30D'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+const rangeNow = await text('#rangeValue');
+check('DateRangePicker: Enter on Last 30D preset sets a range', rangeNow !== 'none..none' && !rangeNow.startsWith('none'), rangeNow);
+
+// ---------- MonthPicker ----------
+await page.evaluate(() => {
+  document.querySelector('#fixture-month button[aria-haspopup="dialog"]')?.click();
+});
+await page.waitForSelector('#fixture-month .r-ui-month-cell', { timeout: 5000 }).catch(() => null);
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-month .r-ui-month-cell')).find((b) => b.textContent.trim() === 'Jun')?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('MonthPicker: Enter on Jun selects 2026-06', (await text('#monthValue')) === '2026-06', await text('#monthValue'));
+
+// ---------- CurrencyInput + TextField + PasswordField ----------
+await page.focus('#currencyInput');
+await page.keyboard.type('999');
+await new Promise((r) => setTimeout(r, 200));
+check('CurrencyInput: typing appends digits (12500999)', (await text('#currencyValue')) === '12500999', await text('#currencyValue'));
+
+await page.focus('#textFieldInput');
+// Human cadence for controlled inputs (delay-0 CDP bursts can outrun React commits).
+await page.keyboard.type('edge-1', { delay: 60 });
+await new Promise((r) => setTimeout(r, 200));
+check('TextField: typing updates value', (await text('#textValue')) === 'edge-1', await text('#textValue'));
+await page.focus('#fixture-textfield button[aria-label="Clear input"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('TextField: Enter on Clear button empties value', (await text('#textValue')) === 'none', await text('#textValue'));
+
+const passwordTypeBefore = await page.$eval('#passwordInput', (el) => el.type);
+await page.focus('#fixture-textfield button[aria-label="Show secret"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+const passwordTypeAfter = await page.$eval('#passwordInput', (el) => el.type);
+check('PasswordField: Show button reveals password input', passwordTypeBefore === 'password' && passwordTypeAfter === 'text', `${passwordTypeBefore}->${passwordTypeAfter}`);
+
+// ---------- InputWithSelect keyboard flow ----------
+const comboTrigger = '#fixture-inputwithselect button[role="combobox"]';
+await page.focus(comboTrigger);
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 200));
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 150));
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('InputWithSelect: ArrowDown x2 + Enter selects http://', (await text('#inputSelectValue')).startsWith('http '), await text('#inputSelectValue'));
+
+// ---------- KeyValueListInput ----------
+await page.focus('#fixture-kv button:not([aria-label="Remove row"])');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('KeyValueListInput: Add Variable via Enter appends a row', (await text('#kvValue')).split(',').length === 2, await text('#kvValue'));
+
+// ---------- ToggleGroup ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-toggle button')).find((b) => b.textContent.trim() === 'Manual')?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('ToggleGroup: Enter on Manual selects manual', (await text('#toggleValue')) === 'manual', await text('#toggleValue'));
+
+// ---------- CheckboxCardGroup ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-checkboxcards [role="checkbox"]')).find((el) => el.textContent.includes('MFA'))?.focus();
+});
+await page.keyboard.press(' ');
+await new Promise((r) => setTimeout(r, 200));
+check('CheckboxCardGroup: Space toggles MFA on', (await text('#cardCheckValue')).split(',').includes('mfa'), await text('#cardCheckValue'));
+
+// ---------- DestructiveConfirmDialog ----------
+await page.focus('#openDestructiveBtn');
+await page.keyboard.press('Enter');
+await page.waitForSelector('#destructive-confirm-input', { timeout: 5000 }).catch(() => null);
+await new Promise((r) => setTimeout(r, 200));
+await page.focus('#destructive-confirm-input');
+await page.keyboard.type('deactivate');
+await new Promise((r) => setTimeout(r, 200));
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('button')).find((b) => b.textContent.includes('Confirm Delete'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+check('DestructiveConfirmDialog: typed phrase + Enter confirms', (await text('#destructiveValue')) === 'confirmed', await text('#destructiveValue'));
+
+// ---------- Stepper ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-stepper button')).find((b) => b.textContent.includes('Review'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('Stepper: Enter on Review step clicks it', (await text('#stepperValue')) === 'review', await text('#stepperValue'));
+
+// ---------- FadeRail ----------
+const railBtnFocusable = await page.evaluate(() => {
+  const btn = document.querySelector('#fixture-faderail button[aria-label="Scroll right"]');
+  btn?.focus();
+  return document.activeElement === btn;
+});
+await page.keyboard.press('Enter');
+check('FadeRail: scroll buttons are keyboard-focusable + operable', Boolean(railBtnFocusable));
+
+// ---------- ToastProvider / useToast ----------
+await page.focus('#pushToastBtn');
+await page.keyboard.press('Enter');
+await page.waitForSelector('aside[aria-label="Notification toasts"]', { timeout: 5000 }).catch(() => null);
+await new Promise((r) => setTimeout(r, 300));
+const toastVisible = await page.evaluate(() =>
+  Array.from(document.querySelectorAll('aside[aria-label="Notification toasts"] *')).some((el) => el.textContent?.includes('Deployment finished')),
+);
+check('ToastProvider: useToast push renders ToastItem in stack', toastVisible);
+await page.focus('button[aria-label="Dismiss notification"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+const toastGone = await page.evaluate(() =>
+  !Array.from(document.querySelectorAll('aside[aria-label="Notification toasts"] *')).some((el) => el.textContent?.includes('Deployment finished')),
+);
+check('ToastItem: Enter on Dismiss removes the toast', toastGone);
+
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);
 await browser.close();

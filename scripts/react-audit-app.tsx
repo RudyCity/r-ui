@@ -8,31 +8,46 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Accordion,
+  CheckboxCardGroup,
   CheckboxGroup,
   ColorSwatchPicker,
   Combobox,
   CommandPalette,
+  CurrencyInput,
   DataTable,
   DatePicker,
+  DateRangePicker,
+  DestructiveConfirmDialog,
   Drawer,
   DropdownMenu,
   Dropzone,
   DualRangeSlider,
+  FadeRail,
+  InputWithSelect,
+  KeyValueListInput,
   Modal,
+  MonthPicker,
   MultiSelect,
   NumberStepper,
   OtpInput,
+  PasswordField,
   RadioCardGroup,
   SearchableSelect,
   SegmentedControl,
   Select,
   SliderField,
+  Stepper,
   SwitchField,
   Tabs,
   TagInput,
+  TextField,
   TimePicker,
+  ToastProvider,
+  ToggleGroup,
   TreeView,
+  useToast,
 } from '../references/r-ui-compound-components';
+import { RUiThemeSwitcher } from '../references/r-ui-theme-switcher';
 
 type Row = { id: string; node: string; p95: number };
 
@@ -70,12 +85,28 @@ function App() {
   const [radioValue, setRadioValue] = useState('auto');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [menuResult, setMenuResult] = useState('');
+  const [rangeValue, setRangeValue] = useState<{ start: string | null; end: string | null }>({ start: null, end: null });
+  const [monthValue, setMonthValue] = useState<string | null>('2026-12');
+  const [currencyValue, setCurrencyValue] = useState('12500');
+  const [textValue, setTextValue] = useState('');
+  const [comboText, setComboText] = useState('edge-eu-01');
+  const [comboSelect, setComboSelect] = useState('https');
+  const [kvRows, setKvRows] = useState([
+    { id: 'kv1', key: 'env', value: 'production' },
+  ]);
+  const [toggleValue, setToggleValue] = useState('auto');
+  const [cardChecks, setCardChecks] = useState<string[]>(['tls']);
+  const [destructiveOpen, setDestructiveOpen] = useState(false);
+  const [destructiveDone, setDestructiveDone] = useState('');
+  const [stepCurrent, setStepCurrent] = useState('profile');
+  const [stepClicked, setStepClicked] = useState('');
 
   const sortedRows = [...TABLE_ROWS].sort((a, b) =>
     sortAsc ? a.p95 - b.p95 : b.p95 - a.p95,
   );
 
   return (
+    <ToastProvider>
     <main style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 28, maxWidth: 560 }}>
       <h1>React fixture</h1>
 
@@ -374,7 +405,148 @@ function App() {
         />
         <div id="menuValue">{menuResult || 'none'}</div>
       </section>
+
+      <section id="fixture-theme-switcher">
+        <h2>RUiThemeSwitcher</h2>
+        <RUiThemeSwitcher />
+      </section>
+
+      <section id="fixture-daterange">
+        <h2>DateRangePicker</h2>
+        <DateRangePicker value={rangeValue} onChange={(v) => setRangeValue({ start: v.start, end: v.end })} />
+        <div id="rangeValue">{rangeValue.start ?? 'none'}..{rangeValue.end ?? 'none'}</div>
+      </section>
+
+      <section id="fixture-month">
+        <h2>MonthPicker</h2>
+        <MonthPicker value={monthValue} onChange={setMonthValue} />
+        <div id="monthValue">{monthValue ?? 'none'}</div>
+      </section>
+
+      <section id="fixture-currency">
+        <h2>CurrencyInput</h2>
+        <CurrencyInput id="currencyInput" label="Budget (IDR)" currency="IDR" value={currencyValue} onChange={setCurrencyValue} />
+        <div id="currencyValue">{currencyValue}</div>
+      </section>
+
+      <section id="fixture-textfield">
+        <h2>TextField + PasswordField</h2>
+        <TextField id="textFieldInput" label="Gateway name" value={textValue} onChange={(e) => setTextValue(e.target.value)} clearable onClear={() => setTextValue('')} hint="Lowercase region-prefixed name" />
+        <div id="textValue">{textValue || 'none'}</div>
+        <PasswordField id="passwordInput" label="Bootstrap token" />
+      </section>
+
+      <section id="fixture-inputwithselect">
+        <h2>InputWithSelect</h2>
+        <InputWithSelect
+          id="comboTextInput"
+          label="Endpoint"
+          value={{ text: comboText, selected: comboSelect }}
+          onChange={(v) => { setComboText(v.text); setComboSelect(v.selected); }}
+          options={[
+            { value: 'https', label: 'https://' },
+            { value: 'http', label: 'http://' },
+            { value: 'ws', label: 'ws://' },
+          ]}
+        />
+        <div id="inputSelectValue">{comboSelect} {comboText}</div>
+      </section>
+
+      <section id="fixture-kv">
+        <h2>KeyValueListInput</h2>
+        <KeyValueListInput label="Tags" rows={kvRows} onChange={setKvRows} />
+        <div id="kvValue">{kvRows.map((r) => `${r.key}=${r.value}`).join(',') || 'none'}</div>
+      </section>
+
+      <section id="fixture-toggle">
+        <h2>ToggleGroup</h2>
+        <ToggleGroup
+          label="Rollout mode"
+          value={toggleValue}
+          onChange={setToggleValue}
+          options={[
+            { value: 'auto', label: 'Auto' },
+            { value: 'manual', label: 'Manual' },
+          ]}
+        />
+        <div id="toggleValue">{toggleValue}</div>
+      </section>
+
+      <section id="fixture-checkboxcards">
+        <h2>CheckboxCardGroup</h2>
+        <CheckboxCardGroup
+          label="Hardening checks"
+          options={[
+            { value: 'tls', label: 'TLS 1.3 enforced' },
+            { value: 'mfa', label: 'MFA required' },
+          ]}
+          selectedValues={cardChecks}
+          onChange={setCardChecks}
+        />
+        <div id="cardCheckValue">{cardChecks.join(',') || 'none'}</div>
+      </section>
+
+      <section id="fixture-destructive">
+        <h2>DestructiveConfirmDialog</h2>
+        <button type="button" id="openDestructiveBtn" onClick={() => setDestructiveOpen(true)}>
+          Deactivate gateway
+        </button>
+        <div id="destructiveValue">{destructiveDone || 'none'}</div>
+        <DestructiveConfirmDialog
+          isOpen={destructiveOpen}
+          onClose={() => setDestructiveOpen(false)}
+          onConfirm={() => setDestructiveDone('confirmed')}
+          title="Deactivate gateway"
+          description="gw-19 will stop receiving traffic."
+          confirmPhrase="deactivate"
+        />
+      </section>
+
+      <section id="fixture-stepper">
+        <h2>Stepper</h2>
+        <Stepper
+          current={stepCurrent}
+          onStepClick={(id) => { setStepCurrent(id); setStepClicked(id); }}
+          steps={[
+            { id: 'region', label: 'Region' },
+            { id: 'profile', label: 'Profile' },
+            { id: 'review', label: 'Review' },
+          ]}
+        />
+        <div id="stepperValue">{stepClicked || 'none'}</div>
+      </section>
+
+      <section id="fixture-faderail">
+        <h2>FadeRail</h2>
+        <FadeRail>
+          <span>edge-eu-01</span>
+          <span>edge-eu-02</span>
+          <span>edge-us-01</span>
+        </FadeRail>
+      </section>
+
+      <section id="fixture-toast">
+        <h2>ToastProvider / useToast</h2>
+        <ToastProbe />
+        <div id="toastProbeValue">ready</div>
+      </section>
     </main>
+    </ToastProvider>
+  );
+}
+
+function ToastProbe() {
+  const { addToast } = useToast();
+  return (
+    <button
+      type="button"
+      id="pushToastBtn"
+      onClick={() =>
+        addToast({ intent: 'success', title: 'Deployment finished', message: 'edge-eu-01 is healthy' })
+      }
+    >
+      Push success toast
+    </button>
   );
 }
 

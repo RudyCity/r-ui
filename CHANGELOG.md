@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.4] - 2026-12-11
+
+### Added
+- React runtime audit coverage extended from 42 to 62 assertions: `RUiThemeSwitcher` (ArrowDown open, activedescendant commit to `<html>` + localStorage, accent swatch), `DateRangePicker` preset, `MonthPicker`, `CurrencyInput`, `TextField` clear, `PasswordField` reveal, `InputWithSelect`, `KeyValueListInput`, `ToggleGroup`, `CheckboxCardGroup`, `DestructiveConfirmDialog`, `Stepper`, `FadeRail`, and `ToastProvider`/`useToast` push+dismiss.
+
+### Fixed
+- `InputWithSelect` select side is keyboard-operable with the combobox activedescendant pattern (Arrow/Home/End move, Enter/Space select, Escape closes; options carry ids and `is-active`).
+- `TextField` no longer remounts its `<input>` when the value transitions empty↔non-empty (the addons wrapper is now stable for `clearable` fields), which previously dropped focus after the first typed character.
+- `RUiThemeSwitcher` carries `aria-activedescendant` on the trigger button that holds focus (previously on the listbox container, where assistive tech does not look for it).
+
 ## [4.6.3] - 2026-12-11
 
 ### Added

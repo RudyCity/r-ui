@@ -1,5 +1,5 @@
 /**
- * r-ui Interactive Theme Switcher & Accent Picker (v4.6.3)
+ * r-ui Interactive Theme Switcher & Accent Picker (v4.6.4)
  * 12 canvas themes x 12 accents = 144 validated pairings.
  * Law 9 compliant: no native <select>, the theme menu is a custom listbox.
  * Principles: Zero-Neon, Anti-Flicker Smooth Transition, Keyboard Complete.
@@ -169,6 +169,7 @@ export function RUiThemeSwitcher({ className = '' }: { className?: string }) {
           type="button"
           aria-haspopup="listbox"
           aria-expanded={isOpen}
+          aria-activedescendant={isOpen ? `theme-option-${CANVAS_THEMES[activeIndex].id}` : undefined}
           aria-label={`Canvas theme, ${currentTheme.label}. Press ArrowDown to open.`}
           onClick={() => setIsOpen((open) => !open)}
           onKeyDown={onTriggerKeyDown}
@@ -208,7 +209,6 @@ export function RUiThemeSwitcher({ className = '' }: { className?: string }) {
           <div
             role="listbox"
             aria-label="Canvas themes"
-            aria-activedescendant={`theme-option-${CANVAS_THEMES[activeIndex].id}`}
             tabIndex={-1}
             style={{
               position: 'absolute',

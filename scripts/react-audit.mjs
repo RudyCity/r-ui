@@ -39,12 +39,12 @@ if (!fs.existsSync(path.join(fixture, 'node_modules', 'react'))) {
 // itself stays dependency-free, exactly like check-types.mjs).
 const fixtureSrc = path.join(fixture, 'src');
 fs.mkdirSync(fixtureSrc, { recursive: true });
-for (const file of ['r-ui-compound-components.tsx', 'r-ui-icons.tsx', 'r-ui-contract-types.ts']) {
+for (const file of ['r-ui-compound-components.tsx', 'r-ui-icons.tsx', 'r-ui-contract-types.ts', 'r-ui-theme-switcher.tsx']) {
   fs.copyFileSync(path.join(root, 'references', file), path.join(fixtureSrc, file));
 }
 const appSrcText = fs
   .readFileSync(path.join(root, 'scripts', 'react-audit-app.tsx'), 'utf8')
-  .replace("from '../references/r-ui-compound-components'", "from './src/r-ui-compound-components'");
+  .replace(/from '\.\.\/references\//g, "from './src/");
 const appSrc = path.join(fixture, 'react-audit-app.tsx');
 fs.writeFileSync(appSrc, appSrcText, 'utf8');
 const bundleOut = path.join(fixture, 'bundle.js');
