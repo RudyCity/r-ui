@@ -67,6 +67,40 @@ function FieldEnvelope({
   );
 }
 
+function FieldEnvelope({
+  id,
+  label,
+  required,
+  hint,
+  error,
+  unstyled = false,
+  className = '',
+  children
+}: {
+  id?: string;
+  label?: string;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+  unstyled?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  if (!label && !hint && !error && !className) return <>{children}</>;
+  return (
+    <div className={unstyled ? className : `r-ui-field-group ${error ? 'is-error' : ''} ${className}`}>
+      {label && (
+        <label htmlFor={id} className={unstyled ? '' : 'r-ui-field-label'}>
+          <span>{label}{required && <span className={unstyled ? '' : 'r-ui-field-required'}>*</span>}</span>
+        </label>
+      )}
+      {children}
+      {error && <span role="alert" className={unstyled ? '' : 'r-ui-field-error'}>{error}</span>}
+      {!error && hint && <span className={unstyled ? '' : 'r-ui-field-hint'}>{hint}</span>}
+    </div>
+  );
+}
+
 /* ==========================================================================
    1. COMPOUND COMPONENT: CARD (ADAPTIVE & UNSTYLED-CAPABLE)
    ========================================================================== */
