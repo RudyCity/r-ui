@@ -49,6 +49,12 @@ function changelogVersion() {
   return match[1];
 }
 
+function packageVersion() {
+  const match = read('package.json').match(/"version":\s*"(\d+\.\d+\.\d+)"/);
+  if (!match) throw new Error('package.json has no version field');
+  return match[1];
+}
+
 function headerVersions(version) {
   const problems = [];
   for (const file of walk(root)) {
@@ -70,6 +76,7 @@ function setVersion(next) {
 
   write('SKILL.md', read('SKILL.md').replace(/^version:\s*\d+\.\d+\.\d+\s*$/m, `version: ${next}`));
   write('README.md', read('README.md').replace(/badge\/version-\d+\.\d+\.\d+-/, `badge/version-${next}-`));
+  write('package.json', read('package.json').replace(/"version":\s*"\d+\.\d+\.\d+"/, `"version": "${next}"`));
 
   for (const file of walk(root)) {
     if (file === 'CHANGELOG.md') continue;
@@ -94,6 +101,7 @@ if (args[0] === '--set') {
   const problems = [];
   if (badgeVersion() !== version) problems.push(`README badge has ${badgeVersion()}`);
   if (changelogVersion() !== version) problems.push(`CHANGELOG latest is ${changelogVersion()}`);
+  if (packageVersion() !== version) problems.push(`package.json has ${packageVersion()}`);
   problems.push(...headerVersions(version));
 
   if (problems.length) {
@@ -101,5 +109,5 @@ if (args[0] === '--set') {
     for (const problem of problems) console.error(' -', problem);
     process.exit(1);
   }
-  console.log(`version ${version} consistent across frontmatter, badge, CHANGELOG, and ${walk(root).length} files`);
+  console.log(`version ${version} consistent across frontmatter, badge, package.json, CHANGELOG, and ${walk(root).length} files`);
 }

@@ -1,4 +1,4 @@
-# r-ui Color Science & Typographic Composition Master Specification (v4.6.7)
+# r-ui Color Science & Typographic Composition Master Specification (v4.7.0)
 
 > **Namespace**: `--r-ui-*`  
 > **Philosophy**: Zero-Slop, Zero-Neon, Anti-Monoculture, Mathematically Precise, WCAG 2.2 AAA Compliant.

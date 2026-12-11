@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-11
+
+### Added
+- `package.json` with an exports map for npm-style consumption: `r-ui` / `r-ui/components` (compound components), `r-ui/icons`, `r-ui/theme-switcher`, `r-ui/types` (contract types), and `r-ui/tokens.css` / `r-ui/themes.css` / `r-ui/color-themes.css` subpaths, plus a `files` allowlist (12 files, ~96 kB packed) and gate scripts (`version:check`, `themes:check/write`, `typecheck`, `dom-audit`, `visual-audit`, `react-audit`, `lighthouse`). Verified with `npm pack --dry-run` and a consumer fixture that imports by package name and bundles successfully (React fonts bundled: entry JS + CSS assets from the subpath imports).
+- `scripts/version.mjs` now mirrors and checks the `package.json` `version` field alongside the SKILL frontmatter, README badge, and CHANGELOG heading, so a bump can never leave the published package version stale. SKILL §27 mirror list updated accordingly.
+
 ## [4.6.7] - 2026-12-11
 
 ### Added

@@ -1,4 +1,4 @@
-# r-ui Interactive Showcase & Playground (v4.6.7)
+# r-ui Interactive Showcase & Playground (v4.7.0)
 
 Self-contained zero-dependency interactive playground for evaluating the visual design, kinetic physics, and accessibility engineering capabilities of `r-ui`.
 
