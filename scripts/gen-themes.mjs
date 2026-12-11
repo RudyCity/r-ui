@@ -271,12 +271,28 @@ ${lightOverride}[data-r-ui-accent="${a.id}"] {
   const version = skillText.match(/^version:\s*(\d+\.\d+\.\d+)\s*$/m)?.[1];
   if (!version) throw new Error('SKILL.md frontmatter has no version');
 
+  const forcedAccentRules = themes
+    .filter((t) => t.accentPrimary)
+    .map(
+      (t) => `:root[data-r-ui-theme="${t.id}"][data-r-ui-accent] {
+  --r-ui-color-accent-primary: ${t.accentPrimary};
+  --r-ui-color-accent-primary-rgb: ${rgbTriplet(t.accentPrimary)};
+  --r-ui-color-accent-primary-hover: ${t.accentHover};
+  --r-ui-color-accent-secondary: ${t.accentSecondary};
+  --r-ui-color-focus-ring: ${t.focusRing};
+}`,
+    )
+    .join('\n\n');
+
   const themesCss = `/**
  * r-ui Multi-Theme Engine (v${version})
  * Namespace: --r-ui-*
  * Canvas themes (${themes.length}): ${themes.map((t) => t.id).join(' | ')}
  * Accent themes (${accents.length}): authored in r-ui-color-themes.css
  * Usage: <html data-r-ui-theme="dark-nebula" data-r-ui-accent="cyan">
+ * Include: link r-ui-tokens.css, r-ui-themes.css and r-ui-color-themes.css
+ *          (parallel fetch — this file intentionally has no @import, which
+ *          would serialize the accent sheet behind the canvas sheet).
  * Principles: Zero-Neon, Anti-Heavy Shadows, Timeless Agency Refinement,
  *             strict separation between canvas tokens and accent tokens.
  * Contrast: every one of the ${themes.length * accents.length} pairings passes WCAG 2.2 AA
@@ -284,9 +300,11 @@ ${lightOverride}[data-r-ui-accent="${a.id}"] {
  *           on canvas/surface/elevated/overlay; 7:1 primary text).
  */
 
-@import "./r-ui-color-themes.css";
-
 ${themeBlocks}
+
+/* Forced accents (AAA canvases) outrank accent blocks at any link order:
+   the extra attribute selector raises specificity above [data-r-ui-accent]. */
+${forcedAccentRules}
 
 /* ==========================================================================
    LAYER RULES

@@ -59,7 +59,7 @@ try {
       [
         cliPath,
         url,
-        '--only-categories=accessibility,best-practices,seo',
+        '--only-categories=accessibility,best-practices,seo,performance',
         '--output=json',
         `--output-path=${reportPath}`,
         `--chrome-path=${chromePath}`,
@@ -87,6 +87,14 @@ try {
     for (const audit of failedAudits.slice(0, 8)) console.log(`  - ${audit.id}: ${audit.title}`);
     if (score !== 100 || failedAudits.length) fails += 1;
   }
+  // Performance is simulated-throttling dependent, so it gates on a
+  // conservative floor (observed run-to-run range 84-96) plus zero CLS,
+  // rather than an exact score.
+  const perfScore = Math.round((report.categories.performance?.score || 0) * 100);
+  const clsScore = report.audits['cumulative-layout-shift']?.score;
+  const perfOk = perfScore >= 80 && clsScore === 1;
+  console.log(`${perfOk ? 'PASS' : 'FAIL'}  Lighthouse performance: ${perfScore} (floor 80, CLS score ${clsScore})`);
+  if (!perfOk) fails += 1;
 } finally {
   server.close();
 }

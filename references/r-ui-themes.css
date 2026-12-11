@@ -1,17 +1,18 @@
 /**
- * r-ui Multi-Theme Engine (v4.7.0)
+ * r-ui Multi-Theme Engine (v4.7.1)
  * Namespace: --r-ui-*
  * Canvas themes (12): dark-nebula | clean-light | slate-obsidian | warm-sepia | high-contrast | glass-frosted | midnight-navy | forest-moss | porcelain | sand-dune | carbon-mono | high-contrast-light
  * Accent themes (12): authored in r-ui-color-themes.css
  * Usage: <html data-r-ui-theme="dark-nebula" data-r-ui-accent="cyan">
+ * Include: link r-ui-tokens.css, r-ui-themes.css and r-ui-color-themes.css
+ *          (parallel fetch — this file intentionally has no @import, which
+ *          would serialize the accent sheet behind the canvas sheet).
  * Principles: Zero-Neon, Anti-Heavy Shadows, Timeless Agency Refinement,
  *             strict separation between canvas tokens and accent tokens.
  * Contrast: every one of the 144 pairings passes WCAG 2.2 AA
  *           text contrast (4.5:1 accent, secondary, tertiary and muted text
  *           on canvas/surface/elevated/overlay; 7:1 primary text).
  */
-
-@import "./r-ui-color-themes.css";
 
 /* ==========================================================================
    1. CANVAS THEME: DARK NEBULA (Refined modern dark tech (default).)
@@ -337,6 +338,24 @@
   --r-ui-color-text-muted: #333333;
   --r-ui-color-text-inverse: #ffffff;
   /* Forced accent for AAA legibility: this canvas ignores the accent attribute */
+  --r-ui-color-accent-primary: #003ea8;
+  --r-ui-color-accent-primary-rgb: 0, 62, 168;
+  --r-ui-color-accent-primary-hover: #002b74;
+  --r-ui-color-accent-secondary: #000000;
+  --r-ui-color-focus-ring: #003ea8;
+}
+
+/* Forced accents (AAA canvases) outrank accent blocks at any link order:
+   the extra attribute selector raises specificity above [data-r-ui-accent]. */
+:root[data-r-ui-theme="high-contrast"][data-r-ui-accent] {
+  --r-ui-color-accent-primary: #ffe600;
+  --r-ui-color-accent-primary-rgb: 255, 230, 0;
+  --r-ui-color-accent-primary-hover: #ffcc00;
+  --r-ui-color-accent-secondary: #ffffff;
+  --r-ui-color-focus-ring: #ffe600;
+}
+
+:root[data-r-ui-theme="high-contrast-light"][data-r-ui-accent] {
   --r-ui-color-accent-primary: #003ea8;
   --r-ui-color-accent-primary-rgb: 0, 62, 168;
   --r-ui-color-accent-primary-hover: #002b74;
