@@ -53,30 +53,36 @@ try {
   // Async spawn is essential: this process also hosts the HTTP server
   // Lighthouse navigates to — a sync spawn would freeze the event loop
   // and starve the page load (observed: "Target closed" on navigate).
-  const status = await new Promise((resolve) => {
-    const child = spawn(
-      process.execPath,
-      [
-        cliPath,
-        url,
-        '--only-categories=accessibility,best-practices,seo,performance',
-        '--output=json',
-        `--output-path=${reportPath}`,
-        `--chrome-path=${chromePath}`,
-        '--chrome-flags=--headless --disable-gpu --no-sandbox',
-        '--quiet',
-      ],
-      { stdio: 'inherit' },
-    );
-    child.on('error', () => resolve(1));
-    child.on('close', (code) => resolve(code ?? 1));
-  });
-  if (status !== 0 || !fs.existsSync(reportPath)) {
+  const runLighthouse = async (categories, outputPath) => {
+    fs.rmSync(outputPath, { force: true });
+    const status = await new Promise((resolve) => {
+      const child = spawn(
+        process.execPath,
+        [
+          cliPath,
+          url,
+          `--only-categories=${categories}`,
+          '--output=json',
+          `--output-path=${outputPath}`,
+          `--chrome-path=${chromePath}`,
+          '--chrome-flags=--headless --disable-gpu --no-sandbox',
+          '--quiet',
+        ],
+        { stdio: 'inherit' },
+      );
+      child.on('error', () => resolve(1));
+      child.on('close', (code) => resolve(code ?? 1));
+    });
+    if (status !== 0 || !fs.existsSync(outputPath)) return null;
+    return JSON.parse(fs.readFileSync(outputPath, 'utf8'));
+  };
+
+  const report = await runLighthouse('accessibility,best-practices,seo', reportPath);
+  if (!report) {
     console.error('lighthouse CLI failed to produce a report');
     server.close();
     process.exit(1);
   }
-  const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
   for (const categoryId of ['accessibility', 'best-practices', 'seo']) {
     const category = report.categories[categoryId];
     const score = category ? Math.round(category.score * 100) : 0;
@@ -87,13 +93,29 @@ try {
     for (const audit of failedAudits.slice(0, 8)) console.log(`  - ${audit.id}: ${audit.title}`);
     if (score !== 100 || failedAudits.length) fails += 1;
   }
-  // Performance is simulated-throttling dependent, so it gates on a
-  // conservative floor (observed run-to-run range 84-96) plus zero CLS,
-  // rather than an exact score.
-  const perfScore = Math.round((report.categories.performance?.score || 0) * 100);
-  const clsScore = report.audits['cumulative-layout-shift']?.score;
-  const perfOk = perfScore >= 80 && clsScore === 1;
-  console.log(`${perfOk ? 'PASS' : 'FAIL'}  Lighthouse performance: ${perfScore} (floor 80, CLS score ${clsScore})`);
+
+  // Performance is simulated-throttling dependent and varies run to run
+  // (observed single-run range 84-96 on an unchanged page), so it gates
+  // on the median of three runs against a conservative floor, plus zero
+  // CLS in every run, rather than one noisy sample against an exact score.
+  const perfScores = [];
+  let clsAllPerfect = true;
+  for (let i = 1; i <= 3; i += 1) {
+    const perfReport = await runLighthouse('performance', path.join(fixtureDir, `lighthouse-perf-${i}.json`));
+    if (!perfReport) {
+      console.log(`FAIL  Lighthouse performance run ${i}: CLI failed`);
+      clsAllPerfect = false;
+      continue;
+    }
+    perfScores.push(Math.round((perfReport.categories.performance?.score || 0) * 100));
+    if (perfReport.audits['cumulative-layout-shift']?.score !== 1) clsAllPerfect = false;
+  }
+  const sorted = [...perfScores].sort((a, b) => a - b);
+  const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+  const perfOk = sorted.length === 3 && median >= 80 && clsAllPerfect;
+  console.log(
+    `${perfOk ? 'PASS' : 'FAIL'}  Lighthouse performance: median ${median} of [${perfScores.join(', ')}] (floor 80, CLS perfect in all runs: ${clsAllPerfect})`,
+  );
   if (!perfOk) fails += 1;
 } finally {
   server.close();

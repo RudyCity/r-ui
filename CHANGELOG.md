@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.7.4] - 2026-12-11
+
+### Changed
+- Lighthouse gate performance check now uses the median of three performance-category runs (floor ≥80, CLS perfect in every run) instead of a single sample against the floor. Single-run scores on an unchanged page were observed ranging 84–96 under simulated throttling, so one sample could fail the gate on noise alone; the main accessibility/best-practices/SEO run still requires 100 with zero failing audits.
+
 ## [4.7.3] - 2026-12-11
 
 ### Added

@@ -7,9 +7,11 @@
  * Installs the `lighthouse` package into a temp fixture once (cached
  * between runs), serves references/ over a local HTTP server from the
  * runner, and audits the showcase in a locally installed Chrome/Edge
- * for accessibility, best-practices, and SEO. Exits non-zero unless all
- * three categories score 100 with zero failing audits. Nothing is
- * written into the skill tree; the JSON report lands in the fixture.
+ * for accessibility, best-practices, and SEO (must score 100 with zero
+ * failing audits), plus three performance runs gated on their median
+ * (floor 80, CLS perfect in every run) to absorb simulated-throttling
+ * variance. Nothing is written into the skill tree; JSON reports land
+ * in the fixture.
  */
 
 import fs from 'node:fs';
