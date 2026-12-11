@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.0)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.1)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -8,7 +8,7 @@
  * CommandPalette.
  */
 
-import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef, useEffect, useId } from 'react';
 import {
   RUiComponentContract,
   buildRUiClasses,
@@ -280,13 +280,23 @@ interface SelectContextValue {
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
   unstyled: boolean;
+  activeValue: string;
+  setActiveValue: (val: string) => void;
+  optionValues: string[];
+  registerOption: (val: string, register: boolean) => void;
+  baseId: string;
 }
 const SelectContext = createContext<SelectContextValue>({
   value: '',
   onChange: () => {},
   isOpen: false,
   setIsOpen: () => {},
-  unstyled: false
+  unstyled: false,
+  activeValue: '',
+  setActiveValue: () => {},
+  optionValues: [],
+  registerOption: () => {},
+  baseId: 'r-ui-select'
 });
 
 export interface SelectProps {
@@ -314,10 +324,24 @@ export function Select({
   children
 }: SelectProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeValue, setActiveValue] = useState(value);
+  const [optionValues, setOptionValues] = useState<string[]>([]);
+  const baseId = useId().replace(/:/g, '');
+
+  useEffect(() => {
+    if (isOpen) setActiveValue(value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  const registerOption = useCallback((optValue: string, register: boolean) => {
+    setOptionValues((prev) =>
+      register ? (prev.includes(optValue) ? prev : [...prev, optValue]) : prev.filter((v) => v !== optValue),
+    );
+  }, []);
 
   return (
     <FieldEnvelope label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
-      <SelectContext.Provider value={{ value, onChange, isOpen, setIsOpen, unstyled }}>
+      <SelectContext.Provider value={{ value, onChange, isOpen, setIsOpen, unstyled, activeValue, setActiveValue, optionValues, registerOption, baseId }}>
         <div
           className={unstyled ? className : `r-ui-custom-select ${isOpen ? 'is-open' : ''}`}
           onBlur={(e) => {
@@ -342,7 +366,7 @@ Select.Trigger = function SelectTrigger({
   className?: string;
   children?: React.ReactNode;
 }) {
-  const { value, isOpen, setIsOpen, unstyled } = useContext(SelectContext);
+  const { value, onChange, isOpen, setIsOpen, unstyled, activeValue, setActiveValue, optionValues, baseId } = useContext(SelectContext);
 
   return (
     <button
@@ -350,8 +374,41 @@ Select.Trigger = function SelectTrigger({
       role="combobox"
       aria-expanded={isOpen}
       aria-haspopup="listbox"
+      aria-activedescendant={isOpen && activeValue ? `${baseId}-opt-${activeValue}` : undefined}
       className={unstyled ? className : `r-ui-select-trigger ${className}`}
       onClick={() => setIsOpen(!isOpen)}
+      onKeyDown={(e) => {
+        const move = (delta: number) => {
+          if (!optionValues.length) return;
+          const idx = optionValues.indexOf(activeValue);
+          const next = idx < 0
+            ? (delta > 0 ? 0 : optionValues.length - 1)
+            : Math.min(optionValues.length - 1, Math.max(0, idx + delta));
+          setActiveValue(optionValues[next]);
+        };
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!isOpen) {
+            setActiveValue(value);
+            setIsOpen(true);
+          } else {
+            move(e.key === 'ArrowDown' ? 1 : -1);
+          }
+        } else if (e.key === 'Home' && isOpen) {
+          e.preventDefault();
+          if (optionValues[0]) setActiveValue(optionValues[0]);
+        } else if (e.key === 'End' && isOpen) {
+          e.preventDefault();
+          if (optionValues.length) setActiveValue(optionValues[optionValues.length - 1]);
+        } else if ((e.key === 'Enter' || e.key === ' ') && isOpen) {
+          e.preventDefault();
+          onChange(activeValue);
+          setIsOpen(false);
+        } else if (e.key === 'Escape' && isOpen) {
+          e.preventDefault();
+          setIsOpen(false);
+        }
+      }}
     >
       <span>{children || value || placeholder}</span>
       <svg
@@ -396,22 +453,31 @@ Select.Option = function SelectOption({
   className?: string;
   children: React.ReactNode;
 }) {
-  const { value, onChange, setIsOpen, unstyled } = useContext(SelectContext);
+  const { value, onChange, setIsOpen, unstyled, activeValue, setActiveValue, registerOption, baseId } = useContext(SelectContext);
   const isSelected = value === optValue;
+
+  useEffect(() => {
+    registerOption(optValue, true);
+    return () => registerOption(optValue, false);
+  }, [optValue, registerOption]);
+
+  const selectOption = () => {
+    onChange(optValue);
+    setIsOpen(false);
+  };
 
   return (
     <div
+      id={`${baseId}-opt-${optValue}`}
       role="option"
       aria-selected={isSelected}
       className={
         unstyled
           ? className
-          : `r-ui-select-option ${isSelected ? 'is-selected' : ''} ${className}`
+          : `r-ui-select-option ${isSelected ? 'is-selected' : ''} ${optValue === activeValue ? 'is-active' : ''} ${className}`
       }
-      onClick={() => {
-        onChange(optValue);
-        setIsOpen(false);
-      }}
+      onPointerEnter={() => setActiveValue(optValue)}
+      onClick={selectOption}
     >
       <span>{children}</span>
       {isSelected && <RUiIcon name="check" size={14} />}
@@ -1174,6 +1240,8 @@ export function DatePicker({
                   key={c.iso}
                   type="button"
                   disabled={disabled}
+                  aria-label={c.iso}
+                  aria-pressed={selected}
                   onClick={() => {
                     onChange(c.iso);
                     setIsOpen(false);
@@ -1705,8 +1773,26 @@ export function SearchableSelect({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const listboxId = useId();
   const active = options.find((o) => o.value === value);
   const filtered = options.filter((o) => o.label.toLowerCase().includes(query.trim().toLowerCase()));
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, isOpen]);
+
+  useEffect(() => {
+    if (isOpen) searchInputRef.current?.focus();
+  }, [isOpen]);
+
+  const selectSearchableOption = (opt: RUiSelectOption) => {
+    if (opt.disabled) return;
+    onChange(opt.value);
+    setIsOpen(false);
+    setQuery('');
+  };
 
   return (
     <div className={unstyled ? className : `r-ui-field-group ${error ? 'is-error' : ''} ${className}`}>
@@ -1734,12 +1820,40 @@ export function SearchableSelect({
           <span aria-hidden="true"><RUiIcon name="chevron-down" size={14} /></span>
         </button>
         {isOpen && (
-          <div role="listbox" className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex' }}>
+          <div id={listboxId} role="listbox" className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex' }}>
             <div className={unstyled ? '' : 'r-ui-select-search'}>
               <input
+                ref={searchInputRef}
                 type="text"
+                role="combobox"
+                aria-expanded={isOpen}
+                aria-controls={listboxId}
+                aria-autocomplete="list"
+                aria-activedescendant={filtered[activeIndex] ? `${listboxId}-opt-${filtered[activeIndex].value}` : undefined}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setActiveIndex((i) => Math.min(filtered.length - 1, i + 1));
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setActiveIndex((i) => Math.max(0, i - 1));
+                  } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    setActiveIndex(0);
+                  } else if (e.key === 'End') {
+                    e.preventDefault();
+                    setActiveIndex(Math.max(0, filtered.length - 1));
+                  } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (filtered[activeIndex]) selectSearchableOption(filtered[activeIndex]);
+                  } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    setIsOpen(false);
+                    setQuery('');
+                  }
+                }}
                 placeholder={searchPlaceholder}
                 className={unstyled ? '' : 'r-ui-input r-ui-input--sm'}
               />
@@ -1747,21 +1861,19 @@ export function SearchableSelect({
             {filtered.length === 0 ? (
               <div className={unstyled ? '' : 'r-ui-field-hint'} style={{ padding: '6px 10px' }}>No matching options</div>
             ) : (
-              filtered.map((opt) => {
+              filtered.map((opt, index) => {
                 const selected = opt.value === value;
+                const isActiveOption = index === activeIndex;
                 return (
                   <div
                     key={opt.value}
+                    id={`${listboxId}-opt-${opt.value}`}
                     role="option"
-                    aria-selected={selected}
-                    className={unstyled ? '' : `r-ui-select-option ${selected ? 'is-selected' : ''}`}
-                    onClick={() => {
-                      if (!opt.disabled) {
-                        onChange(opt.value);
-                        setIsOpen(false);
-                        setQuery('');
-                      }
-                    }}
+                    aria-selected={isActiveOption}
+                    aria-disabled={opt.disabled || undefined}
+                    className={unstyled ? '' : `r-ui-select-option ${selected ? 'is-selected' : ''} ${isActiveOption ? 'is-active' : ''}`}
+                    onPointerEnter={() => setActiveIndex(index)}
+                    onClick={() => selectSearchableOption(opt)}
                   >
                     <span>{opt.label}</span>
                     {selected && <RUiIcon name="check" size={14} />}
@@ -2519,7 +2631,28 @@ export function DataTable<T extends { id: string }>({ columns, rows, sortKey, so
     <div className={unstyled ? '' : 'r-ui-table-container'}>
       <table className={unstyled ? '' : 'r-ui-table'}>
         <thead>
-          <tr>{columns.map((col) => (<th key={col.key} onClick={() => col.sortable && onSort?.(col.key)} className={unstyled ? '' : col.sortable ? 'is-sortable' : ''}><span>{col.header}</span>{col.sortable && sortKey === col.key && <span> {sortAsc ? <RUiIcon name="arrow-up" size={12} /> : <RUiIcon name="arrow-down" size={12} />}</span>}</th>))}</tr>
+          <tr>{columns.map((col) => (
+            <th
+              key={col.key}
+              aria-sort={col.sortable ? (sortKey === col.key ? (sortAsc ? 'ascending' : 'descending') : 'none') : undefined}
+              className={unstyled ? '' : col.sortable ? 'is-sortable' : ''}
+            >
+              {col.sortable ? (
+                <button
+                  type="button"
+                  className={unstyled ? '' : 'r-ui-table-sort'}
+                  onClick={() => onSort?.(col.key)}
+                >
+                  <span>{col.header}</span>
+                  {sortKey === col.key && (
+                    <span aria-hidden="true">{sortAsc ? <RUiIcon name="arrow-up" size={12} /> : <RUiIcon name="arrow-down" size={12} />}</span>
+                  )}
+                </button>
+              ) : (
+                <span>{col.header}</span>
+              )}
+            </th>
+          ))}</tr>
         </thead>
         <tbody>
           {rows.length === 0 ? (
@@ -2550,7 +2683,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.6.0)
+   EXTENDED COMPONENT SUITE (v4.6.1)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3088,7 +3221,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.6.0)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.6.1)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.

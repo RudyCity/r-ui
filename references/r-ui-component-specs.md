@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.0)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.1)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.
@@ -468,7 +468,8 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
 }
 
 .r-ui-select-option:hover,
-.r-ui-select-option.is-focused {
+.r-ui-select-option.is-focused,
+.r-ui-select-option.is-active {
   background-color: var(--r-ui-color-surface-elevated);
   color: var(--r-ui-color-text-primary);
 }
@@ -1003,6 +1004,28 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
 
 .r-ui-table th.is-sortable:hover {
   color: var(--r-ui-color-text-primary);
+}
+
+/* Sortable headers are real buttons (keyboard focus + Enter/Space);
+   the <th> carries aria-sort (ascending/descending/none). */
+.r-ui-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.r-ui-table-sort:focus-visible {
+  outline: 2px solid var(--r-ui-color-accent-primary);
+  outline-offset: 2px;
 }
 
 .r-ui-table td {

@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.1] - 2026-12-11
+
+### Added
+- `scripts/react-audit.mjs` (+ `scripts/react-audit-app.tsx`, `scripts/react-audit-runner.mjs`): real-React runtime gate. It bundles the actual reference implementations into a fixture app, mounts them in Chrome, and drives keyboard flows with 13 assertions — compound `Select` (open + activedescendant arrows + Enter select), `SearchableSelect` filtering + Enter select, `DatePicker` day selection, `CommandPalette` filter + Enter run, and `DataTable` keyboard sorting. Wired into the SKILL release checklist alongside the version/theme/typecheck/DOM/visual gates.
+
+### Fixed
+- `Select` is now keyboard-operable end to end: the trigger keeps focus and tracks the active option with `aria-activedescendant` (options register their values with the select root), ArrowUp/ArrowDown move the active option, Home/End jump, Enter/Space select the active option, and Escape closes. Previously options were click-only `<div>`s with no keyboard path.
+- `SearchableSelect` now supports full combobox keyboard flow: the search input is a combobox (`aria-controls`, `aria-autocomplete`, `aria-activedescendant`), Arrow/Home/End move the active option, Enter selects, Escape closes, options carry `role="option"` ids with `aria-selected` tracking the active descendant (plus an `is-active` class, spec CSS updated), and the search input autofocuses on open.
+- `DataTable` sortable headers are now real `<button class="r-ui-table-sort">` controls inside `<th aria-sort>` cells (ascending/descending/none), so sorting is keyboard-focusable and operable with Enter/Space instead of mouse-click-only on the header cell. Spec CSS for `.r-ui-table-sort` added.
+- `DatePicker` day cells expose `aria-label` (full ISO date) and `aria-pressed` for the selected day.
+
 ## [4.6.0] - 2026-12-11
 
 ### Added
