@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.4.0] - 2026-12-11
+
+### Added
+- Showcase Card 11 (Pillar 3): fully interactive `DataTable` demo over a realistic edge-fleet dataset — sortable headers, faceted status filter chips, text search, row checkboxes with header indeterminate state, floating bulk-action bar, working pagination (4 rows/page), quota `ProgressBar` cells, status `Badge` cells, and a functional `EmptyState` with filter reset.
+- Showcase Card 12 (suite completion): `Breadcrumb`, `SegmentedControl`, filterable `Combobox`, `CurrencyInput` with thousand grouping, `PasswordField` visibility toggle, `TimePicker`/`DateTimePicker` popovers, `CheckboxGroup`, `SliderField`, add/remove `KeyValueListInput` rows, expandable `TreeView`, click/drag `Dropzone` with file entries, standalone `ProgressBar`, and a `DestructiveConfirmDialog` danger-zone flow.
+
 ## [4.3.0] - 2026-12-11
 
 ### Added
