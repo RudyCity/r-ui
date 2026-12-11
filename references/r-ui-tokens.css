@@ -1,5 +1,5 @@
 /**
- * r-ui Design Tokens (v3.0.0)
+ * r-ui Design Tokens (v4.2.0)
  * Default Namespace: --r-ui-* (Baseline for greenfield projects)
  * Adaptive Rule: In projects with an existing design system/tokens, map directly to project tokens without forcing --r-ui-*
  * Principles: Zero-Neon, Anti-Heavy Shadows, Crisp Micro-Elevation, W3C Standards
@@ -29,6 +29,7 @@
 
   /* Accent & Interactive (Calibrated Optical Shades, Zero-Neon) */
   --r-ui-color-accent-primary: #38bdf8;
+  --r-ui-color-accent-primary-rgb: 56, 189, 248;
   --r-ui-color-accent-primary-hover: #0284c7;
   --r-ui-color-accent-secondary: #818cf8;
   --r-ui-color-focus-ring: #38bdf8;
@@ -164,7 +165,16 @@
   --r-ui-action-dock-h: 44px;
 
   /* ==========================================================================
-     10. HORIZONTAL SCROLL & FADE GRADIENT MASKS
+     10. UNIFIED FORM CONTROL HEIGHT SCALE (100% COMPONENT PARITY)
+     Input, Select, MultiSelect, DatePicker, DateRangePicker, TimePicker, Stepper, Button
+     ========================================================================== */
+  --r-ui-control-h-xs: 24px;
+  --r-ui-control-h-sm: 30px;
+  --r-ui-control-h-md: 34px;
+  --r-ui-control-h-lg: 40px;
+
+  /* ==========================================================================
+     11. HORIZONTAL SCROLL & FADE GRADIENT MASKS
      Clean overflow handling for icon rails, tabs, and filter chip carousels.
      ========================================================================== */
   --r-ui-mask-fade-start: linear-gradient(to right, transparent, black 24px);
