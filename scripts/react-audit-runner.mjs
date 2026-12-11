@@ -587,6 +587,37 @@ check('DonutChart: figure carries no duplicate aria-label', chartLabels.donutFig
 check('Gauge: explicit label wins over computed percent', chartLabels.gauge === 'Monthly API quota' && chartLabels.gaugeFigure === null, chartLabels.gauge);
 check('Sparkline: explicit label applied', chartLabels.spark === 'Latency trend', chartLabels.spark);
 
+// ---------- Presentational exports (Card/Badge/Avatar/Timeline/StatCard/Skeleton) ----------
+const pres = await page.evaluate(() => {
+  const q = (s) => document.querySelector(s);
+  const qa = (s) => Array.from(document.querySelectorAll(s));
+  return {
+    cardTitleTag: q('#fixture-card h3')?.tagName || '',
+    cardTitleText: q('#fixture-card h3')?.textContent?.trim() || '',
+    cardVariant: q('#fixture-card .r-ui-card')?.className.includes('r-ui-card--primary') || false,
+    badgeClass: q('#fixture-badge-avatar .r-ui-badge')?.className || '',
+    badgeDotHidden: q('#fixture-badge-avatar .r-ui-badge-dot')?.getAttribute('aria-hidden'),
+    avatarLabel: q('#fixture-badge-avatar [role="img"]')?.getAttribute('aria-label') || '',
+    avatarInitialsHidden: q('#fixture-badge-avatar [role="img"] span[aria-hidden]')?.getAttribute('aria-hidden'),
+    groupLabel: q('#fixture-badge-avatar [role="group"]')?.getAttribute('aria-label') || '',
+    moreRole: q('#fixture-badge-avatar .r-ui-avatar__more')?.getAttribute('role'),
+    moreLabel: q('#fixture-badge-avatar .r-ui-avatar__more')?.getAttribute('aria-label') || '',
+    timelineItems: qa('#fixture-timeline-stat li').length,
+    timelineFirst: qa('#fixture-timeline-stat li')[0]?.textContent.includes('Deploy') || false,
+    statDeltaNegText: qa('#fixture-timeline-stat .r-ui-stat-card__delta')[0]?.textContent?.trim() || '',
+    statDeltaPos: qa('#fixture-timeline-stat .r-ui-stat-card__delta')[1]?.className.includes('is-positive') || false,
+    skeletonHidden: q('#fixture-skeleton [aria-hidden="true"]') !== null,
+    skeletonFocusable: qa('#fixture-skeleton button, #fixture-skeleton input, #fixture-skeleton a[href]').length,
+  };
+});
+check('Card: Title renders h3 with text + variant class', pres.cardTitleTag === 'H3' && pres.cardTitleText === 'Gateway healthy' && pres.cardVariant, `${pres.cardTitleTag}/${pres.cardVariant}`);
+check('Badge: success intent class + pulse dot aria-hidden', pres.badgeClass.includes('r-ui-badge--success') && pres.badgeDotHidden === 'true', pres.badgeClass);
+check('Avatar: role=img label includes name+status, initials hidden', pres.avatarLabel === 'Rafi Cahyadi, online' && pres.avatarInitialsHidden === 'true', pres.avatarLabel);
+check('AvatarGroup: group label + "+1 more" chip has role=img + label', pres.groupLabel === '5 people' && pres.moreRole === 'img' && pres.moreLabel === '1 more', `${pres.groupLabel}/${pres.moreRole}/${pres.moreLabel}`);
+check('Timeline: renders ol items with content', pres.timelineItems === 2 && pres.timelineFirst);
+check('StatCard: negative delta shows -12% without is-positive; positive gets is-positive', pres.statDeltaNegText.includes('-12') && pres.statDeltaPos, pres.statDeltaNegText);
+check('Skeleton: aria-hidden placeholder with no focusable descendants', pres.skeletonHidden && pres.skeletonFocusable === 0);
+
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);
 await browser.close();

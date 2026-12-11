@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.7.2] - 2026-12-11
+
+### Added
+- React runtime audit coverage extended from 75 to 82 assertions: presentational exports `Card` (h3 title + variant class), `Badge` (intent class + aria-hidden pulse dot), `Avatar` (role=img name/status label, hidden initials), `AvatarGroup` (group label, "+N more" chip), `Timeline` (list items), `StatCard` (delta sign semantics), and `Skeleton` (aria-hidden, no focusable descendants). All passed against the real components.
+
+### Fixed
+- `AvatarGroup` overflow chip (`+N`) now carries `role="img"` so its `aria-label` ("N more") is actually exposed to assistive tech instead of being ignored on a plain span.
+- Dashboard-kit spec class drift resolved: chart sections now name the real components/classes (`AreaChart`/`BarChart`/`DonutChart` · `.r-ui-chart`, `ProgressBar` · `.r-ui-progress-track`, `Gauge` · `.r-ui-chart`), `DateTimePicker` is documented as composing DatePicker + TimePicker (it emits no `.r-ui-datetime-picker` wrapper), context menus reference `.r-ui-dropdown-menu`, and §§8.4/8.5 name `KeyValueListInput` (`.r-ui-kv-editor`) and `JsonViewer` (`.r-ui-json`). A class-authority note clarifies that shell/pattern classes (sidebar/header/page-header/filter-bar/telemetry-ribbon/uptime-strip/terminal/nav-group-title) are consumer-authored patterns, with showcase equivalents named (cockpit demo sidebar/header, telemetry strip).
+
 ## [4.7.1] - 2026-12-11
 
 ### Added

@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.7.1)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.7.2)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.

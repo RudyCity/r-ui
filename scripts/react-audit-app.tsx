@@ -10,8 +10,12 @@ import {
   Accordion,
   Alert,
   AreaChart,
+  Avatar,
+  AvatarGroup,
+  Badge,
   BarChart,
   Breadcrumb,
+  Card,
   CheckboxCardGroup,
   CheckboxGroup,
   ColorSwatchPicker,
@@ -44,14 +48,17 @@ import {
   SearchableSelect,
   SegmentedControl,
   Select,
+  Skeleton,
   SliderField,
   Sparkline,
+  StatCard,
   Stepper,
   SwitchField,
   Tabs,
   TagInput,
   TextField,
   TimePicker,
+  Timeline,
   ToastProvider,
   Tooltip,
   ToggleGroup,
@@ -630,6 +637,48 @@ function App() {
         <div id="chartSpark">
           <Sparkline data={[1, 5, 3]} label="Latency trend" />
         </div>
+      </section>
+
+      <section id="fixture-card">
+        <Card>
+          <Card.Header>
+            <Card.Title>Gateway healthy</Card.Title>
+          </Card.Header>
+          <Card.Body>edge-eu-01 reporting normally.</Card.Body>
+          <Card.Footer>Updated 2m ago</Card.Footer>
+        </Card>
+      </section>
+
+      <section id="fixture-badge-avatar">
+        <Badge intent="success" pulse>
+          Healthy
+        </Badge>
+        <Avatar name="Rafi Cahyadi" status="online" />
+        <AvatarGroup
+          people={[
+            { name: 'Rafi Cahyadi', status: 'online' },
+            { name: 'Amelia Mahesa' },
+            { name: 'Bagus Prasetyo', status: 'away' },
+            { name: 'Sinta Nugraha' },
+            { name: 'Dewi Lestari' },
+          ]}
+          max={4}
+        />
+      </section>
+
+      <section id="fixture-timeline-stat">
+        <Timeline
+          items={[
+            { id: 'dep', title: 'Deploy finished', description: 'edge-eu-01', time: '09:41', intent: 'success' },
+            { id: 'alert', title: 'Latency alert resolved', time: '10:07', intent: 'warning' },
+          ]}
+        />
+        <StatCard label="p95 latency" value="142 ms" delta={-12} hint="vs yesterday" />
+        <StatCard label="Uptime" value="99.98%" delta={2} hint="90 days" />
+      </section>
+
+      <section id="fixture-skeleton">
+        <Skeleton width={200} height={16} />
       </section>
     </main>
     </ToastProvider>

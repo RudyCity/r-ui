@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.7.1)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.7.2)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -3079,7 +3079,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.7.1)
+   EXTENDED COMPONENT SUITE (v4.7.2)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3168,7 +3168,7 @@ export function AvatarGroup({
         <Avatar key={`${person.name}-${index}`} name={person.name} src={person.src} status={person.status} size={size} unstyled={unstyled} />
       ))}
       {rest > 0 && (
-        <span className={unstyled ? '' : 'r-ui-avatar__more'} style={{ width: size, height: size, fontSize: Math.max(10, Math.round(size * 0.34)) }} aria-label={`${rest} more`}>
+        <span role="img" className={unstyled ? '' : 'r-ui-avatar__more'} style={{ width: size, height: size, fontSize: Math.max(10, Math.round(size * 0.34)) }} aria-label={`${rest} more`}>
           +{rest}
         </span>
       )}
@@ -3626,7 +3626,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.7.1)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.7.2)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.
