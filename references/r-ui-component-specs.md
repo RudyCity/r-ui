@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.5)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.6)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.
@@ -1168,8 +1168,10 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
 
 ## 12. Modal Dialog & Slide-Over Inspector Drawer
 ```css
-/* Modal Backdrop & Dialog */
-.r-ui-modal-backdrop {
+/* Modal Backdrop & Dialog — class names match what <Modal> actually
+   renders: .r-ui-overlay-backdrop (shared backdrop), .r-ui-modal-surface,
+   .r-ui-modal__header / __title / __body / __footer. */
+.r-ui-overlay-backdrop {
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.65);
@@ -1182,7 +1184,7 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   animation: r-ui-fade-in 0.18s ease;
 }
 
-.r-ui-modal {
+.r-ui-modal-surface {
   background-color: var(--r-ui-color-surface);
   border: 1px solid var(--r-ui-color-border-strong);
   border-radius: var(--r-ui-radius-md);
@@ -1195,7 +1197,7 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   animation: r-ui-modal-in 0.2s var(--r-ui-ease-spring);
 }
 
-.r-ui-modal-header {
+.r-ui-modal__header {
   padding: 14px 18px;
   border-bottom: 1px solid var(--r-ui-color-border-standard);
   display: flex;
@@ -1205,13 +1207,13 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   font-size: 0.9375rem;
 }
 
-.r-ui-modal-body {
+.r-ui-modal__body {
   padding: 18px;
   overflow-y: auto;
   max-height: 70vh;
 }
 
-.r-ui-modal-footer {
+.r-ui-modal__footer {
   padding: 12px 18px;
   border-top: 1px solid var(--r-ui-color-border-standard);
   background-color: var(--r-ui-color-surface-elevated);

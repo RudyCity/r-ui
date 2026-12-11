@@ -1,5 +1,5 @@
 /**
- * r-ui Core Icon Set (v4.6.5)
+ * r-ui Core Icon Set (v4.6.6)
  * 38 bespoke glyphs on the 24x24 optical grid, 1.5px stroke, currentColor only.
  * No third-party icon package, no sprite sheet, no runtime fetch: import the
  * single icon a surface needs and let the theme carry the colour.
@@ -159,13 +159,14 @@ export function RUiIcon({
   className?: string;
   label?: string;
 }) {
+  const tier = size <= 14 ? 'micro' : size <= 16 ? 'sm' : size <= 20 ? 'md' : size <= 24 ? 'lg' : 'xl';
   return (
     <svg
       viewBox="0 0 24 24"
       width={size}
       height={size}
       strokeWidth={strokeWidth}
-      className={className}
+      className={`r-ui-icon r-ui-icon--${tier} ${className}`.trim()}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}

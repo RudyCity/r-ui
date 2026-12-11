@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.5)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.6)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -3079,7 +3079,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.6.5)
+   EXTENDED COMPONENT SUITE (v4.6.6)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3626,7 +3626,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.6.5)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.6.6)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.

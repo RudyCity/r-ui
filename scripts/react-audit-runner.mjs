@@ -517,6 +517,55 @@ const toastGone = await page.evaluate(() =>
 );
 check('ToastItem: Enter on Dismiss removes the toast', toastGone);
 
+// ---------- Alert ----------
+await page.focus('#fixture-alert button[aria-label="Dismiss alert"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+const alertGone = await page.evaluate(() => !document.querySelector('#fixture-alert [role="alert"]'));
+check('Alert: Enter on Dismiss removes alert + fires onDismiss', alertGone && (await text('#alertValue')) === 'dismissed', await text('#alertValue'));
+
+// ---------- Breadcrumb ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-breadcrumb button')).find((b) => b.textContent.trim() === 'Fleet')?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('Breadcrumb: Enter on Fleet item fires onClick', (await text('#crumbValue')) === 'fleet', await text('#crumbValue'));
+
+// ---------- JsonViewer ----------
+const jsonExpandedBefore = await page.$eval('#fixture-jsonviewer button[aria-expanded]', (el) => el.getAttribute('aria-expanded')).catch(() => null);
+await page.evaluate(() => {
+  document.querySelector('#fixture-jsonviewer button[aria-expanded]')?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+const jsonExpandedAfter = await page.$eval('#fixture-jsonviewer button[aria-expanded]', (el) => el.getAttribute('aria-expanded')).catch(() => null);
+check('JsonViewer: Enter toggles branch aria-expanded', jsonExpandedBefore !== jsonExpandedAfter && jsonExpandedAfter !== null, `${jsonExpandedBefore}->${jsonExpandedAfter}`);
+
+// ---------- Pagination ----------
+await page.focus('#fixture-pagination button:last-of-type');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('Pagination: Enter on Next advances to page 2', (await text('#pageValue')) === '2', await text('#pageValue'));
+
+// ---------- Tooltip ----------
+await page.focus('#tooltipTrigger');
+const tooltipText = await page.$eval('#fixture-tooltip [role="tooltip"]', (el) => el.textContent.trim()).catch(() => '');
+check('Tooltip: trigger focusable + tooltip text present in DOM', tooltipText.includes('scale automatically'), tooltipText);
+
+// ---------- DateTimePicker (DatePicker + TimePicker composition) ----------
+await page.evaluate(() => {
+  document.querySelector('#fixture-datetime button[aria-haspopup="dialog"]')?.click();
+});
+await page.waitForSelector('#fixture-datetime .r-ui-calendar-day', { timeout: 5000 }).catch(() => null);
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-datetime .r-ui-calendar-day'))
+    .find((b) => b.textContent.trim() === '15' && !b.classList.contains('is-outside'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+check('DateTimePicker: Enter on day 15 sets date, preserves time', (await text('#dateTimeValue')) === '2026-12-15 09:00', await text('#dateTimeValue'));
+
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);
 await browser.close();

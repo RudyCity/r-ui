@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.6] - 2026-12-11
+
+### Added
+- React runtime audit coverage extended from 42 to 69 assertions: `Alert` dismiss, `Breadcrumb` item activation, `JsonViewer` branch toggle, `Pagination` next-page, `Tooltip` trigger focusability, and `DateTimePicker` date selection preserving time. All passed against the real components.
+- Icon and micro-typography utilities shipped in `r-ui-tokens.css` (spec sections 17–18): `.r-ui-icon` base + size tiers (micro/sm/md/lg/xl) and `.r-ui-text-kpi/-section-title/-ui/-caption/-nano`, previously documented only in specs.
+
+### Fixed
+- `RUiIcon` now emits the documented `r-ui-icon r-ui-icon--<tier>` classes (tier derived from the `size` prop) alongside any consumer className, so spec section 17 styles actually apply.
+- Component-spec section 12 modal classes aligned with what `<Modal>` renders (`.r-ui-overlay-backdrop`, `.r-ui-modal-surface`, `.r-ui-modal__header/__title/__body/__footer`); the previous spec names (`.r-ui-modal-backdrop`, `.r-ui-modal`, `.r-ui-modal-header`, …) matched nothing the component produces.
+- Showcase tooltip now also reveals on `:focus-within` (matching the spec CSS), not only on hover.
+- SKILL pillar inventory now names `ProgressBar`, `FormGrid`/`FormSection`/`FormActions`, and `ToastStack` (`ToastProvider` + `useToast`), which were exported but undocumented. Drift audit also re-verified: 38 icon glyphs defined and every icon name used by components exists; component-count claims (70+) match the 69 component exports + `useToast` hook.
+
 ## [4.6.5] - 2026-12-11
 
 ### Added

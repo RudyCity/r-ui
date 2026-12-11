@@ -1,5 +1,5 @@
 /**
- * r-ui Design Tokens (v4.6.5)
+ * r-ui Design Tokens (v4.6.6)
  * Default Namespace: --r-ui-* (Baseline for greenfield projects)
  * Adaptive Rule: In projects with an existing design system/tokens, map directly to project tokens without forcing --r-ui-*
  * Principles: Zero-Neon, Anti-Heavy Shadows, Crisp Micro-Elevation, W3C Standards
@@ -180,4 +180,61 @@
   --r-ui-mask-fade-start: linear-gradient(to right, transparent, black 24px);
   --r-ui-mask-fade-end: linear-gradient(to left, transparent, black 24px);
   --r-ui-mask-fade-x: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+
+/* ==========================================================================
+   12. OPTICAL ICON SIZE UTILITIES (spec section 17)
+   RUiIcon emits .r-ui-icon + a size-tier class by default; these classes
+   are the shipped definitions behind that contract.
+   ========================================================================== */
+.r-ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: currentColor;
+}
+.r-ui-icon--micro { width: var(--r-ui-icon-micro, 12px); height: var(--r-ui-icon-micro, 12px); stroke-width: var(--r-ui-icon-stroke-heavy, 2); }
+.r-ui-icon--sm { width: var(--r-ui-icon-sm, 16px); height: var(--r-ui-icon-sm, 16px); stroke-width: var(--r-ui-icon-stroke-std, 1.5); }
+.r-ui-icon--md { width: var(--r-ui-icon-md, 20px); height: var(--r-ui-icon-md, 20px); stroke-width: var(--r-ui-icon-stroke-std, 1.5); }
+.r-ui-icon--lg { width: var(--r-ui-icon-lg, 24px); height: var(--r-ui-icon-lg, 24px); stroke-width: var(--r-ui-icon-stroke-std, 1.5); }
+.r-ui-icon--xl { width: var(--r-ui-icon-xl, 32px); height: var(--r-ui-icon-xl, 32px); stroke-width: var(--r-ui-icon-stroke-thin, 1.25); }
+
+/* ==========================================================================
+   13. MICRO-TYPOGRAPHY UTILITIES (spec section 18)
+   ========================================================================== */
+.r-ui-text-kpi {
+  font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.25rem);
+  line-height: var(--r-ui-leading-tight, 1.15);
+  font-weight: 800;
+  letter-spacing: var(--r-ui-tracking-hero, -0.035em);
+  font-variant-numeric: tabular-nums;
+}
+.r-ui-text-section-title {
+  font-size: 0.875rem;
+  line-height: var(--r-ui-leading-snug, 1.35);
+  font-weight: 600;
+  letter-spacing: var(--r-ui-tracking-title, -0.02em);
+  color: var(--r-ui-color-text-primary);
+}
+.r-ui-text-ui {
+  font-size: 0.8125rem;
+  line-height: var(--r-ui-leading-snug, 1.35);
+  font-weight: 500;
+  color: var(--r-ui-color-text-primary);
+}
+.r-ui-text-caption {
+  font-size: var(--r-ui-font-caption, 0.6875rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: var(--r-ui-tracking-wide, 0.04em);
+  text-transform: uppercase;
+  color: var(--r-ui-color-text-tertiary);
+}
+.r-ui-text-nano {
+  font-size: var(--r-ui-font-nano, 0.625rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: var(--r-ui-tracking-wider, 0.08em);
+  font-variant-numeric: tabular-nums;
+  color: var(--r-ui-color-text-muted);
 }

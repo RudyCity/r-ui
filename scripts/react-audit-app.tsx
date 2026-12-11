@@ -8,6 +8,8 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Accordion,
+  Alert,
+  Breadcrumb,
   CheckboxCardGroup,
   CheckboxGroup,
   ColorSwatchPicker,
@@ -17,6 +19,7 @@ import {
   DataTable,
   DatePicker,
   DateRangePicker,
+  DateTimePicker,
   DestructiveConfirmDialog,
   Drawer,
   DropdownMenu,
@@ -24,12 +27,14 @@ import {
   DualRangeSlider,
   FadeRail,
   InputWithSelect,
+  JsonViewer,
   KeyValueListInput,
   Modal,
   MonthPicker,
   MultiSelect,
   NumberStepper,
   OtpInput,
+  Pagination,
   PasswordField,
   RadioCardGroup,
   SearchableSelect,
@@ -43,6 +48,7 @@ import {
   TextField,
   TimePicker,
   ToastProvider,
+  Tooltip,
   ToggleGroup,
   TreeView,
   useToast,
@@ -100,6 +106,10 @@ function App() {
   const [destructiveDone, setDestructiveDone] = useState('');
   const [stepCurrent, setStepCurrent] = useState('profile');
   const [stepClicked, setStepClicked] = useState('');
+  const [alertDismissed, setAlertDismissed] = useState('');
+  const [crumbClicked, setCrumbClicked] = useState('');
+  const [pageNum, setPageNum] = useState(1);
+  const [dateTimeValue, setDateTimeValue] = useState({ date: '2026-12-10', time: '09:00' });
 
   const sortedRows = [...TABLE_ROWS].sort((a, b) =>
     sortAsc ? a.p95 - b.p95 : b.p95 - a.p95,
@@ -529,6 +539,53 @@ function App() {
         <h2>ToastProvider / useToast</h2>
         <ToastProbe />
         <div id="toastProbeValue">ready</div>
+      </section>
+
+      <section id="fixture-alert">
+        <h2>Alert</h2>
+        <Alert intent="error" dismissible onDismiss={() => setAlertDismissed('dismissed')}>
+          <Alert.Title>Node endpoint unreachable</Alert.Title>
+          <Alert.Description>edge-eu-01 stopped reporting heartbeats 4 minutes ago.</Alert.Description>
+        </Alert>
+        <div id="alertValue">{alertDismissed || 'visible'}</div>
+      </section>
+
+      <section id="fixture-breadcrumb">
+        <h2>Breadcrumb</h2>
+        <Breadcrumb
+          items={[
+            { id: 'fleet', label: 'Fleet', onClick: () => setCrumbClicked('fleet') },
+            { id: 'region', label: 'eu-west-1a', onClick: () => setCrumbClicked('region') },
+            { id: 'self', label: 'edge-eu-01' },
+          ]}
+        />
+        <div id="crumbValue">{crumbClicked || 'none'}</div>
+      </section>
+
+      <section id="fixture-jsonviewer">
+        <h2>JsonViewer</h2>
+        <JsonViewer value={{ node: 'edge-eu-01', health: { p95: 142, replicas: 4 } }} initialDepth={1} />
+      </section>
+
+      <section id="fixture-pagination">
+        <h2>Pagination</h2>
+        <Pagination page={pageNum} totalPages={3} onPageChange={setPageNum} />
+        <div id="pageValue">{pageNum}</div>
+      </section>
+
+      <section id="fixture-tooltip">
+        <h2>Tooltip</h2>
+        <Tooltip content="Replicas scale automatically">
+          <button type="button" id="tooltipTrigger">
+            Hover or focus me
+          </button>
+        </Tooltip>
+      </section>
+
+      <section id="fixture-datetime">
+        <h2>DateTimePicker</h2>
+        <DateTimePicker label="Maintenance window" value={dateTimeValue} onChange={setDateTimeValue} />
+        <div id="dateTimeValue">{dateTimeValue.date} {dateTimeValue.time}</div>
       </section>
     </main>
     </ToastProvider>
