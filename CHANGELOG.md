@@ -6,9 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.3.0] - 2026-12-11
+
+### Added
+- Showcase Card 8 (Pillar 4): live `AreaChart`, `BarChart`, `DonutChart`, and `Gauge` demos plus `StatCard`/`Sparkline` telemetry row with realistic edge-gateway data — the v4.2.0 charts previously had no showcase presence.
+- Showcase Card 9 (Extended Suite): `Badge` intents, `AvatarGroup` with presence dots, interactive `Tabs` and `Accordion`, `Timeline`, `Stepper`, and `JsonViewer`.
+- Showcase Card 10 (Command Surface): filterable `CommandPalette` demo with `Ctrl+K` focus and arrow-key active item, plus a slide-over `Drawer` node inspector.
+- `scripts/check-types.mjs`: reproducible strict TypeScript check for all reference implementations. Copies the `.tsx`/contract files into a temp fixture, installs `react`/`@types/react`/`typescript` there once, and runs `tsc` with `strict: true`; the repo itself stays dependency-free.
+
 ### Fixed
 - `scripts/gen-themes.mjs` now reads the canonical version from `SKILL.md` frontmatter instead of a hardcoded `v4.0.0`, so regenerating the theme CSS no longer regresses the generated file headers.
 - Removed a duplicated `FieldEnvelope` helper introduced by merging the parallel v3.6.0 line, and corrected a stale `5-canvas/8-accent` reference in the Section 9 form policy to the current 12-canvas/12-accent engine.
+- Showcase mojibake: 29 replacement-character artifacts (arrows/dashes from earlier edits) replaced with correct UTF-8 symbols and inline SVG chevrons.
 
 ## [4.2.0] - 2026-12-05
 

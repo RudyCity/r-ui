@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>r-ui Interactive Showcase (v4.2.0)</title>
+  <title>r-ui Interactive Showcase (v4.3.0)</title>
   <link rel="stylesheet" href="../r-ui-tokens.css">
   <link rel="stylesheet" href="../r-ui-themes.css">
   <link rel="stylesheet" href="../r-ui-color-themes.css">
@@ -464,7 +464,7 @@
     }
 
     /* ==========================================================================
-       v4.2.0 Single-Screen Cockpit, Icon Scroll Rail & Dropdowns
+       v4.3.0 Single-Screen Cockpit, Icon Scroll Rail & Dropdowns
        ========================================================================== */
     .r-ui-cockpit-demo {
       width: 100%;
@@ -695,7 +695,7 @@
     }
 
     /* ==========================================================================
-       v4.2.0 Actionable Toast Stack & Tactile Copy Styling
+       v4.3.0 Actionable Toast Stack & Tactile Copy Styling
        ========================================================================== */
     .r-ui-toast-container {
       position: fixed;
@@ -891,7 +891,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* v4.2.0 Unified Componentized Form & Date/Date-Range Picker */
+    /* v4.3.0 Unified Componentized Form & Date/Date-Range Picker */
     .r-ui-form { display: flex; flex-direction: column; gap: var(--r-ui-space-4); width: 100%; }
     .r-ui-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--r-ui-space-4); }
     @media (max-width: 720px) { .r-ui-form-grid { grid-template-columns: 1fr; } }
@@ -1110,6 +1110,65 @@
     .r-ui-tree-children { padding-left: 16px; margin-left: 8px; border-left: 1px solid var(--r-ui-color-border-subtle); display: flex; flex-direction: column; gap: 2px; }
     .r-ui-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--r-ui-color-border-strong); border-top-color: var(--r-ui-color-accent-primary); border-radius: 50%; animation: r-ui-spin 0.7s linear infinite; }
     @keyframes r-ui-spin { to { transform: rotate(360deg); } }
+    /* v4.3.0: Visualization (Pillar 4), Extended Suite & Command Surface */
+    .r-ui-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .r-ui-chart { border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-md); background: var(--r-ui-color-surface-elevated); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .r-ui-chart__title { font-size: 13px; font-weight: 600; color: var(--r-ui-color-text-primary); display: flex; justify-content: space-between; align-items: baseline; }
+    .r-ui-chart__value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .r-ui-chart__caption { font-size: 11px; color: var(--r-ui-color-text-muted); }
+    .r-ui-chart__legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--r-ui-color-text-secondary); }
+    .r-ui-chart__legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .r-ui-chart__swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    .r-ui-bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 104px; padding-top: 8px; }
+    .r-ui-bar-chart__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .r-ui-bar-chart__bar { width: 100%; max-width: 28px; border-radius: 3px 3px 0 0; background: var(--r-ui-color-accent-primary); }
+    .r-ui-bar-chart__bar.is-muted { background: var(--r-ui-color-border-strong); }
+    .r-ui-bar-chart__label { font-size: 10px; color: var(--r-ui-color-text-muted); font-variant-numeric: tabular-nums; }
+    .r-ui-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .r-ui-stat-card { border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-md); background: var(--r-ui-color-surface-elevated); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+    .r-ui-stat-card__label { font-size: 11px; color: var(--r-ui-color-text-secondary); font-weight: 600; }
+    .r-ui-stat-card__value { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .r-ui-stat-card__delta { font-size: 11px; font-weight: 600; }
+    .r-ui-stat-card__delta.is-good { color: var(--r-ui-color-success); }
+    .r-ui-stat-card__delta.is-bad { color: var(--r-ui-color-error); }
+    .r-ui-sparkline { display: block; margin-top: 6px; }
+    .r-ui-avatar-group { display: inline-flex; align-items: center; }
+    .r-ui-avatar { position: relative; width: 32px; height: 32px; border-radius: var(--r-ui-radius-full); border: 1px solid var(--r-ui-color-border-standard); background: var(--r-ui-color-surface-overlay); color: var(--r-ui-color-text-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; margin-left: -8px; }
+    .r-ui-avatar:first-child { margin-left: 0; }
+    .r-ui-avatar__status { position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: var(--r-ui-radius-full); background: var(--r-ui-color-success); border: 2px solid var(--r-ui-color-surface-elevated); }
+    .r-ui-avatar__status.is-away { background: var(--r-ui-color-warning); }
+    .r-ui-tabs-nav { display: inline-flex; gap: 2px; border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-xs); background: var(--r-ui-color-surface-elevated); padding: 2px; }
+    .r-ui-tab-btn { height: 28px; padding: 0 12px; border: none; border-radius: 2px; background: transparent; color: var(--r-ui-color-text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .r-ui-tab-btn.is-selected { background: var(--r-ui-color-accent-primary); color: var(--r-ui-color-text-inverse); }
+    .r-ui-accordion-item { border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-xs); background: var(--r-ui-color-surface-elevated); }
+    .r-ui-accordion-header { width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 12px; background: transparent; border: none; color: var(--r-ui-color-text-primary); font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; }
+    .r-ui-accordion-content { padding: 0 12px 12px; font-size: 12px; color: var(--r-ui-color-text-secondary); }
+    .r-ui-timeline { display: flex; flex-direction: column; gap: 12px; }
+    .r-ui-timeline__item { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; }
+    .r-ui-timeline__dot { flex: none; width: 9px; height: 9px; margin-top: 4px; border-radius: var(--r-ui-radius-full); background: var(--r-ui-color-accent-primary); }
+    .r-ui-timeline__time { color: var(--r-ui-color-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .r-ui-stepper { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+    .r-ui-stepper__step { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary); }
+    .r-ui-stepper__node { width: 22px; height: 22px; border-radius: var(--r-ui-radius-full); border: 1px solid var(--r-ui-color-border-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; background: var(--r-ui-color-surface-elevated); }
+    .r-ui-stepper__step.is-done { color: var(--r-ui-color-text-primary); }
+    .r-ui-stepper__step.is-done .r-ui-stepper__node { background: var(--r-ui-color-accent-primary); border-color: var(--r-ui-color-accent-primary); color: var(--r-ui-color-text-inverse); }
+    .r-ui-stepper__step.is-current { color: var(--r-ui-color-text-primary); }
+    .r-ui-stepper__step.is-current .r-ui-stepper__node { border-color: var(--r-ui-color-accent-primary); color: var(--r-ui-color-accent-primary); }
+    .r-ui-stepper__line { width: 28px; height: 1px; background: var(--r-ui-color-border-strong); margin: 0 8px; }
+    .r-ui-json-viewer { border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-xs); background: var(--r-ui-color-surface-elevated); padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.55; color: var(--r-ui-color-text-secondary); overflow-x: auto; margin: 0; }
+    .r-ui-command { border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-md); background: var(--r-ui-color-surface-elevated); overflow: hidden; max-width: 560px; }
+    .r-ui-command-input-wrapper { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--r-ui-color-border-subtle); }
+    .r-ui-command-input { flex: 1; height: 40px; border: none; background: transparent; color: var(--r-ui-color-text-primary); font-size: 13px; outline: none; }
+    .r-ui-command-list { display: flex; flex-direction: column; padding: 6px; gap: 2px; max-height: 240px; overflow-y: auto; }
+    .r-ui-command-group-heading { padding: 6px 8px 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--r-ui-color-text-muted); }
+    .r-ui-command-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-ui-radius-xs); background: transparent; color: var(--r-ui-color-text-primary); font-size: 13px; cursor: pointer; text-align: left; }
+    .r-ui-command-item.is-active { background: rgba(56, 189, 248, 0.10); border-color: rgba(56, 189, 248, 0.35); }
+    .r-ui-command-item kbd { font-size: 10px; color: var(--r-ui-color-text-muted); border: 1px solid var(--r-ui-color-border-standard); border-radius: 4px; padding: 1px 5px; font-family: ui-monospace, monospace; }
+    .r-ui-command-empty { padding: 16px 8px; font-size: 12px; color: var(--r-ui-color-text-muted); text-align: center; }
+    .r-ui-drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; transition: opacity var(--r-ui-duration-normal) ease; z-index: 80; }
+    .r-ui-drawer-overlay.is-open { opacity: 1; pointer-events: auto; }
+    .r-ui-drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 88vw); background: var(--r-ui-color-surface-elevated); border-left: 1px solid var(--r-ui-color-border-standard); transform: translateX(100%); transition: transform var(--r-ui-duration-normal) ease; z-index: 81; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .r-ui-drawer.is-open { transform: translateX(0); }
   </style>
 </head>
 <body>
@@ -1118,7 +1177,7 @@
     <header class="r-ui-navbar">
       <div class="r-ui-brand">
         <span>r-ui</span>
-        <span class="r-ui-badge">v4.2.0 Live</span>
+        <span class="r-ui-badge">v4.3.0 Live</span>
       </div>
 
       <div style="display: flex; align-items: center; gap: var(--r-ui-space-3); flex-wrap: wrap;">
@@ -1182,12 +1241,12 @@
 
     <!-- Bento Grid Modules -->
     <main class="r-ui-bento" id="bentoContainer">
-      <!-- Card 0: Viewport-Fit Single-Screen Cockpit Studio (v4.2.0) -->
+      <!-- Card 0: Viewport-Fit Single-Screen Cockpit Studio (v4.3.0) -->
       <article class="r-ui-card r-ui-bento-full" style="padding: var(--r-ui-space-5);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px;">
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="r-ui-badge" style="background: rgba(56, 189, 248, 0.12);">v4.2.0 Innovation</span>
+              <span class="r-ui-badge" style="background: rgba(56, 189, 248, 0.12);">v4.3.0 Innovation</span>
               <h2 style="font-size: var(--r-ui-font-h3); font-weight: 700;">Single-Screen Cockpit Studio</h2>
             </div>
             <p style="color: var(--r-ui-color-text-secondary); font-size: 13px; margin-top: 4px;">
@@ -1562,12 +1621,12 @@
         </div>
       </article>
 
-      <!-- Card 6: v4.2.0 Actionable Notification Architecture -->
+      <!-- Card 6: v4.3.0 Actionable Notification Architecture -->
       <article class="r-ui-card r-ui-bento-hero" style="grid-column: 1 / -1;">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--r-ui-space-3); margin-bottom: var(--r-ui-space-3);">
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="r-ui-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">v4.2.0 Pillar 6</span>
+              <span class="r-ui-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">v4.3.0 Pillar 6</span>
               <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Actionable Notifications & Above-Form Context Anchoring</h3>
             </div>
             <p style="color: var(--r-ui-color-text-secondary); font-size: 13px; margin-top: 4px;">
@@ -1681,11 +1740,11 @@
         </div>
       </article>
 
-      <!-- Card 7: v4.2.0 Unified Componentized Form Suite (Law 9: Zero Native Forms) -->
+      <!-- Card 7: v4.3.0 Unified Componentized Form Suite (Law 9: Zero Native Forms) -->
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Law 9 • v4.2.0</span>
+            <span class="r-ui-badge">Law 9 • v4.3.0</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Consistent Componentized Form Suite (Zero Native Controls)</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Unified 34px control height across Date, Date-Range, Select, Multi-Select, Stepper & Inputs</span>
@@ -1914,6 +1973,234 @@
     </main>
   </div>
 
+      <!-- Card 8: Pillar 4 Visualization — AreaChart, BarChart, DonutChart, Gauge, Sparkline & StatCard (dependency-free SVG) -->
+      <article class="r-ui-card r-ui-bento-full">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="r-ui-badge">Pillar 4 — v4.3.0</span>
+            <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Visualization &amp; Telemetry (Charts, Sparklines, Stat Cards)</h3>
+          </div>
+          <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Zero-dependency SVG charts driven by canvas/accent tokens — no charting library</span>
+        </div>
+
+        <div class="r-ui-stat-row">
+          <div class="r-ui-stat-card">
+            <span class="r-ui-stat-card__label">p95 Latency — edge-eu-01</span>
+            <span class="r-ui-stat-card__value">142<span style="font-size: 13px; color: var(--r-ui-color-text-secondary);"> ms</span></span>
+            <span class="r-ui-stat-card__delta is-good">↓ 12% vs yesterday</span>
+            <svg class="r-ui-sparkline" width="100%" height="28" viewBox="0 0 160 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,20 22,17 44,19 66,13 88,15 110,9 132,11 160,6" fill="none" stroke="var(--r-ui-color-accent-primary)" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="r-ui-stat-card">
+            <span class="r-ui-stat-card__label">Error Rate — checkout API</span>
+            <span class="r-ui-stat-card__value">0.8%</span>
+            <span class="r-ui-stat-card__delta is-bad">↑ 0.2pt vs yesterday</span>
+            <svg class="r-ui-sparkline" width="100%" height="28" viewBox="0 0 160 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 22,16 44,12 66,18 88,15 110,20 132,17 160,21" fill="none" stroke="var(--r-ui-color-error)" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="r-ui-stat-card">
+            <span class="r-ui-stat-card__label">Uptime — 90 days</span>
+            <span class="r-ui-stat-card__value">99.98%</span>
+            <span class="r-ui-stat-card__delta is-good">2 incidents resolved</span>
+            <svg class="r-ui-sparkline" width="100%" height="28" viewBox="0 0 160 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,10 30,10 55,10 70,18 95,10 125,10 160,10" fill="none" stroke="var(--r-ui-color-success)" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="r-ui-chart-grid">
+          <figure class="r-ui-chart" style="margin: 0;">
+            <span class="r-ui-chart__title">AreaChart <span style="font-size: 11px; color: var(--r-ui-color-text-muted);">requests / min</span></span>
+            <svg viewBox="0 0 320 110" width="100%" height="110" role="img" aria-label="Area chart of requests per minute rising from 820 to 1240 over 24 hours">
+              <path d="M0,82 C40,70 70,60 110,64 S190,40 230,44 S290,18 320,26 L320,110 L0,110 Z" fill="var(--r-ui-color-accent-primary)" opacity="0.16"/>
+              <path d="M0,82 C40,70 70,60 110,64 S190,40 230,44 S290,18 320,26" fill="none" stroke="var(--r-ui-color-accent-primary)" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <figcaption class="r-ui-chart__caption">Gateway ingress, edge-eu-01 — last 24h (820 — 1,240 req/min, peak 18:40).</figcaption>
+          </figure>
+
+          <figure class="r-ui-chart" style="margin: 0;">
+            <span class="r-ui-chart__title">BarChart <span style="font-size: 11px; color: var(--r-ui-color-text-muted);">orders / day</span></span>
+            <div class="r-ui-bar-chart" role="img" aria-label="Bar chart of completed orders per day, Saturday highest at 8.8 thousand">
+              <div class="r-ui-bar-chart__col"><div class="r-ui-bar-chart__bar is-muted" style="height: 44px;"></div><span class="r-ui-bar-chart__label">Mon</span></div>
+              <div class="r-ui-bar-chart__col"><div class="r-ui-bar-chart__bar" style="height: 61px;"></div><span class="r-ui-bar-chart__label">Tue</span></div>
+              <div class="r-ui-bar-chart__col"><div class="r-ui-bar-chart__bar is-muted" style="height: 53px;"></div><span class="r-ui-bar-chart__label">Wed</span></div>
+              <div class="r-ui-bar-chart__col"><div class="r-ui-bar-chart__bar" style="height: 78px;"></div><span class="r-ui-bar-chart__label">Thu</span></div>
+              <div class="r-ui-bar-chart__col"><div class="r-ui-bar-chart__bar" style="height: 69px;"></div><span class="r-ui-bar-chart__label">Fri</span></div>
+              <div class="r-ui-bar-chart__col"><div class="r-ui-bar-chart__bar" style="height: 92px;"></div><span class="r-ui-bar-chart__label">Sat</span></div>
+              <div class="r-ui-bar-chart__col"><div class="r-ui-bar-chart__bar is-muted" style="height: 83px;"></div><span class="r-ui-bar-chart__label">Sun</span></div>
+            </div>
+            <figcaption class="r-ui-chart__caption">Completed checkouts this week — 46.1k total, Saturday peak 8.8k.</figcaption>
+          </figure>
+
+          <figure class="r-ui-chart" style="margin: 0;">
+            <span class="r-ui-chart__title">DonutChart <span style="font-size: 11px; color: var(--r-ui-color-text-muted);">traffic split</span></span>
+            <div style="position: relative; width: 118px; height: 118px; margin: 4px auto;" role="img" aria-label="Donut chart: API 68 percent, webhooks 22 percent, batch jobs 10 percent">
+              <svg viewBox="0 0 118 118" width="118" height="118">
+                <circle cx="59" cy="59" r="44" fill="none" stroke="var(--r-ui-color-border-strong)" stroke-width="13"/>
+                <circle cx="59" cy="59" r="44" fill="none" stroke="var(--r-ui-color-accent-primary)" stroke-width="13" stroke-dasharray="188 88" transform="rotate(-90 59 59)"/>
+                <circle cx="59" cy="59" r="44" fill="none" stroke="var(--r-ui-color-success)" stroke-width="13" stroke-dasharray="61 215" stroke-dashoffset="-188" transform="rotate(-90 59 59)"/>
+              </svg>
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <span style="font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums;">68%</span>
+                <span style="font-size: 10px; color: var(--r-ui-color-text-muted);">API</span>
+              </div>
+            </div>
+            <figcaption class="r-ui-chart__caption">
+              <span class="r-ui-chart__legend">
+                <span><i class="r-ui-chart__swatch" style="background: var(--r-ui-color-accent-primary);"></i>API 68%</span>
+                <span><i class="r-ui-chart__swatch" style="background: var(--r-ui-color-success);"></i>Webhooks 22%</span>
+                <span><i class="r-ui-chart__swatch" style="background: var(--r-ui-color-border-strong);"></i>Batch 10%</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="r-ui-chart" style="margin: 0;">
+            <span class="r-ui-chart__title">Gauge <span style="font-size: 11px; color: var(--r-ui-color-text-muted);">monthly API quota</span></span>
+            <svg viewBox="0 0 180 100" width="100%" height="104" role="img" aria-label="Gauge showing 72 percent of monthly API quota used">
+              <path d="M20,90 A70,70 0 0 1 160,90" fill="none" stroke="var(--r-ui-color-border-strong)" stroke-width="11" stroke-linecap="round"/>
+              <path d="M20,90 A70,70 0 0 1 160,90" fill="none" stroke="var(--r-ui-color-accent-primary)" stroke-width="11" stroke-linecap="round" stroke-dasharray="158 220"/>
+              <line x1="90" y1="90" x2="127" y2="45" stroke="var(--r-ui-color-text-primary)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="90" cy="90" r="5" fill="var(--r-ui-color-text-primary)"/>
+            </svg>
+            <figcaption class="r-ui-chart__caption"><strong style="color: var(--r-ui-color-text-primary); font-variant-numeric: tabular-nums;">72%</strong> — 1.8M of 2.5M requests used, resets 1 Dec.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Card 9: Extended Suite — Badge, AvatarGroup, Tabs, Accordion, Timeline, Stepper, JsonViewer -->
+      <article class="r-ui-card r-ui-bento-full">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="r-ui-badge">Extended Suite — v4.3.0</span>
+            <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Identity, Navigation &amp; Read-Only Inspection</h3>
+          </div>
+          <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Badge — AvatarGroup — Tabs — Accordion — Timeline — Stepper — JsonViewer</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary); margin-bottom: 6px;">Badge intents</div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <span class="r-ui-badge">Default</span>
+                <span class="r-ui-badge r-ui-badge--accent">Accent</span>
+                <span class="r-ui-badge r-ui-badge--success"><span class="r-ui-badge-dot"></span>Healthy</span>
+                <span class="r-ui-badge r-ui-badge--warning"><span class="r-ui-badge-pulse"></span>Degraded</span>
+                <span class="r-ui-badge r-ui-badge--error">Outage</span>
+                <span class="r-ui-badge r-ui-badge--info">Info</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary); margin-bottom: 6px;">AvatarGroup — on-call rotation</div>
+              <span class="r-ui-avatar-group" aria-label="Rafi Cahyadi online, Amelia Mahesa online, Bagus Prasetyo away, and 3 more">
+                <span class="r-ui-avatar">RC<span class="r-ui-avatar__status"></span></span>
+                <span class="r-ui-avatar">AM<span class="r-ui-avatar__status"></span></span>
+                <span class="r-ui-avatar">BP<span class="r-ui-avatar__status is-away"></span></span>
+                <span class="r-ui-avatar">+3</span>
+              </span>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary); margin-bottom: 6px;">Tabs — gateway edge-eu-01</div>
+              <div class="r-ui-tabs-nav" role="tablist" aria-label="Gateway detail tabs">
+                <button type="button" class="r-ui-tab-btn is-selected" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+                <button type="button" class="r-ui-tab-btn" data-tab="telemetry" role="tab" aria-selected="false">Telemetry</button>
+                <button type="button" class="r-ui-tab-btn" data-tab="access" role="tab" aria-selected="false">Access</button>
+              </div>
+              <p id="showcaseTabPanel" style="font-size: 12px; color: var(--r-ui-color-text-secondary); margin-top: 8px;">2 vCPU / 4 GB — eu-west-1a — uptime 41 days, firmware 2026.11.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary);">Accordion — retention &amp; encryption</div>
+              <div class="r-ui-accordion-item">
+                <button type="button" class="r-ui-accordion-header" data-accordion aria-expanded="true">Retention policy <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="r-ui-accordion-content">Telemetry retained 30 days hot, 13 months cold archive. Raw payloads purged after 72h.</div>
+              </div>
+              <div class="r-ui-accordion-item">
+                <button type="button" class="r-ui-accordion-header" data-accordion aria-expanded="false">Encryption at rest <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="r-ui-accordion-content" hidden>AES-256 with per-tenant keys, rotated every 90 days. TLS 1.3 in transit.</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary); margin-bottom: 8px;">Timeline — today</div>
+              <div class="r-ui-timeline">
+                <div class="r-ui-timeline__item"><span class="r-ui-timeline__dot"></span><span><strong>Deploy 2.14.1</strong> finished on edge-eu-01 <span class="r-ui-timeline__time">09:41</span></span></div>
+                <div class="r-ui-timeline__item"><span class="r-ui-timeline__dot" style="background: var(--r-ui-color-warning);"></span><span>p95 latency alert fired, auto-resolved <span class="r-ui-timeline__time">10:07</span></span></div>
+                <div class="r-ui-timeline__item"><span class="r-ui-timeline__dot" style="background: var(--r-ui-color-success);"></span><span>Autoscaler added 1 replica (eu-west-1a) <span class="r-ui-timeline__time">10:19</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary); margin-bottom: 8px;">Stepper — provision new edge node</div>
+            <div class="r-ui-stepper" aria-label="Provisioning progress">
+              <span class="r-ui-stepper__step is-done"><span class="r-ui-stepper__node">✓</span>Cluster</span><span class="r-ui-stepper__line"></span>
+              <span class="r-ui-stepper__step is-done"><span class="r-ui-stepper__node">✓</span>Profile</span><span class="r-ui-stepper__line"></span>
+              <span class="r-ui-stepper__step is-current"><span class="r-ui-stepper__node">3</span>Review</span><span class="r-ui-stepper__line"></span>
+              <span class="r-ui-stepper__step"><span class="r-ui-stepper__node">4</span>Provision</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--r-ui-color-text-secondary); margin-bottom: 6px;">JsonViewer — node payload</div>
+            <pre class="r-ui-json-viewer">{
+  "node": "edge-eu-01",
+  "region": "eu-west-1a",
+  "status": "healthy",
+  "p95_ms": 142,
+  "replicas": 4,
+  "quota_used_pct": 72
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 10: Command Surface — CommandPalette (Ctrl+K) & Drawer -->
+      <article class="r-ui-card r-ui-bento-full">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="r-ui-badge">Pillar 7 — v4.3.0</span>
+            <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Command Palette &amp; Drawer</h3>
+          </div>
+          <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Press <kbd style="border: 1px solid var(--r-ui-color-border-standard); border-radius: 4px; padding: 1px 5px;">Ctrl</kbd> + <kbd style="border: 1px solid var(--r-ui-color-border-standard); border-radius: 4px; padding: 1px 5px;">K</kbd> to focus the palette</span>
+        </div>
+
+        <div class="r-ui-command" id="showcaseCommand">
+          <div class="r-ui-command-input-wrapper">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="r-ui-command-input" id="showcaseCommandInput" type="text" placeholder="Search commands, pages, nodes…" aria-label="Command search" autocomplete="off">
+            <kbd style="font-size: 10px; color: var(--r-ui-color-text-muted); border: 1px solid var(--r-ui-color-border-standard); border-radius: 4px; padding: 1px 5px;">ESC</kbd>
+          </div>
+          <div class="r-ui-command-list" id="showcaseCommandList" role="listbox" aria-label="Commands">
+            <div class="r-ui-command-group-heading">Navigate</div>
+            <button type="button" class="r-ui-command-item is-active" data-command="telemetry dashboard metrics latency">Open telemetry dashboard <kbd>⌘1</kbd></button>
+            <button type="button" class="r-ui-command-item" data-command="edge nodes fleet gateway">Edge nodes <kbd>⌘2</kbd></button>
+            <button type="button" class="r-ui-command-item" data-command="billing quota invoice usage">Billing &amp; quota <kbd>⌘3</kbd></button>
+            <div class="r-ui-command-group-heading">Actions</div>
+            <button type="button" class="r-ui-command-item" data-command="restart gateway edge-eu-01 reboot">Restart gateway edge-eu-01</button>
+            <button type="button" class="r-ui-command-item" data-command="export audit log json download">Export audit log (.json)</button>
+            <div class="r-ui-command-empty" id="showcaseCommandEmpty" hidden>No commands match your search.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="r-ui-btn r-ui-btn-secondary" id="showcaseDrawerBtn">Open node inspector (Drawer)</button>
+          <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Slide-over inspector keeps table context; read-only fields never use modal CRUD (Law 13).</span>
+        </div>
+        <div class="r-ui-drawer-overlay" id="showcaseDrawerOverlay"></div>
+        <aside class="r-ui-drawer" id="showcaseDrawer" aria-label="Node inspector drawer">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <strong style="font-size: 14px;">edge-eu-01</strong>
+            <button type="button" class="r-ui-btn r-ui-btn-secondary" id="showcaseDrawerClose" style="height: 28px; padding: 0 10px;">Close</button>
+          </div>
+          <span class="r-ui-badge r-ui-badge--success" style="width: fit-content;"><span class="r-ui-badge-dot"></span>Healthy</span>
+          <div style="font-size: 12px; color: var(--r-ui-color-text-secondary); display: flex; flex-direction: column; gap: 6px;">
+            <span>Region <strong style="color: var(--r-ui-color-text-primary);">eu-west-1a</strong></span>
+            <span>p95 latency <strong style="color: var(--r-ui-color-text-primary); font-variant-numeric: tabular-nums;">142 ms</strong></span>
+            <span>Replicas <strong style="color: var(--r-ui-color-text-primary); font-variant-numeric: tabular-nums;">4 / 6</strong></span>
+            <span>Version <strong style="color: var(--r-ui-color-text-primary);">2026.11</strong></span>
+          </div>
+        </aside>
+      </article>
+
   <!-- Actionable Toast Container -->
   <aside class="r-ui-toast-container" id="toastContainer" aria-label="Notifications" aria-live="polite"></aside>
 
@@ -2079,7 +2366,7 @@
     });
 
     // ==========================================================================
-    // v4.2.0 Single-Screen Cockpit Interactive Logic
+    // v4.3.0 Single-Screen Cockpit Interactive Logic
     // ==========================================================================
     const cockpitDemo = document.getElementById('cockpitDemo');
     const cockpitSidebar = document.getElementById('cockpitSidebar');
@@ -2169,7 +2456,7 @@
     });
 
     // ==========================================================================
-    // v4.2.0 Actionable Toast & Above-Form Notification Logic
+    // v4.3.0 Actionable Toast & Above-Form Notification Logic
     // ==========================================================================
     function copyTextToClipboard(text, btn) {
       if (!text) return;
@@ -2345,7 +2632,7 @@
     });
 
     // ==========================================================================
-    // v4.2.0 Componentized Form Suite (DatePicker, DateRangePicker, MultiSelect, Stepper)
+    // v4.3.0 Componentized Form Suite (DatePicker, DateRangePicker, MultiSelect, Stepper)
     // ==========================================================================
     (function initShowcaseForms() {
       const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -2649,6 +2936,81 @@
       }
       dMin?.addEventListener('input', syncDual);
       dMax?.addEventListener('input', syncDual);
+    })();
+  </script>
+  <script>
+    // v4.3.0 Showcase: Tabs, Accordion, CommandPalette filter, Drawer
+    (() => {
+      const tabPanels = {
+        overview: '2 vCPU / 4 GB — eu-west-1a — uptime 41 days, firmware 2026.11.',
+        telemetry: 'p95 142 ms, error rate 0.8%, ingress 1,240 req/min at peak (18:40).',
+        access: '4 members: Rafi (admin), Amelia (ops), Bagus (viewer), +1 invited.'
+      };
+      const tabPanel = document.getElementById('showcaseTabPanel');
+      document.querySelectorAll('.r-ui-tab-btn[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.r-ui-tab-btn[data-tab]').forEach((b) => {
+            const selected = b === btn;
+            b.classList.toggle('is-selected', selected);
+            b.setAttribute('aria-selected', String(selected));
+          });
+          if (tabPanel) tabPanel.textContent = tabPanels[btn.dataset.tab] || '';
+        });
+      });
+
+      document.querySelectorAll('[data-accordion]').forEach((header) => {
+        header.addEventListener('click', () => {
+          const content = header.nextElementSibling;
+          const expanded = header.getAttribute('aria-expanded') === 'true';
+          header.setAttribute('aria-expanded', String(!expanded));
+          if (content) content.hidden = expanded;
+        });
+      });
+
+      const cmdInput = document.getElementById('showcaseCommandInput');
+      const cmdItems = Array.from(document.querySelectorAll('#showcaseCommandList .r-ui-command-item'));
+      const cmdEmpty = document.getElementById('showcaseCommandEmpty');
+      document.addEventListener('keydown', (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          cmdInput?.focus();
+          cmdInput?.select();
+        }
+      });
+      cmdInput?.addEventListener('input', () => {
+        const query = cmdInput.value.trim().toLowerCase();
+        let visible = 0;
+        cmdItems.forEach((item) => {
+          const match = !query || `${item.textContent} ${item.dataset.command || ''}`.toLowerCase().includes(query);
+          item.style.display = match ? '' : 'none';
+          if (match) visible += 1;
+        });
+        if (cmdEmpty) cmdEmpty.hidden = visible !== 0;
+      });
+      cmdInput?.addEventListener('keydown', (event) => {
+        const visibleItems = cmdItems.filter((item) => item.style.display !== 'none');
+        const activeIndex = visibleItems.findIndex((item) => item.classList.contains('is-active'));
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const next = event.key === 'ArrowDown'
+            ? Math.min(activeIndex + 1, visibleItems.length - 1)
+            : Math.max(activeIndex - 1, 0);
+          visibleItems.forEach((item, index) => item.classList.toggle('is-active', index === next));
+        }
+      });
+
+      const drawer = document.getElementById('showcaseDrawer');
+      const drawerOverlay = document.getElementById('showcaseDrawerOverlay');
+      const setDrawer = (open) => {
+        drawer?.classList.toggle('is-open', open);
+        drawerOverlay?.classList.toggle('is-open', open);
+      };
+      document.getElementById('showcaseDrawerBtn')?.addEventListener('click', () => setDrawer(true));
+      document.getElementById('showcaseDrawerClose')?.addEventListener('click', () => setDrawer(false));
+      drawerOverlay?.addEventListener('click', () => setDrawer(false));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setDrawer(false);
+      });
     })();
   </script>
 </body>
