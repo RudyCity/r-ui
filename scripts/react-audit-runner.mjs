@@ -136,6 +136,101 @@ check('DataTable: Enter on header toggles sort (first row changes)', afterFirst 
 const ariaSort = await page.$eval('#fixture-datatable th[aria-sort]', (el) => el.getAttribute('aria-sort')).catch(() => null);
 check('DataTable: th exposes aria-sort', ariaSort === 'ascending' || ariaSort === 'descending', String(ariaSort));
 
+// ---------- MultiSelect ----------
+await page.click('#fixture-multiselect button[role="combobox"]');
+await page.waitForSelector('#fixture-multiselect input[type="text"]', { timeout: 5000 }).catch(() => null);
+await page.focus('#fixture-multiselect input[type="text"]').catch(() => null);
+await page.keyboard.type('united');
+await new Promise((r) => setTimeout(r, 200));
+await page.keyboard.press('ArrowDown');
+await page.keyboard.press(' ');
+await new Promise((r) => setTimeout(r, 200));
+const multiNow = await text('#multiValue');
+check('MultiSelect: filter + ArrowDown + Space toggles "us"', multiNow.split(',').includes('us'), multiNow);
+await page.keyboard.press('Escape');
+await new Promise((r) => setTimeout(r, 150));
+const multiExpanded = await page.$eval('#fixture-multiselect button[role="combobox"]', (el) => el.getAttribute('aria-expanded'));
+check('MultiSelect: Escape closes popover', multiExpanded === 'false', String(multiExpanded));
+
+// ---------- Combobox ----------
+await page.click('#fixture-combobox button[role="combobox"]');
+await page.waitForSelector('#fixture-combobox input[type="text"]', { timeout: 5000 }).catch(() => null);
+await page.focus('#fixture-combobox input[type="text"]').catch(() => null);
+await page.keyboard.type('asia');
+await new Promise((r) => setTimeout(r, 200));
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('Combobox: filter + Enter selects matching ap option', (await text('#comboValue')) === 'ap', await text('#comboValue'));
+
+// Reopen (trigger regains focus after select) and create a new option from keyboard only
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+await page.keyboard.type('new-region');
+await new Promise((r) => setTimeout(r, 200));
+await page.keyboard.press('ArrowDown'); // move past (empty) matches to the Create row
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('Combobox: ArrowDown to Create row + Enter creates new-region', (await text('#createdValue')) === 'new-region' && (await text('#comboValue')) === 'new-region', `${await text('#comboValue')}/${await text('#createdValue')}`);
+
+// ---------- TimePicker ----------
+await page.evaluate(() => {
+  document.querySelector('#fixture-timepicker button[aria-haspopup="dialog"]')?.click();
+});
+const timeDialog = await page.waitForSelector('#fixture-timepicker [role="dialog"]', { timeout: 5000 }).catch(() => null);
+check('TimePicker: trigger opens dialog', Boolean(timeDialog));
+await page.evaluate(() => {
+  const btn = Array.from(document.querySelectorAll('#fixture-timepicker .r-ui-time-cell')).find((b) => b.textContent.trim() === '12h');
+  btn?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('TimePicker: Enter on 12h sets 12:00', (await text('#timeValue')).startsWith('12:'), await text('#timeValue'));
+
+// ---------- TreeView ----------
+await page.evaluate(() => {
+  const btn = Array.from(document.querySelectorAll('#fixture-treeview button')).find((b) => b.textContent.includes('eu-west-1a'));
+  btn?.click();
+});
+await new Promise((r) => setTimeout(r, 200));
+const treeSelectedOk = await page.evaluate(() =>
+  Array.from(document.querySelectorAll('#fixture-treeview [role="treeitem"][aria-selected="true"]')).some((el) => el.textContent.includes('edge-eu-01')),
+);
+check('TreeView: selected treeitem exposes aria-selected=true', treeSelectedOk);
+await page.evaluate(() => {
+  const btn = Array.from(document.querySelectorAll('#fixture-treeview button')).find((b) => b.textContent.includes('eu-west-1a'));
+  btn?.focus();
+});
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 150));
+const treeFocusText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+check('TreeView: ArrowDown focuses next visible node (edge-eu-01)', treeFocusText.includes('edge-eu-01'), treeFocusText);
+
+// ---------- Tabs ----------
+await page.evaluate(() => {
+  const btn = Array.from(document.querySelectorAll('#fixture-tabs [role="tab"]')).find((b) => b.getAttribute('aria-selected') === 'true');
+  btn?.focus();
+});
+await page.keyboard.press('ArrowRight');
+await new Promise((r) => setTimeout(r, 200));
+check('Tabs: ArrowRight selects + focuses Telemetry', (await text('#tabValue')) === 'telemetry', await text('#tabValue'));
+
+// ---------- Modal ----------
+await page.focus('#openModalBtn');
+await page.evaluate(() => document.getElementById('openModalBtn')?.click());
+await page.waitForSelector('#fixture-modal [role="dialog"]', { timeout: 5000 });
+await new Promise((r) => setTimeout(r, 200));
+const focusInModal = await page.evaluate(() => {
+  const active = document.activeElement;
+  return Boolean(active && document.querySelector('#fixture-modal [role="dialog"]')?.contains(active));
+});
+check('Modal: focus moves inside dialog on open', focusInModal);
+await page.keyboard.press('Escape');
+await new Promise((r) => setTimeout(r, 200));
+const modalGone = await page.$('#fixture-modal [role="dialog"]').then((el) => el === null);
+check('Modal: Escape closes dialog', modalGone);
+const focusRestored = await page.evaluate(() => document.activeElement?.id === 'openModalBtn');
+check('Modal: focus returns to trigger on close', focusRestored);
+
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);
 await browser.close();

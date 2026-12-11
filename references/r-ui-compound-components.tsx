@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.1)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.6.2)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -215,6 +215,46 @@ export interface ModalProps {
 }
 
 export function Modal({ isOpen, onClose, unstyled = false, className = '', children }: ModalProps) {
+  const surfaceRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const focusables = () =>
+      Array.from(
+        surfaceRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) || [],
+      ).filter((el) => el.getClientRects().length > 0);
+    (focusables()[0] || surfaceRef.current)?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const list = focusables();
+      if (!list.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previous?.focus();
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
@@ -225,6 +265,8 @@ export function Modal({ isOpen, onClose, unstyled = false, className = '', child
         role="presentation"
       >
         <div
+          ref={surfaceRef}
+          tabIndex={-1}
           className={unstyled ? className : 'r-ui-modal-surface'}
           onClick={(e) => e.stopPropagation()}
           role="dialog"
@@ -1041,6 +1083,10 @@ export function MultiSelect({
 }: MultiSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const listboxId = useId();
 
   const toggle = (val: string) => {
     onChange(
@@ -1054,6 +1100,43 @@ export function MultiSelect({
     o.label.toLowerCase().includes(query.trim().toLowerCase())
   );
 
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, isOpen]);
+
+  useEffect(() => {
+    if (isOpen && searchable) searchInputRef.current?.focus();
+  }, [isOpen, searchable]);
+
+  const closeMultiSelect = () => {
+    setIsOpen(false);
+    setQuery('');
+    triggerRef.current?.focus();
+  };
+
+  const onListKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((i) =>
+        e.key === 'ArrowDown'
+          ? Math.min(filtered.length - 1, i + 1)
+          : Math.max(0, i - 1),
+      );
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setActiveIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setActiveIndex(Math.max(0, filtered.length - 1));
+    } else if ((e.key === 'Enter' || e.key === ' ') && filtered[activeIndex]) {
+      e.preventDefault();
+      if (!filtered[activeIndex].disabled) toggle(filtered[activeIndex].value);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeMultiSelect();
+    }
+  };
+
   return (
     <FieldEnvelope label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
     <div
@@ -1063,12 +1146,16 @@ export function MultiSelect({
       }}
     >
       <button
+        ref={triggerRef}
         type="button"
         role="combobox"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
+        aria-controls={listboxId}
+        aria-activedescendant={isOpen && searchable === false && filtered[activeIndex] ? `${listboxId}-opt-${filtered[activeIndex].value}` : undefined}
         className={unstyled ? '' : 'r-ui-multi-trigger'}
         onClick={() => setIsOpen((p) => !p)}
+        onKeyDown={onListKeyDown}
       >
         {selectedValues.length === 0 ? (
           <span className={unstyled ? '' : 'r-ui-field-hint'}>{placeholder}</span>
@@ -1087,6 +1174,13 @@ export function MultiSelect({
                     e.stopPropagation();
                     toggle(val);
                   }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      toggle(val);
+                    }
+                  }}
                 ><RUiIcon name="x" size={12} /></span>
               </span>
             );
@@ -1094,24 +1188,34 @@ export function MultiSelect({
         )}
       </button>
       {isOpen && (
-        <div className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex' }} role="listbox">
+        <div id={listboxId} className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex' }} role="listbox" aria-multiselectable="true">
           {searchable && (
             <input
+              ref={searchInputRef}
               type="text"
+              role="combobox"
+              aria-expanded={isOpen}
+              aria-controls={listboxId}
+              aria-autocomplete="list"
+              aria-activedescendant={filtered[activeIndex] ? `${listboxId}-opt-${filtered[activeIndex].value}` : undefined}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={onListKeyDown}
               placeholder="Filter options..."
               className={unstyled ? '' : 'r-ui-input r-ui-input--sm'}
             />
           )}
-          {filtered.map((opt) => {
+          {filtered.map((opt, index) => {
             const active = selectedValues.includes(opt.value);
             return (
               <div
                 key={opt.value}
+                id={`${listboxId}-opt-${opt.value}`}
                 role="option"
                 aria-selected={active}
-                className={unstyled ? '' : `r-ui-select-option ${active ? 'is-selected' : ''}`}
+                aria-disabled={opt.disabled || undefined}
+                className={unstyled ? '' : `r-ui-select-option ${active ? 'is-selected' : ''} ${index === activeIndex ? 'is-active' : ''}`}
+                onPointerEnter={() => setActiveIndex(index)}
                 onClick={() => !opt.disabled && toggle(opt.value)}
               >
                 <span>{opt.label}</span>
@@ -2314,31 +2418,126 @@ export function Combobox({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const listboxId = useId();
   const active = options.find((o) => o.value === value);
   const q = query.trim();
   const filtered = options.filter((o) => o.label.toLowerCase().includes(q.toLowerCase()));
   const canCreate = Boolean(onCreateOption && q && !options.some((o) => o.label.toLowerCase() === q.toLowerCase()));
+  const totalOptions = filtered.length + (canCreate ? 1 : 0);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, isOpen]);
+
+  useEffect(() => {
+    if (isOpen) searchInputRef.current?.focus();
+  }, [isOpen]);
+
+  const createAndSelect = () => {
+    onCreateOption?.(q);
+    onChange(q);
+    setQuery('');
+    setIsOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const selectActive = () => {
+    if (activeIndex < filtered.length) {
+      const opt = filtered[activeIndex];
+      if (opt && !opt.disabled) {
+        onChange(opt.value);
+        setQuery('');
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    } else if (canCreate) {
+      createAndSelect();
+    }
+  };
+
+  const onListKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((i) =>
+        e.key === 'ArrowDown'
+          ? Math.min(Math.max(0, totalOptions - 1), i + 1)
+          : Math.max(0, i - 1),
+      );
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setActiveIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setActiveIndex(Math.max(0, totalOptions - 1));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      selectActive();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      setIsOpen(false);
+      setQuery('');
+      triggerRef.current?.focus();
+    }
+  };
 
   return (
     <FieldEnvelope id={id} label={label} required={required} hint={hint} error={error} unstyled={unstyled} className={className}>
       <div className={unstyled ? '' : `r-ui-custom-select ${isOpen ? 'is-open' : ''}`} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsOpen(false); }}>
-        <button id={id} type="button" role="combobox" aria-expanded={isOpen} aria-haspopup="listbox" className={unstyled ? '' : 'r-ui-select-trigger'} onClick={() => setIsOpen((o) => !o)}>
+        <button ref={triggerRef} id={id} type="button" role="combobox" aria-expanded={isOpen} aria-haspopup="listbox" aria-controls={listboxId} className={unstyled ? '' : 'r-ui-select-trigger'} onClick={() => setIsOpen((o) => !o)} onKeyDown={(e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setIsOpen(true); } }}>
           <span>{active ? active.label : (value || placeholder)}</span>
           <span aria-hidden="true"><RUiIcon name="chevron-down" size={14} /></span>
         </button>
         {isOpen && (
-          <div role="listbox" className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex' }}>
+          <div id={listboxId} role="listbox" className={unstyled ? '' : 'r-ui-select-popover'} style={unstyled ? undefined : { display: 'flex' }}>
             <div className={unstyled ? '' : 'r-ui-select-search'}>
-              <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Type to filter or create..." className={unstyled ? '' : 'r-ui-input r-ui-input--sm'} />
+              <input
+                ref={searchInputRef}
+                type="text"
+                role="combobox"
+                aria-expanded={isOpen}
+                aria-controls={listboxId}
+                aria-autocomplete="list"
+                aria-activedescendant={
+                  activeIndex < filtered.length
+                    ? `${listboxId}-opt-${filtered[activeIndex].value}`
+                    : canCreate
+                      ? `${listboxId}-opt-create`
+                      : undefined
+                }
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={onListKeyDown}
+                placeholder="Type to filter or create..."
+                className={unstyled ? '' : 'r-ui-input r-ui-input--sm'}
+              />
             </div>
-            {filtered.map((opt) => (
-              <div key={opt.value} role="option" aria-selected={opt.value === value} className={unstyled ? '' : `r-ui-select-option ${opt.value === value ? 'is-selected' : ''}`} onClick={() => { onChange(opt.value); setQuery(''); setIsOpen(false); }}>
+            {filtered.map((opt, index) => (
+              <div
+                key={opt.value}
+                id={`${listboxId}-opt-${opt.value}`}
+                role="option"
+                aria-selected={index === activeIndex}
+                aria-disabled={opt.disabled || undefined}
+                className={unstyled ? '' : `r-ui-select-option ${opt.value === value ? 'is-selected' : ''} ${index === activeIndex ? 'is-active' : ''}`}
+                onPointerEnter={() => setActiveIndex(index)}
+                onClick={() => { if (!opt.disabled) { onChange(opt.value); setQuery(''); setIsOpen(false); triggerRef.current?.focus(); } }}
+              >
                 <span>{opt.label}</span>
                 {opt.value === value && <RUiIcon name="check" size={14} />}
               </div>
             ))}
             {canCreate && (
-              <div role="option" aria-selected={false} className={unstyled ? '' : 'r-ui-select-option'} onClick={() => { onCreateOption?.(q); onChange(q); setQuery(''); setIsOpen(false); }}>
+              <div
+                id={`${listboxId}-opt-create`}
+                role="option"
+                aria-selected={activeIndex === filtered.length}
+                className={unstyled ? '' : `r-ui-select-option ${activeIndex === filtered.length ? 'is-active' : ''}`}
+                onPointerEnter={() => setActiveIndex(filtered.length)}
+                onClick={createAndSelect}
+              >
                 <span>+ Create "{q}"</span>
               </div>
             )}
@@ -2536,26 +2735,65 @@ export function DestructiveConfirmDialog({ isOpen, onClose, onConfirm, title, de
 
 export function TreeView({ nodes, selectedId, onSelect, unstyled = false, className = '' }: { nodes: RUiTreeNode[]; selectedId?: string; onSelect: (id: string) => void; unstyled?: boolean; className?: string; }) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const toggle = (id: string) => setExpanded((p) => ({ ...p, [id]: !p[id] }));
+  const setExpandedById = (id: string, open: boolean) => setExpanded((p) => ({ ...p, [id]: open }));
+
+  const onNodeKeyDown = (e: React.KeyboardEvent, node: RUiTreeNode) => {
+    const buttons = Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>('[role="treeitem"] > button') || []);
+    const index = buttons.indexOf(e.currentTarget as HTMLButtonElement);
+    const hasChildren = Boolean(node.children?.length);
+    const isOpen = Boolean(expanded[node.id]);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      buttons[Math.min(index + 1, buttons.length - 1)]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      buttons[Math.max(index - 1, 0)]?.focus();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (hasChildren && !isOpen) setExpandedById(node.id, true);
+      else buttons[index + 1]?.focus();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (hasChildren && isOpen) setExpandedById(node.id, false);
+      else {
+        const group = e.currentTarget.closest('[role="group"]');
+        (group?.previousElementSibling?.querySelector('button') as HTMLButtonElement | null)?.focus();
+      }
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      buttons[0]?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      buttons[buttons.length - 1]?.focus();
+    }
+  };
+
   const renderNodes = (list: RUiTreeNode[]) => (
     <div role="tree" className={unstyled ? '' : 'r-ui-tree'}>
       {list.map((node) => {
         const hasChildren = Boolean(node.children?.length);
         const isOpen = Boolean(expanded[node.id]);
         return (
-          <div key={node.id} role="treeitem" aria-expanded={hasChildren ? isOpen : undefined}>
-            <button type="button" className={unstyled ? '' : `r-ui-tree-node ${selectedId === node.id ? 'is-selected' : ''}`} onClick={() => { if (hasChildren) toggle(node.id); onSelect(node.id); }}>
+          <div key={node.id} role="treeitem" aria-selected={selectedId === node.id} aria-expanded={hasChildren ? isOpen : undefined}>
+            <button
+              type="button"
+              className={unstyled ? '' : `r-ui-tree-node ${selectedId === node.id ? 'is-selected' : ''}`}
+              onClick={() => { if (hasChildren) toggle(node.id); onSelect(node.id); }}
+              onKeyDown={(e) => onNodeKeyDown(e, node)}
+            >
               <span>{hasChildren ? <RUiIcon name={isOpen ? 'chevron-down' : 'chevron-right'} size={12} /> : <RUiIcon name="dot" size={8} />}</span>
               <span>{node.label}</span>
               {node.badge && <span className={unstyled ? '' : 'r-ui-badge'} style={{ marginLeft: 'auto' }}>{node.badge}</span>}
             </button>
-            {hasChildren && isOpen && node.children && <div className={unstyled ? '' : 'r-ui-tree-children'}>{renderNodes(node.children)}</div>}
+            {hasChildren && isOpen && node.children && <div role="group" className={unstyled ? '' : 'r-ui-tree-children'}>{renderNodes(node.children)}</div>}
           </div>
         );
       })}
     </div>
   );
-  return <div className={className}>{renderNodes(nodes)}</div>;
+  return <div ref={rootRef} className={className}>{renderNodes(nodes)}</div>;
 }
 
 export function Spinner({ size = 16, label = 'Loading...', unstyled = false }: { size?: number; label?: string; unstyled?: boolean }) {
@@ -2683,7 +2921,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.6.1)
+   EXTENDED COMPONENT SUITE (v4.6.2)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3221,7 +3459,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.6.1)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.6.2)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.

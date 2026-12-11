@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.2] - 2026-12-11
+
+### Added
+- React runtime audit coverage extended from 13 to 25 assertions: `MultiSelect` (filter + ArrowDown + Space toggle, Escape close), `Combobox` (filter + Enter select, ArrowDown to the Create row + Enter create), `TimePicker` (trigger + Enter on hour cell), `TreeView` (`aria-selected` + ArrowDown focus), `Tabs` (ArrowRight roving selection), and `Modal` (focus-in on open, Escape close, focus restore).
+
+### Fixed
+- `MultiSelect` is now keyboard-operable: the search input is a combobox with `aria-activedescendant` over `role="option"` items (`aria-multiselectable` listbox), Arrow/Home/End move the active option, Enter/Space toggle it without closing, Escape closes and refocuses the trigger, the trigger mirrors the same keys when the search field is disabled, and chip remove buttons respond to Enter/Space (previously focusable but dead).
+- `Combobox` is now keyboard-operable: search input combobox pattern with `aria-activedescendant`, Arrow/Home/End navigation across matches and the "+ Create" row, Enter selects or creates, Escape closes and refocuses the trigger, and the input autofocuses on open.
+- `TreeView` nodes expose `aria-selected` on treeitems, child groups use `role="group"`, and node buttons support ArrowUp/ArrowDown focus movement across visible nodes, ArrowRight expand/enter, ArrowLeft collapse/parent, Home/End.
+- `Modal` now manages focus: first focusable element (or the surface) receives focus on open, Tab is trapped inside the dialog, Escape closes, and focus returns to the previously focused element on close. `DestructiveConfirmDialog` inherits this via `Modal`.
+
 ## [4.6.1] - 2026-12-11
 
 ### Added

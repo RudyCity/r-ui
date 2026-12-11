@@ -7,11 +7,17 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
+  Combobox,
   CommandPalette,
   DataTable,
   DatePicker,
+  Modal,
+  MultiSelect,
   SearchableSelect,
   Select,
+  Tabs,
+  TimePicker,
+  TreeView,
 } from '../references/r-ui-compound-components';
 
 type Row = { id: string; node: string; p95: number };
@@ -30,6 +36,13 @@ function App() {
   const [paletteResult, setPaletteResult] = useState('');
   const [sortKey, setSortKey] = useState('p95');
   const [sortAsc, setSortAsc] = useState(true);
+  const [multiValues, setMultiValues] = useState<string[]>(['eu']);
+  const [comboValue, setComboValue] = useState('');
+  const [createdValue, setCreatedValue] = useState('');
+  const [timeValue, setTimeValue] = useState('09:00');
+  const [treeSelected, setTreeSelected] = useState('eu1');
+  const [tabValue, setTabValue] = useState('overview');
+  const [modalOpen, setModalOpen] = useState(false);
 
   const sortedRows = [...TABLE_ROWS].sort((a, b) =>
     sortAsc ? a.p95 - b.p95 : b.p95 - a.p95,
@@ -108,6 +121,96 @@ function App() {
             }
           }}
         />
+      </section>
+
+      <section id="fixture-multiselect">
+        <h2>MultiSelect</h2>
+        <MultiSelect
+          label="Regions"
+          options={[
+            { value: 'eu', label: 'Europe (eu-west)' },
+            { value: 'us', label: 'United States (us-east)' },
+            { value: 'ap', label: 'Asia Pacific (ap-south)' },
+          ]}
+          selectedValues={multiValues}
+          onChange={setMultiValues}
+        />
+        <div id="multiValue">{multiValues.join(',') || 'none'}</div>
+      </section>
+
+      <section id="fixture-combobox">
+        <h2>Combobox</h2>
+        <Combobox
+          label="Home region"
+          options={[
+            { value: 'eu', label: 'Europe (eu-west)' },
+            { value: 'us', label: 'United States (us-east)' },
+            { value: 'ap', label: 'Asia Pacific (ap-south)' },
+          ]}
+          value={comboValue}
+          onChange={setComboValue}
+          onCreateOption={(v) => setCreatedValue(v)}
+        />
+        <div id="comboValue">{comboValue || 'none'}</div>
+        <div id="createdValue">{createdValue || 'none'}</div>
+      </section>
+
+      <section id="fixture-timepicker">
+        <h2>TimePicker</h2>
+        <TimePicker value={timeValue} onChange={setTimeValue} />
+        <div id="timeValue">{timeValue}</div>
+      </section>
+
+      <section id="fixture-treeview">
+        <h2>TreeView</h2>
+        <TreeView
+          selectedId={treeSelected}
+          onSelect={setTreeSelected}
+          nodes={[
+            {
+              id: 'eu',
+              label: 'eu-west-1a',
+              children: [
+                { id: 'eu1', label: 'edge-eu-01' },
+                { id: 'eu2', label: 'edge-eu-02' },
+              ],
+            },
+            { id: 'us', label: 'us-east-1', children: [{ id: 'us1', label: 'edge-us-01' }] },
+          ]}
+        />
+        <div id="treeValue">{treeSelected}</div>
+      </section>
+
+      <section id="fixture-tabs">
+        <h2>Tabs</h2>
+        <Tabs
+          value={tabValue}
+          onChange={setTabValue}
+          items={[
+            { id: 'overview', label: 'Overview' },
+            { id: 'telemetry', label: 'Telemetry' },
+            { id: 'access', label: 'Access' },
+          ]}
+        />
+        <div id="tabValue">{tabValue}</div>
+      </section>
+
+      <section id="fixture-modal">
+        <h2>Modal</h2>
+        <button type="button" id="openModalBtn" onClick={() => setModalOpen(true)}>
+          Open modal
+        </button>
+        <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
+          <Modal.Header>
+            <Modal.Title>Delete gateway draft</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <p>Draft gateway gw-19 will be removed permanently.</p>
+          </Modal.Body>
+          <Modal.Footer>
+            <Modal.Close>Cancel</Modal.Close>
+          </Modal.Footer>
+        </Modal>
       </section>
     </main>
   );
