@@ -1,5 +1,5 @@
 /**
- * r-ui Interactive Theme Switcher & Accent Picker (v4.5.2)
+ * r-ui Interactive Theme Switcher & Accent Picker (v4.6.0)
  * 12 canvas themes x 12 accents = 144 validated pairings.
  * Law 9 compliant: no native <select>, the theme menu is a custom listbox.
  * Principles: Zero-Neon, Anti-Flicker Smooth Transition, Keyboard Complete.

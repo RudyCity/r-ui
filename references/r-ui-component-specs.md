@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.5.2)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.6.0)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.
@@ -695,7 +695,7 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   align-items: flex-start;
   gap: var(--r-ui-space-3);
   font-size: 0.8125rem;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   max-width: 440px;
   animation: r-ui-slide-toast 0.24s var(--r-ui-ease-spring-snappy);
   transition: transform var(--r-ui-duration-fast) var(--r-ui-ease-spring-snappy),

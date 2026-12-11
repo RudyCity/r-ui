@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-11
+
+### Added
+- `scripts/visual-audit.mjs` (+ `scripts/visual-audit-runner.mjs`): real-browser (Chrome/Edge via puppeteer-core) visual gate for the showcase. It drives 5 viewports (320/390/768/1024/1440) across the default theme plus 5 sampled canvas/accent combinations, fails on any uncontained horizontal page overflow, saves viewport and element screenshots (charts grid, DataTable) to the temp fixture, and verifies zero page JS errors. The release checklist now requires this gate alongside version, theme, typecheck, and DOM gates.
+
+### Fixed
+- Showcase bento grid tracks are now `minmax(0, 1fr)` (base and ≥768px 3-column): the plain `1fr` min track equalled the widest card's min-content (cockpit fade rail, 956px), forcing the whole page to 1270px wide on 390px/320px viewports.
+- Showcase Cards 8–14 were inserted after `</main>`/`</div>`, rendering them as full-bleed body children outside the 1200px container; they now live inside `main.r-ui-bento` like Cards 0–7.
+- Showcase flex/grid shrink chain: `min-width: 0` on container children, cockpit demo, scroll pane, and fade-rail track so wide internal rails scroll inside their panes instead of widening the page.
+- Showcase auto-fit grids use `minmax(min(Npx, 100%), 1fr)` so fixed minimums (250–360px) can never exceed small-viewport content boxes.
+- Showcase `.r-ui-toast` `min-width` is now `min(300px, 100%)` (showcase styles and component-spec section 9) so toasts fit narrow panels and 320px viewports instead of overflowing by a fixed 300px.
+- Showcase button groups wrap (`flex-wrap`) instead of spilling at 320px; the attached segmented group scrolls internally (`overflow-x: auto`) preserving its hairline-joined look; `.r-ui-form-actions` wraps; the cockpit device-mode row wraps; the TV grid uses `minmax(0, 1fr)` tracks and drops to 2 columns under 480px.
+- Showcase `[hidden] { display: none !important; }`: author `display:flex` on `.r-ui-empty-state` was overriding the `hidden` attribute, so the DataTable empty state rendered permanently below the table.
+
 ## [4.5.2] - 2026-12-11
 
 ### Added
