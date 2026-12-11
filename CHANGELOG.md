@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.7.7] - 2026-12-11
+
+### Added
+- React runtime audit coverage now totals 104 assertions, adding: `CommandPalette` focus restore to its opener, `Modal` Tab-trap wrap (both directions exercised via footer wrap), `Drawer` Tab-trap (close → body action → wrap to close), `TreeView` ArrowLeft-to-parent / ArrowRight-enter / ArrowRight-expand-and-enter, `DropdownMenu` End/Home/Escape-with-refocus, and `DateRangePicker` two-click custom range selection.
+
+### Fixed
+- `Drawer` now traps Tab properly: it declares `aria-modal="true"` but previously let Tab escape to the page behind the backdrop. Focus cycles within the drawer (stable Escape listener retained, restore-on-close unchanged).
+- `CommandPalette` restores focus to the element that opened it when it closes (previously focus was dropped to `<body>`; the opener must now regain it regardless of whether close came from Enter, Escape, or backdrop click).
+- `TreeView` ArrowLeft from a child node now actually focuses the parent: the previous implementation called `querySelector('button')` on the parent button element itself, which always returned null, leaving focus stranded on the child. ArrowRight on a collapsed node now expands and moves focus into the group in one press, matching the showcase implementation.
+- Showcase `DateRangePicker` day cells and `DatePicker` cells already exposed ISO labels via buttons; no change needed there (covered by the new two-click assertion).
+
 ## [4.7.6] - 2026-12-11
 
 ### Added

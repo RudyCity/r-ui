@@ -689,7 +689,7 @@ export const SearchWithClearMorph: React.FC<{
 
 ---
 
-## Appendix: Ready-Made Core Icon Set (v4.7.6)
+## Appendix: Ready-Made Core Icon Set (v4.7.7)
 
 `references/r-ui-icons.tsx` ships 38 glyphs on the 24x24 grid, so no surface renders a text glyph like `▾`, `✓`, or `✕` as UI chrome.
 

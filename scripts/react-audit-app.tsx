@@ -312,6 +312,9 @@ function App() {
           </Modal.Header>
           <Modal.Body>
             <p>Draft gateway gw-19 will be removed permanently.</p>
+            <button type="button" id="modalReviewBtn">
+              Review details
+            </button>
           </Modal.Body>
           <Modal.Footer>
             <Modal.Close>Cancel</Modal.Close>
@@ -439,6 +442,9 @@ function App() {
         </button>
         <Drawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} title="Node inspector">
           <p>edge-eu-01 details</p>
+          <button type="button" id="drawerActionBtn">
+            Drawer action
+          </button>
         </Drawer>
       </section>
 

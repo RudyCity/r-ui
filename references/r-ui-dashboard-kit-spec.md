@@ -1,4 +1,4 @@
-# r-ui Universal Dashboard Kit Architecture Specification (v4.7.6)
+# r-ui Universal Dashboard Kit Architecture Specification (v4.7.7)
 
 > **The Definitive Industry Blueprint for High-Agency, Production-Grade Analytical Consoles & SaaS Dashboards**  
 > Built upon the **13 Anti-Slop Visual Laws**, **Dual-Layer Theming**, **Dashboard Hardening**, and **Strict Componentized Form Policy**.

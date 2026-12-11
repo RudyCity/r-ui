@@ -120,6 +120,8 @@ await page.keyboard.press('ArrowDown'); // only one match; must stay valid
 await page.keyboard.press('Enter');
 await new Promise((r) => setTimeout(r, 250));
 check('CommandPalette: type "bill" + Enter runs Billing & quota', (await text('#paletteValue')).includes('billing'), await text('#paletteValue'));
+const paletteFocusRestored = await page.evaluate(() => document.activeElement?.id === 'openPaletteBtn');
+check('CommandPalette: focus returns to opener on close', paletteFocusRestored);
 
 // ---------- DataTable keyboard sorting ----------
 const firstNode = () => page.$eval('#fixture-datatable tbody tr td:first-child', (el) => el.textContent.trim());
@@ -206,6 +208,28 @@ await page.keyboard.press('ArrowDown');
 await new Promise((r) => setTimeout(r, 150));
 const treeFocusText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
 check('TreeView: ArrowDown focuses next visible node (edge-eu-01)', treeFocusText.includes('edge-eu-01'), treeFocusText);
+await page.keyboard.press('ArrowLeft');
+await new Promise((r) => setTimeout(r, 150));
+const treeParentText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+check('TreeView: ArrowLeft from child focuses parent (eu-west-1a)', treeParentText.includes('eu-west-1a'), treeParentText);
+await page.keyboard.press('ArrowRight');
+await new Promise((r) => setTimeout(r, 150));
+const treeEnterText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+check('TreeView: ArrowRight on expanded parent enters group (edge-eu-01)', treeEnterText.includes('edge-eu-01'), treeEnterText);
+await page.evaluate(() => {
+  const btn = Array.from(document.querySelectorAll('#fixture-treeview button')).find((b) => b.textContent.includes('us-east-1'));
+  btn?.focus();
+});
+await page.keyboard.press('ArrowRight');
+await new Promise((r) => setTimeout(r, 200));
+const treeUsState = await page.evaluate(() => {
+  const item = Array.from(document.querySelectorAll('#fixture-treeview [role="treeitem"]')).find((el) => el.textContent.includes('us-east-1'));
+  return {
+    expanded: item?.getAttribute('aria-expanded'),
+    focusText: document.activeElement?.textContent?.trim() || '',
+  };
+});
+check('TreeView: ArrowRight expands collapsed node + focuses first child', treeUsState.expanded === 'true' && treeUsState.focusText.includes('edge-us-01'), JSON.stringify(treeUsState));
 
 // ---------- Tabs ----------
 await page.evaluate(() => {
@@ -226,6 +250,16 @@ const focusInModal = await page.evaluate(() => {
   return Boolean(active && document.querySelector('#fixture-modal [role="dialog"]')?.contains(active));
 });
 check('Modal: focus moves inside dialog on open', focusInModal);
+// Tab trap: initial focus is the first focusable (Review details), Tab
+// reaches Cancel in the footer, next Tab wraps back to Review details.
+await page.keyboard.press('Tab');
+await new Promise((r) => setTimeout(r, 150));
+const modalTabFirst = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+check('Modal: Tab moves to next focusable (Cancel)', modalTabFirst.includes('Cancel'), modalTabFirst);
+await page.keyboard.press('Tab');
+await new Promise((r) => setTimeout(r, 150));
+const modalTabWrap = await page.evaluate(() => document.activeElement?.id || '');
+check('Modal: Tab wraps from last back to first (Review details)', modalTabWrap === 'modalReviewBtn', modalTabWrap);
 await page.keyboard.press('Escape');
 await new Promise((r) => setTimeout(r, 200));
 const modalGone = await page.$('#fixture-modal [role="dialog"]').then((el) => el === null);
@@ -346,6 +380,16 @@ const drawerFocusIn = await page.evaluate(() =>
   Boolean(document.activeElement && document.querySelector('#fixture-drawer [role="dialog"]')?.contains(document.activeElement)),
 );
 check('Drawer: focus moves inside on open', drawerFocusIn);
+// Tab trap: initial focus is the close button, Tab reaches the body
+// action, next Tab wraps back to the close button.
+await page.keyboard.press('Tab');
+await new Promise((r) => setTimeout(r, 150));
+const drawerTabFirst = await page.evaluate(() => document.activeElement?.id || '');
+check('Drawer: Tab moves to body action button', drawerTabFirst === 'drawerActionBtn', drawerTabFirst);
+await page.keyboard.press('Tab');
+await new Promise((r) => setTimeout(r, 150));
+const drawerTabWrap = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') || '');
+check('Drawer: Tab wraps from last back to close button', drawerTabWrap === 'Close drawer', drawerTabWrap);
 await page.keyboard.press('Escape');
 await new Promise((r) => setTimeout(r, 200));
 const drawerGone = await page.$('#fixture-drawer [role="dialog"]').then((el) => el === null);
@@ -362,6 +406,25 @@ check('DropdownMenu: ArrowDown focuses first menuitem', menuFocusText.includes('
 await page.keyboard.press('Enter');
 await new Promise((r) => setTimeout(r, 200));
 check('DropdownMenu: Enter runs Restart node', (await text('#menuValue')) === 'restart', await text('#menuValue'));
+// Reopen and exercise End/Home/Escape from the trigger.
+await page.focus('#fixture-dropdown button[aria-haspopup="menu"]');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+await page.keyboard.press('End');
+await new Promise((r) => setTimeout(r, 150));
+const menuEndText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+check('DropdownMenu: End focuses last menuitem (Drain traffic)', menuEndText.includes('Drain traffic'), menuEndText);
+await page.keyboard.press('Home');
+await new Promise((r) => setTimeout(r, 150));
+const menuHomeText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+check('DropdownMenu: Home focuses first menuitem (Restart node)', menuHomeText.includes('Restart node'), menuHomeText);
+await page.keyboard.press('Escape');
+await new Promise((r) => setTimeout(r, 200));
+const menuAfterEscape = await page.evaluate(() => ({
+  expanded: document.querySelector('#fixture-dropdown button[aria-haspopup="menu"]')?.getAttribute('aria-expanded'),
+  focusOnTrigger: document.activeElement?.getAttribute('aria-haspopup') === 'menu',
+}));
+check('DropdownMenu: Escape closes + refocuses trigger', menuAfterEscape.expanded === 'false' && menuAfterEscape.focusOnTrigger, JSON.stringify(menuAfterEscape));
 
 // ---------- RUiThemeSwitcher ----------
 // Park the pointer in a corner first: a stationary cursor left under the
@@ -401,6 +464,25 @@ await page.keyboard.press('Enter');
 await new Promise((r) => setTimeout(r, 250));
 const rangeNow = await text('#rangeValue');
 check('DateRangePicker: Enter on Last 30D preset sets a range', rangeNow !== 'none..none' && !rangeNow.startsWith('none'), rangeNow);
+
+// Two-click custom range: reopen, click day 10 then day 15.
+await page.evaluate(() => {
+  document.querySelector('#fixture-daterange button[aria-haspopup="dialog"]')?.click();
+});
+await page.waitForSelector('#fixture-daterange .r-ui-calendar-day', { timeout: 5000 }).catch(() => null);
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-daterange .r-ui-calendar-day'))
+    .find((b) => b.textContent.trim() === '10' && !b.classList.contains('is-outside'))?.click();
+});
+await new Promise((r) => setTimeout(r, 200));
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-daterange .r-ui-calendar-day'))
+    .find((b) => b.textContent.trim() === '15' && !b.classList.contains('is-outside'))?.click();
+});
+await new Promise((r) => setTimeout(r, 250));
+const customRange = await text('#rangeValue');
+const [rangeStart, rangeEnd] = customRange.split('..');
+check('DateRangePicker: two clicks set custom range 10..15', rangeStart.endsWith('-10') && rangeEnd.endsWith('-15'), customRange);
 
 // ---------- MonthPicker ----------
 await page.evaluate(() => {

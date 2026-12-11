@@ -1,5 +1,5 @@
 /**
- * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.7.6)
+ * r-ui Compound Components Boilerplate (Project-Adaptive Edition v4.7.7)
  * Supports Headless / Unstyled Mode (unstyled?: boolean) and 100% Componentized Forms (Law 9)
  * Zero native <select>, date, time, checkbox, radio, slider, or file widgets.
  * The extended suite adds Badge, Avatar, AvatarGroup, Tabs, Accordion,
@@ -2902,14 +2902,20 @@ export function TreeView({ nodes, selectedId, onSelect, unstyled = false, classN
       buttons[Math.max(index - 1, 0)]?.focus();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      if (hasChildren && !isOpen) setExpandedById(node.id, true);
-      else buttons[index + 1]?.focus();
+      if (hasChildren && !isOpen) {
+        setExpandedById(node.id, true);
+        const treeitemEl = e.currentTarget.closest('[role="treeitem"]');
+        requestAnimationFrame(() => {
+          treeitemEl?.querySelector<HTMLButtonElement>('[role="group"] button')?.focus();
+        });
+      } else buttons[index + 1]?.focus();
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
       if (hasChildren && isOpen) setExpandedById(node.id, false);
       else {
         const group = e.currentTarget.closest('[role="group"]');
-        (group?.previousElementSibling?.querySelector('button') as HTMLButtonElement | null)?.focus();
+        const parentEl = group?.previousElementSibling;
+        ((parentEl?.tagName === 'BUTTON' ? parentEl : parentEl?.querySelector('button')) as HTMLButtonElement | null)?.focus();
       }
     } else if (e.key === 'Home') {
       e.preventDefault();
@@ -3107,7 +3113,7 @@ export function Pagination({ page, totalPages, onPageChange, summary, unstyled =
 }
 
 /* ==========================================================================
-   EXTENDED COMPONENT SUITE (v4.7.6)
+   EXTENDED COMPONENT SUITE (v4.7.7)
    Identity, navigation, telemetry, and inspection primitives. Every component
    keeps the unstyled escape hatch and the 6-state contract from Law 25.
    ========================================================================== */
@@ -3528,6 +3534,7 @@ export function Drawer({
   className?: string;
 }) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
   const onCloseRef = useRef(onClose);
@@ -3546,7 +3553,30 @@ export function Drawer({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && wasOpenRef.current) onCloseRef.current();
+      if (!wasOpenRef.current) return;
+      if (event.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusables = Array.from(
+        drawerRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) || [],
+      ).filter((el) => el.getClientRects().length > 0);
+      if (!focusables.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
@@ -3557,6 +3587,7 @@ export function Drawer({
   return (
     <div className={unstyled ? 'fixed inset-0' : 'r-ui-overlay-backdrop'} onClick={onClose} role="presentation">
       <aside
+        ref={drawerRef}
         role="dialog"
         aria-modal="true"
         aria-label={typeof title === 'string' ? title : 'Drawer'}
@@ -3654,7 +3685,7 @@ export function JsonViewer({
 }
 
 /* ==========================================================================
-   DATA VISUALIZATION & COMMAND SURFACE (v4.7.6)
+   DATA VISUALIZATION & COMMAND SURFACE (v4.7.7)
    Dependency-free SVG charts plus the Pillar 7 command palette. Every mark
    consumes currentColor, so the 12 canvas themes and 12 accents carry through
    without a charting library or a single hardcoded colour.
@@ -3962,18 +3993,31 @@ export function CommandPalette({
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!isOpen) return;
-    setQuery('');
-    setActiveIndex(0);
-    inputRef.current?.focus();
+    if (isOpen && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
+      setQuery('');
+      setActiveIndex(0);
+      inputRef.current?.focus();
+    } else if (!isOpen && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      previousFocusRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape' && wasOpenRef.current) onCloseRef.current();
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  }, []);
 
   if (!isOpen) return null;
 
