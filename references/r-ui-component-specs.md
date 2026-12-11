@@ -1,4 +1,4 @@
-# r-ui: Complete Component Anatomy & Interaction Specifications (v4.7.2)
+# r-ui: Complete Component Anatomy & Interaction Specifications (v4.7.3)
 
 Comprehensive modular component specifications for production-grade Universal UI/UX Design System.
 **Visual-first**, anti-slop, free of murky dark shadows, free of neon/glow effects, and 100% powered by native --r-ui-* tokens.
@@ -220,7 +220,6 @@ All form controls (`Input`, `Textarea`, `NumberStepper`, `Select`, `MultiSelect`
 }
 
 /* Input, Prefix/Suffix Group & Textarea */
-.r-ui-input-wrapper,
 .r-ui-input-group {
   position: relative;
   display: flex;
@@ -1109,6 +1108,8 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
 }
 
 /* Card & Workspace Item Active Selection (BANS THICK ASYMMETRICAL LEFT BORDERS) */
+/* Pattern classes below are consumer-applied via className on Card/custom
+   markup (showcase equivalents: .r-ui-card, .r-ui-telemetry-strip). */
 /* ❌ STRICTLY BANNED: .r-ui-card.is-active { border-left: 4px solid #10b981; } (Corner collision slop) */
 /* ✅ R-UI APPROVED PATTERN 1: Crisp 1px perimeter + soft accent background tint */
 .r-ui-stat-card.is-active,
@@ -1245,7 +1246,10 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
 
 ## 13. Command Palette (`Ctrl + K`)
 ```css
-.r-ui-command-dialog {
+/* Selectors match what <CommandPalette> renders: root .r-ui-command,
+   input .r-ui-command__input, list .r-ui-command__list, items
+   .r-ui-command__item (group renders inline as .r-ui-command__group). */
+.r-ui-command {
   width: 100%;
   max-width: 600px;
   background-color: var(--r-ui-color-surface);
@@ -1255,30 +1259,24 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   overflow: hidden;
 }
 
-.r-ui-command-input-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--r-ui-color-border-standard);
-}
-
-.r-ui-command-input {
+.r-ui-command__input {
   width: 100%;
   background: transparent;
   border: none;
+  border-bottom: 1px solid var(--r-ui-color-border-standard);
+  padding: 12px 16px;
   color: var(--r-ui-color-text-primary);
   font-size: 0.9375rem;
   outline: none;
 }
 
-.r-ui-command-list {
+.r-ui-command__list {
   max-height: 320px;
   overflow-y: auto;
   padding: 6px;
 }
 
-.r-ui-command-group-heading {
+.r-ui-command__group {
   font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1287,7 +1285,7 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   font-weight: 600;
 }
 
-.r-ui-command-item {
+.r-ui-command__item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1298,8 +1296,8 @@ Raw native <select> and <option> elements are **strictly banned** because OS pop
   cursor: pointer;
 }
 
-.r-ui-command-item:hover,
-.r-ui-command-item.is-active {
+.r-ui-command__item:hover,
+.r-ui-command__item.is-active {
   background-color: var(--r-ui-color-surface-elevated);
   color: var(--r-ui-color-text-primary);
 }
@@ -1406,7 +1404,7 @@ Strict 100dvh zero-page-scroll architecture with independent bounded scroll zone
   overflow: hidden;
 }
 
-/* Bounded Scroll Inner Container */
+/* Bounded Scroll Inner Container (showcase demo equivalent: .r-ui-cockpit-scroll-pane) */
 .r-ui-bounded-pane {
   flex: 1 1 0;
   min-height: 0;

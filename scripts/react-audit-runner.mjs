@@ -509,7 +509,10 @@ const toastVisible = await page.evaluate(() =>
   Array.from(document.querySelectorAll('aside[aria-label="Notification toasts"] *')).some((el) => el.textContent?.includes('Deployment finished')),
 );
 check('ToastProvider: useToast push renders ToastItem in stack', toastVisible);
-await page.focus('button[aria-label="Dismiss notification"]');
+await page.evaluate(() => {
+  const aside = Array.from(document.querySelectorAll('aside[aria-label="Notification toasts"]')).find((a) => a.textContent.includes('Deployment finished'));
+  aside?.querySelector('button[aria-label="Dismiss notification"]')?.focus();
+});
 await page.keyboard.press('Enter');
 await new Promise((r) => setTimeout(r, 250));
 const toastGone = await page.evaluate(() =>
@@ -617,6 +620,78 @@ check('AvatarGroup: group label + "+1 more" chip has role=img + label', pres.gro
 check('Timeline: renders ol items with content', pres.timelineItems === 2 && pres.timelineFirst);
 check('StatCard: negative delta shows -12% without is-positive; positive gets is-positive', pres.statDeltaNegText.includes('-12') && pres.statDeltaPos, pres.statDeltaNegText);
 check('Skeleton: aria-hidden placeholder with no focusable descendants', pres.skeletonHidden && pres.skeletonFocusable === 0);
+
+// ---------- CopyButton ----------
+await page.focus('#fixture-copybutton button');
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 300));
+const copyLabel = await page.$eval('#fixture-copybutton button', (el) => el.getAttribute('aria-label') || '');
+check('CopyButton: Enter copies and flips aria-label to Copied!', copyLabel === 'Copied!', copyLabel);
+
+// ---------- EmptyState ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-emptystate button')).find((b) => b.textContent.includes('Create gateway'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+check('EmptyState: action button Enter fires action', (await text('#emptyValue')) === 'created', await text('#emptyValue'));
+
+// ---------- FieldGroup compound ----------
+const fg = await page.evaluate(() => {
+  const input = document.querySelector('#fg-name');
+  const label = document.querySelector('#fixture-fieldgroup label');
+  return {
+    labelControlsInput: label?.control === input,
+    inputId: input?.id || '',
+    invalid: input?.getAttribute('aria-invalid') || '',
+    errorText: document.querySelector('#fixture-fieldgroup [role="alert"]')?.textContent?.trim() || '',
+  };
+});
+check('FieldGroup: label linked to input, aria-invalid + role=alert error', fg.labelControlsInput && fg.inputId === 'fg-name' && fg.invalid === 'true' && fg.errorText.includes('required'), JSON.stringify(fg));
+
+// ---------- Form composition + FormErrorSummary focus jump ----------
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-form button')).find((b) => b.textContent.includes('Gateway name'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 200));
+const jumpedTo = await page.evaluate(() => document.activeElement?.id || '');
+check('FormErrorSummary: Enter on error link focuses the field', jumpedTo === 'formGwName', jumpedTo);
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-form button')).find((b) => b.textContent.includes('Save gateway'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+check('Form/FormActions: Enter on Save submits the form', (await text('#formValue')) === 'saved', await text('#formValue'));
+
+// ---------- ProgressBar + Spinner ----------
+const progSpinner = await page.evaluate(() => ({
+  progressNow: document.querySelector('#fixture-progress-spinner [role="progressbar"]')?.getAttribute('aria-valuenow') || '',
+  spinnerLabel: document.querySelector('#fixture-progress-spinner [role="status"]')?.getAttribute('aria-label') || '',
+}));
+check('ProgressBar: aria-valuenow=72', progSpinner.progressNow === '72', progSpinner.progressNow);
+check('Spinner: role=status with given label', progSpinner.spinnerLabel === 'Syncing fleet', progSpinner.spinnerLabel);
+
+// ---------- Textarea counter ----------
+await page.focus('#deployNotes');
+await page.keyboard.type('hello', { delay: 60 });
+await new Promise((r) => setTimeout(r, 250));
+check('Textarea: typing updates counter to 5 / 160', (await text('#textareaCounter')) === '5 / 160', await text('#textareaCounter'));
+
+// ---------- ToastItem / ToastStack direct ----------
+await page.evaluate(() => {
+  document.querySelector('#fixture-toast-direct aside button[aria-label="Dismiss notification"]')?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+check('ToastStack direct: dismiss fires onDismiss with toast id', (await text('#toastDirectValue')) === 'direct-1', await text('#toastDirectValue'));
+await page.evaluate(() => {
+  Array.from(document.querySelectorAll('#fixture-toast-direct button[aria-label="Dismiss notification"]'))
+    .find((b) => !b.closest('aside'))?.focus();
+});
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 250));
+check('ToastItem direct: dismiss fires onDismiss', (await text('#toastDirectValue')) === 'item-direct', await text('#toastDirectValue'));
 
 check('no page JS errors during React audit', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 console.log(`\nReact audit failures: ${fails}`);

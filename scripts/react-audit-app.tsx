@@ -17,6 +17,14 @@ import {
   Breadcrumb,
   Card,
   CheckboxCardGroup,
+  CopyButton,
+  EmptyState,
+  FieldGroup,
+  Form,
+  FormActions,
+  FormErrorSummary,
+  FormGrid,
+  FormSection,
   CheckboxGroup,
   ColorSwatchPicker,
   Combobox,
@@ -44,6 +52,7 @@ import {
   OtpInput,
   Pagination,
   PasswordField,
+  ProgressBar,
   RadioCardGroup,
   SearchableSelect,
   SegmentedControl,
@@ -51,15 +60,19 @@ import {
   Skeleton,
   SliderField,
   Sparkline,
+  Spinner,
   StatCard,
   Stepper,
   SwitchField,
   Tabs,
   TagInput,
   TextField,
+  Textarea,
   TimePicker,
   Timeline,
+  ToastItem,
   ToastProvider,
+  ToastStack,
   Tooltip,
   ToggleGroup,
   TreeView,
@@ -122,6 +135,14 @@ function App() {
   const [crumbClicked, setCrumbClicked] = useState('');
   const [pageNum, setPageNum] = useState(1);
   const [dateTimeValue, setDateTimeValue] = useState({ date: '2026-12-10', time: '09:00' });
+  const [emptyClicked, setEmptyClicked] = useState('');
+  const [textareaValue, setTextareaValue] = useState('');
+  const [toastDirectDismissed, setToastDirectDismissed] = useState('');
+  const [directToasts, setDirectToasts] = useState([
+    { id: 'direct-1', intent: 'success' as const, title: 'Direct stack toast', message: 'Rendered without provider', duration: 0 },
+  ]);
+  const [directItemVisible, setDirectItemVisible] = useState(true);
+  const [formSubmitted, setFormSubmitted] = useState('');
 
   const sortedRows = [...TABLE_ROWS].sort((a, b) =>
     sortAsc ? a.p95 - b.p95 : b.p95 - a.p95,
@@ -679,6 +700,99 @@ function App() {
 
       <section id="fixture-skeleton">
         <Skeleton width={200} height={16} />
+      </section>
+
+      <section id="fixture-copybutton">
+        <h2>CopyButton</h2>
+        <CopyButton text="gw-token-123" />
+      </section>
+
+      <section id="fixture-emptystate">
+        <h2>EmptyState</h2>
+        <EmptyState
+          title="No gateways yet"
+          description="Create your first gateway to start routing traffic."
+          action={
+            <button type="button" onClick={() => setEmptyClicked('created')}>
+              Create gateway
+            </button>
+          }
+        />
+        <div id="emptyValue">{emptyClicked || 'none'}</div>
+      </section>
+
+      <section id="fixture-fieldgroup">
+        <h2>FieldGroup</h2>
+        <FieldGroup id="fg-name" intent="error">
+          <FieldGroup.Label>Gateway name</FieldGroup.Label>
+          <FieldGroup.Input placeholder="edge-eu-03" />
+          <FieldGroup.Hint>Lowercase region-prefixed name</FieldGroup.Hint>
+          <FieldGroup.Error>Gateway name is required</FieldGroup.Error>
+        </FieldGroup>
+      </section>
+
+      <section id="fixture-form">
+        <h2>Form composition</h2>
+        <Form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setFormSubmitted('saved');
+          }}
+        >
+          <FormSection title="Connection" description="How this gateway will be reached.">
+            <FormGrid>
+              <input id="formGwName" type="text" defaultValue="edge-eu-03" aria-label="Gateway name" />
+            </FormGrid>
+          </FormSection>
+          <FormErrorSummary
+            errors={[{ fieldId: 'formGwName', label: 'Gateway name', message: 'Must start with edge-' }]}
+          />
+          <FormActions>
+            <button type="button">Cancel</button>
+            <button type="submit">Save gateway</button>
+          </FormActions>
+        </Form>
+        <div id="formValue">{formSubmitted || 'none'}</div>
+      </section>
+
+      <section id="fixture-progress-spinner">
+        <h2>ProgressBar + Spinner</h2>
+        <ProgressBar value={72} label="Monthly API quota" />
+        <Spinner label="Syncing fleet" />
+      </section>
+
+      <section id="fixture-textarea">
+        <h2>Textarea</h2>
+        <Textarea
+          id="deployNotes"
+          label="Deployment notes"
+          value={textareaValue}
+          onChange={(e) => setTextareaValue(e.target.value)}
+          maxLength={160}
+          hint="Audit log entry attached"
+        />
+        <div id="textareaCounter">{textareaValue.length} / 160</div>
+      </section>
+
+      <section id="fixture-toast-direct">
+        <h2>ToastItem + ToastStack (direct)</h2>
+        <ToastStack
+          toasts={directToasts}
+          onDismiss={(id) => {
+            setDirectToasts((prev) => prev.filter((t) => t.id !== id));
+            setToastDirectDismissed(id);
+          }}
+        />
+        {directItemVisible && (
+          <ToastItem
+            toast={{ id: 'direct-2', intent: 'info', message: 'Single item', duration: 0 }}
+            onDismiss={() => {
+              setDirectItemVisible(false);
+              setToastDirectDismissed('item-direct');
+            }}
+          />
+        )}
+        <div id="toastDirectValue">{toastDirectDismissed || 'none'}</div>
       </section>
     </main>
     </ToastProvider>

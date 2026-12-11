@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.7.3] - 2026-12-11
+
+### Added
+- React runtime audit coverage extended from 82 to 92 assertions: `CopyButton` (Enter copies, aria-label flips to "Copied!"), `EmptyState` action, `FieldGroup` compound (label linked to input, `aria-invalid`, role=alert error), `Form` composition (`FormSection`/`FormGrid`/`FormErrorSummary` focus-jump/`FormActions` submit), `ProgressBar` (`aria-valuenow`), `Spinner` (role=status label), `Textarea` live counter, and direct `ToastStack`/`ToastItem` rendering with dismiss callbacks. All 69 exported components are now mounted and exercised by the fixture.
+
+### Fixed
+- `AvatarGroup` overflow chip (`+N`) now carries `role="img"` so its `aria-label` ("N more") is exposed instead of being ignored on a plain span.
+- Component-spec drift: section 13 selectors aligned to the classes `CommandPalette` actually renders (`.r-ui-command`, `.r-ui-command__input`, `.r-ui-command__list`, `.r-ui-command__item`, inline `.r-ui-command__group`); the phantom `.r-ui-input-wrapper` selector removed (emitted class is `.r-ui-input-group`); workspace/telemetry pattern block annotated as consumer-applied classes with showcase equivalents; bounded-pane annotated with its showcase equivalent (`.r-ui-cockpit-scroll-pane`).
+
 ## [4.7.2] - 2026-12-11
 
 ### Added
