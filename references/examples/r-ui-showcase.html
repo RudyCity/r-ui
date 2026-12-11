@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>r-ui Interactive Showcase (v4.6.4)</title>
+  <meta name="description" content="r-ui interactive showcase: live demos of the 70+ component dashboard kit, 12 canvas themes x 12 accents, charts, data table, command palette, and componentized forms.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090a0f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <title>r-ui Interactive Showcase (v4.6.5)</title>
   <link rel="stylesheet" href="../r-ui-tokens.css">
   <link rel="stylesheet" href="../r-ui-themes.css">
   <link rel="stylesheet" href="../r-ui-color-themes.css">
@@ -18,6 +20,25 @@
     /* Author display rules must never resurrect [hidden] elements (e.g.
        .r-ui-empty-state is display:flex — its hidden state needs this). */
     [hidden] { display: none !important; }
+
+    /* Semantic intent text must clear 4.5:1 at small sizes on BOTH kind
+       surfaces: 400-level hues on dark canvases, 700-level on light. */
+    :root[data-r-ui-theme="dark-nebula"], :root[data-r-ui-theme="slate-obsidian"],
+    :root[data-r-ui-theme="midnight-navy"], :root[data-r-ui-theme="forest-moss"],
+    :root[data-r-ui-theme="carbon-mono"], :root[data-r-ui-theme="high-contrast"] {
+      --r-ui-color-error: #f87171;
+      --r-ui-color-success: #10b981;
+      --r-ui-color-warning: #f59e0b;
+      --r-ui-color-info: #0ea5e9;
+    }
+    :root[data-r-ui-theme="clean-light"], :root[data-r-ui-theme="glass-frosted"],
+    :root[data-r-ui-theme="porcelain"], :root[data-r-ui-theme="warm-sepia"],
+    :root[data-r-ui-theme="sand-dune"], :root[data-r-ui-theme="high-contrast-light"] {
+      --r-ui-color-error: #b91c1c;
+      --r-ui-color-success: #047857;
+      --r-ui-color-warning: #b45309;
+      --r-ui-color-info: #0369a1;
+    }
 
     body {
       background-color: var(--r-ui-color-canvas);
@@ -277,7 +298,7 @@
     .r-ui-btn--destructive {
       background: rgba(239, 68, 68, 0.12);
       border-color: rgba(239, 68, 68, 0.3);
-      color: #ef4444;
+      color: var(--r-ui-color-error);
     }
     .r-ui-btn--destructive:hover {
       background: rgba(239, 68, 68, 0.2);
@@ -489,7 +510,7 @@
     }
 
     /* ==========================================================================
-       v4.6.4 Single-Screen Cockpit, Icon Scroll Rail & Dropdowns
+       v4.6.5 Single-Screen Cockpit, Icon Scroll Rail & Dropdowns
        ========================================================================== */
     .r-ui-cockpit-demo {
       width: 100%;
@@ -723,7 +744,7 @@
     }
 
     /* ==========================================================================
-       v4.6.4 Actionable Toast Stack & Tactile Copy Styling
+       v4.6.5 Actionable Toast Stack & Tactile Copy Styling
        ========================================================================== */
     .r-ui-toast-container {
       position: fixed;
@@ -893,22 +914,22 @@
       border-color: rgba(14, 165, 233, 0.4);
       background-color: rgba(14, 165, 233, 0.08);
     }
-    .r-ui-alert--info .r-ui-alert__title { color: #0ea5e9; }
+    .r-ui-alert--info .r-ui-alert__title { color: var(--r-ui-color-info); }
     .r-ui-alert--warning {
       border-color: rgba(245, 158, 11, 0.4);
       background-color: rgba(245, 158, 11, 0.08);
     }
-    .r-ui-alert--warning .r-ui-alert__title { color: #f59e0b; }
+    .r-ui-alert--warning .r-ui-alert__title { color: var(--r-ui-color-warning); }
     .r-ui-alert--error {
       border-color: rgba(239, 68, 68, 0.45);
       background-color: rgba(239, 68, 68, 0.08);
     }
-    .r-ui-alert--error .r-ui-alert__title { color: #ef4444; }
+    .r-ui-alert--error .r-ui-alert__title { color: var(--r-ui-color-error); }
     .r-ui-alert--success {
       border-color: rgba(16, 185, 129, 0.4);
       background-color: rgba(16, 185, 129, 0.08);
     }
-    .r-ui-alert--success .r-ui-alert__title { color: #10b981; }
+    .r-ui-alert--success .r-ui-alert__title { color: var(--r-ui-color-success); }
 
     @keyframes r-ui-slide-toast {
       from { opacity: 0; transform: translateY(12px) scale(0.97); }
@@ -919,7 +940,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* v4.6.4 Unified Componentized Form & Date/Date-Range Picker */
+    /* v4.6.5 Unified Componentized Form & Date/Date-Range Picker */
     .r-ui-form { display: flex; flex-direction: column; gap: var(--r-ui-space-4); width: 100%; }
     .r-ui-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--r-ui-space-4); }
     @media (max-width: 720px) { .r-ui-form-grid { grid-template-columns: 1fr; } }
@@ -1138,7 +1159,7 @@
     .r-ui-tree-children { padding-left: 16px; margin-left: 8px; border-left: 1px solid var(--r-ui-color-border-subtle); display: flex; flex-direction: column; gap: 2px; }
     .r-ui-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--r-ui-color-border-strong); border-top-color: var(--r-ui-color-accent-primary); border-radius: 50%; animation: r-ui-spin 0.7s linear infinite; }
     @keyframes r-ui-spin { to { transform: rotate(360deg); } }
-    /* v4.6.4: Visualization (Pillar 4), Extended Suite & Command Surface */
+    /* v4.6.5: Visualization (Pillar 4), Extended Suite & Command Surface */
     .r-ui-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
     .r-ui-chart { border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-md); background: var(--r-ui-color-surface-elevated); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
     .r-ui-chart__title { font-size: 13px; font-weight: 600; color: var(--r-ui-color-text-primary); display: flex; justify-content: space-between; align-items: baseline; }
@@ -1197,7 +1218,7 @@
     .r-ui-drawer-overlay.is-open { opacity: 1; pointer-events: auto; }
     .r-ui-drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 88vw); background: var(--r-ui-color-surface-elevated); border-left: 1px solid var(--r-ui-color-border-standard); transform: translateX(100%); transition: transform var(--r-ui-duration-normal) ease; z-index: 81; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .r-ui-drawer.is-open { transform: translateX(0); }
-    /* v4.6.4: DataTable (Pillar 3), TreeView demo & remaining form-suite demos */
+    /* v4.6.5: DataTable (Pillar 3), TreeView demo & remaining form-suite demos */
     .r-ui-table-container { border: 1px solid var(--r-ui-color-border-standard); border-radius: var(--r-ui-radius-md); overflow: auto; background: var(--r-ui-color-surface-elevated); }
     .r-ui-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .r-ui-table th { text-align: left; padding: 8px 10px; color: var(--r-ui-color-text-secondary); font-weight: 600; border-bottom: 1px solid var(--r-ui-color-border-standard); white-space: nowrap; background: var(--r-ui-color-surface-elevated); }
@@ -1237,11 +1258,11 @@
     .r-ui-popover-option { min-height: 30px; padding: 0 8px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--r-ui-color-text-primary); font-size: 12.5px; text-align: left; cursor: pointer; }
     .r-ui-popover-option:hover { background: rgba(56, 189, 248, 0.08); }
     .r-ui-popover-option.is-active { background: rgba(56, 189, 248, 0.10); border-color: rgba(56, 189, 248, 0.35); }
-    /* v4.6.4 a11y: keyboard-operable sortable headers */
+    /* v4.6.5 a11y: keyboard-operable sortable headers */
     .r-ui-table-sort { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; padding: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
     .r-ui-table-sort__arrow { font-size: 10px; color: var(--r-ui-color-accent-primary); min-width: 10px; }
     .r-ui-table-sort:focus-visible, .r-ui-tree-node:focus-visible, .r-ui-filter-chip:focus-visible, .r-ui-popover-option:focus-visible { outline: 2px solid var(--r-ui-color-accent-primary); outline-offset: 2px; }
-    /* v4.6.4: FormSection, FormErrorSummary, SearchableSelect & framework-adapter snippets */
+    /* v4.6.5: FormSection, FormErrorSummary, SearchableSelect & framework-adapter snippets */
     .r-ui-form-section { border-top: 1px solid var(--r-ui-color-border-subtle); padding-top: 12px; margin-top: 4px; }
     .r-ui-form-section__title { font-size: 13px; font-weight: 700; color: var(--r-ui-color-text-primary); margin-bottom: 10px; }
     .r-ui-form-section__hint { font-size: 11.5px; color: var(--r-ui-color-text-muted); margin-top: 4px; }
@@ -1259,13 +1280,13 @@
     <header class="r-ui-navbar">
       <div class="r-ui-brand">
         <span>r-ui</span>
-        <span class="r-ui-badge">v4.6.4 Live</span>
+        <span class="r-ui-badge">v4.6.5 Live</span>
       </div>
 
       <div style="display: flex; align-items: center; gap: var(--r-ui-space-3); flex-wrap: wrap;">
         <!-- Canvas Theme Selector (100% Law 9 Custom Select, Zero Native <select>) -->
         <div class="r-ui-custom-select" id="canvasCustomSelect" style="width: 170px;">
-          <button type="button" class="r-ui-custom-select__trigger" id="canvasSelectTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Canvas Theme" style="min-height: 34px; height: 34px; padding: 0 10px; font-size: 12px;">
+          <button type="button" class="r-ui-custom-select__trigger" id="canvasSelectTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Canvas Theme: Dark Nebula" style="min-height: 34px; height: 34px; padding: 0 10px; font-size: 12px;">
             <span id="canvasSelectLabel">Dark Nebula</span>
             <span style="display:inline-flex; color: var(--r-ui-color-text-muted);"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
@@ -1323,12 +1344,12 @@
 
     <!-- Bento Grid Modules -->
     <main class="r-ui-bento" id="bentoContainer">
-      <!-- Card 0: Viewport-Fit Single-Screen Cockpit Studio (v4.6.4) -->
+      <!-- Card 0: Viewport-Fit Single-Screen Cockpit Studio (v4.6.5) -->
       <article class="r-ui-card r-ui-bento-full" style="padding: var(--r-ui-space-5);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px;">
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="r-ui-badge" style="background: rgba(56, 189, 248, 0.12);">v4.6.4 Innovation</span>
+              <span class="r-ui-badge" style="background: rgba(56, 189, 248, 0.12);">v4.6.5 Innovation</span>
               <h2 style="font-size: var(--r-ui-font-h3); font-weight: 700;">Single-Screen Cockpit Studio</h2>
             </div>
             <p style="color: var(--r-ui-color-text-secondary); font-size: 13px; margin-top: 4px;">
@@ -1703,12 +1724,12 @@
         </div>
       </article>
 
-      <!-- Card 6: v4.6.4 Actionable Notification Architecture -->
+      <!-- Card 6: v4.6.5 Actionable Notification Architecture -->
       <article class="r-ui-card r-ui-bento-hero" style="grid-column: 1 / -1;">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--r-ui-space-3); margin-bottom: var(--r-ui-space-3);">
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="r-ui-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">v4.6.4 Pillar 6</span>
+              <span class="r-ui-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">v4.6.5 Pillar 6</span>
               <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Actionable Notifications & Above-Form Context Anchoring</h3>
             </div>
             <p style="color: var(--r-ui-color-text-secondary); font-size: 13px; margin-top: 4px;">
@@ -1822,11 +1843,11 @@
         </div>
       </article>
 
-      <!-- Card 7: v4.6.4 Unified Componentized Form Suite (Law 9: Zero Native Forms) -->
+      <!-- Card 7: v4.6.5 Unified Componentized Form Suite (Law 9: Zero Native Forms) -->
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Law 9 • v4.6.4</span>
+            <span class="r-ui-badge">Law 9 • v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Consistent Componentized Form Suite (Zero Native Controls)</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Unified 34px control height across Date, Date-Range, Select, Multi-Select, Stepper & Inputs</span>
@@ -1887,7 +1908,7 @@
               <label class="r-ui-field-label">Worker Replicas (NumberStepper)</label>
               <div class="r-ui-number-stepper" id="showcaseStepper">
                 <button type="button" class="r-ui-number-stepper__btn" id="stepperDecBtn" aria-label="Decrease">−</button>
-                <input type="text" class="r-ui-number-stepper__input" id="stepperValInput" value="4" readonly>
+                <input type="text" class="r-ui-number-stepper__input" id="stepperValInput" value="4" readonly aria-label="Worker Replicas">
                 <button type="button" class="r-ui-number-stepper__btn" id="stepperIncBtn" aria-label="Increase">+</button>
               </div>
             </div>
@@ -2056,7 +2077,7 @@
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Pillar 4 — v4.6.4</span>
+            <span class="r-ui-badge">Pillar 4 — v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Visualization &amp; Telemetry (Charts, Sparklines, Stat Cards)</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Zero-dependency SVG charts driven by canvas/accent tokens — no charting library</span>
@@ -2146,7 +2167,7 @@
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Extended Suite — v4.6.4</span>
+            <span class="r-ui-badge">Extended Suite — v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Identity, Navigation &amp; Read-Only Inspection</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Badge — AvatarGroup — Tabs — Accordion — Timeline — Stepper — JsonViewer</span>
@@ -2236,7 +2257,7 @@
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Pillar 7 — v4.6.4</span>
+            <span class="r-ui-badge">Pillar 7 — v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Command Palette &amp; Drawer</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Press <kbd style="border: 1px solid var(--r-ui-color-border-standard); border-radius: 4px; padding: 1px 5px;">Ctrl</kbd> + <kbd style="border: 1px solid var(--r-ui-color-border-standard); border-radius: 4px; padding: 1px 5px;">K</kbd> to focus the palette</span>
@@ -2284,7 +2305,7 @@
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Pillar 3 — v4.6.4</span>
+            <span class="r-ui-badge">Pillar 3 — v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">DataTable — Fleet Nodes</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Sortable headers — faceted filter chips — bulk bar — Pagination — EmptyState</span>
@@ -2338,7 +2359,7 @@
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Suite completion — v4.6.4</span>
+            <span class="r-ui-badge">Suite completion — v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Navigation, Form Controls &amp; TreeView</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Breadcrumb — Segmented — Combobox — Currency/Password/Time/DateTime — Dropzone — Destructive confirm</span>
@@ -2352,9 +2373,9 @@
             <span class="is-current" aria-current="page">edge-eu-01</span>
           </nav>
           <div class="r-ui-segmented" role="tablist" aria-label="Time range">
-            <button type="button" class="r-ui-segmented__item" data-seg>24h</button>
-            <button type="button" class="r-ui-segmented__item is-selected" data-seg>7d</button>
-            <button type="button" class="r-ui-segmented__item" data-seg>30d</button>
+            <button type="button" class="r-ui-segmented__item" role="tab" aria-selected="false" data-seg>24h</button>
+            <button type="button" class="r-ui-segmented__item is-selected" role="tab" aria-selected="true" data-seg>7d</button>
+            <button type="button" class="r-ui-segmented__item" role="tab" aria-selected="false" data-seg>30d</button>
           </div>
         </div>
 
@@ -2364,10 +2385,10 @@
               <label class="r-ui-field-label" for="showcaseComboboxInput">Region (Combobox)</label>
               <input type="text" class="r-ui-input" id="showcaseComboboxInput" placeholder="Type to filter regions…" autocomplete="off">
               <div class="r-ui-popover-panel is-open" id="showcaseComboboxPanel" role="listbox" aria-label="Regions">
-                <button type="button" class="r-ui-popover-option" data-combo="eu-west-1a">eu-west-1a</button>
-                <button type="button" class="r-ui-popover-option" data-combo="us-east-1">us-east-1</button>
-                <button type="button" class="r-ui-popover-option" data-combo="ap-southeast-2">ap-southeast-2</button>
-                <button type="button" class="r-ui-popover-option" data-combo="sa-east-1">sa-east-1</button>
+                <button type="button" class="r-ui-popover-option" role="option" aria-selected="false" data-combo="eu-west-1a">eu-west-1a</button>
+                <button type="button" class="r-ui-popover-option" role="option" aria-selected="false" data-combo="us-east-1">us-east-1</button>
+                <button type="button" class="r-ui-popover-option" role="option" aria-selected="false" data-combo="ap-southeast-2">ap-southeast-2</button>
+                <button type="button" class="r-ui-popover-option" role="option" aria-selected="false" data-combo="sa-east-1">sa-east-1</button>
               </div>
             </div>
             <div class="r-ui-field-group">
@@ -2382,7 +2403,7 @@
               <label class="r-ui-field-label" for="showcasePasswordInput">Gateway token (PasswordField)</label>
               <div class="r-ui-input-group">
                 <input type="password" class="r-ui-input" id="showcasePasswordInput" value="gw-live-51f8c2" autocomplete="off">
-                <button type="button" class="r-ui-input-group__addon" id="showcasePasswordToggle" style="cursor: pointer; border: none; border-left: 1px solid var(--r-ui-color-border-standard);" aria-pressed="false">Show</button>
+                <button type="button" class="r-ui-input-group__addon" id="showcasePasswordToggle" style="cursor: pointer; border: none; background: transparent; border-left: 1px solid var(--r-ui-color-border-standard);" aria-pressed="false">Show</button>
               </div>
             </div>
             <div class="r-ui-field-group">
@@ -2461,7 +2482,7 @@
             </div>
             <div>
               <div class="r-ui-field-label" style="margin-bottom: 4px;">Evidence bundle (Dropzone)</div>
-              <div class="r-ui-dropzone" id="showcaseDropzone" tabindex="0" role="button" aria-label="Add evidence file">
+              <div class="r-ui-dropzone" id="showcaseDropzone" tabindex="0" role="button" aria-label="Drop audit evidence here, or click to add .csv / .json / .log — max 25 MB">
                 Drop audit evidence here, or click to add<br>
                 <span style="font-size: 11px; color: var(--r-ui-color-text-muted);">.csv / .json / .log — max 25 MB</span>
               </div>
@@ -2482,7 +2503,7 @@
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Suite completion II — v4.6.4</span>
+            <span class="r-ui-badge">Suite completion II — v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">SearchableSelect &amp; Structured Form Page</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">FormSection — TextField — FormGrid — FormErrorSummary — FormActions — Spinner — ToastStack</span>
@@ -2553,7 +2574,7 @@
       <article class="r-ui-card r-ui-bento-full">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="r-ui-badge">Adapters — v4.6.4</span>
+            <span class="r-ui-badge">Adapters — v4.6.5</span>
             <h3 style="font-size: var(--r-ui-font-h3); font-weight: 700; margin: 0;">Framework Adapters (React — Vue — Svelte — Ink — Tailwind)</h3>
           </div>
           <span style="font-size: 12px; color: var(--r-ui-color-text-muted);">Full guide: references/r-ui-framework-adapters.md</span>
@@ -2655,6 +2676,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
         const themeVal = opt.getAttribute('data-value');
         document.documentElement.setAttribute('data-r-ui-theme', themeVal);
         canvasSelectLabel.textContent = opt.textContent;
+        canvasSelectTrigger.setAttribute('aria-label', `Select Canvas Theme: ${opt.textContent.trim()}`);
         canvasOptions.forEach(o => o.classList.remove('is-selected'));
         opt.classList.add('is-selected');
         canvasCustomSelect.classList.remove('is-open');
@@ -2789,7 +2811,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
     });
 
     // ==========================================================================
-    // v4.6.4 Single-Screen Cockpit Interactive Logic
+    // v4.6.5 Single-Screen Cockpit Interactive Logic
     // ==========================================================================
     const cockpitDemo = document.getElementById('cockpitDemo');
     const cockpitSidebar = document.getElementById('cockpitSidebar');
@@ -2879,7 +2901,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
     });
 
     // ==========================================================================
-    // v4.6.4 Actionable Toast & Above-Form Notification Logic
+    // v4.6.5 Actionable Toast & Above-Form Notification Logic
     // ==========================================================================
     function copyTextToClipboard(text, btn) {
       if (!text) return;
@@ -3055,7 +3077,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
     });
 
     // ==========================================================================
-    // v4.6.4 Componentized Form Suite (DatePicker, DateRangePicker, MultiSelect, Stepper)
+    // v4.6.5 Componentized Form Suite (DatePicker, DateRangePicker, MultiSelect, Stepper)
     // ==========================================================================
     (function initShowcaseForms() {
       const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -3362,7 +3384,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
     })();
   </script>
   <script>
-    // v4.6.4 Showcase: Tabs, Accordion, CommandPalette filter, Drawer
+    // v4.6.5 Showcase: Tabs, Accordion, CommandPalette filter, Drawer
     (() => {
       const tabPanels = {
         overview: '2 vCPU / 4 GB — eu-west-1a — uptime 41 days, firmware 2026.11.',
@@ -3458,7 +3480,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
     })();
   </script>
   <script>
-    // v4.6.4 Showcase: DataTable (Card 11) & remaining-suite demos (Card 12)
+    // v4.6.5 Showcase: DataTable (Card 11) & remaining-suite demos (Card 12)
     (() => {
       const TABLE_DATA = [
         { node: 'edge-eu-01', region: 'eu-west-1a', p95: 142, err: 0.8, quota: 72, status: 'Healthy' },
@@ -3598,7 +3620,11 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
       // Card 12 interactions
       document.querySelectorAll('[data-seg]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-seg]').forEach((b) => b.classList.toggle('is-selected', b === btn));
+          document.querySelectorAll('[data-seg]').forEach((b) => {
+            const selected = b === btn;
+            b.classList.toggle('is-selected', selected);
+            b.setAttribute('aria-selected', String(selected));
+          });
         });
       });
       const comboInput = document.getElementById('showcaseComboboxInput');
@@ -3607,7 +3633,10 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
         const query = comboInput.value.trim().toLowerCase();
         comboOptions.forEach((opt) => { opt.style.display = opt.dataset.combo.toLowerCase().includes(query) ? '' : 'none'; });
       });
-      comboOptions.forEach((opt) => opt.addEventListener('click', () => { if (comboInput) comboInput.value = opt.dataset.combo; }));
+      comboOptions.forEach((opt) => opt.addEventListener('click', () => {
+        if (comboInput) comboInput.value = opt.dataset.combo;
+        comboOptions.forEach((o) => o.setAttribute('aria-selected', String(o === opt)));
+      }));
 
       const currencyInput = document.getElementById('showcaseCurrencyInput');
       currencyInput?.addEventListener('input', () => {
@@ -3737,7 +3766,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
     })();
   </script>
   <script>
-    // v4.6.4 Showcase: SearchableSelect, structured form + ToastStack reuse, Spinner toggle, CopyButton (Card 13-14)
+    // v4.6.5 Showcase: SearchableSelect, structured form + ToastStack reuse, Spinner toggle, CopyButton (Card 13-14)
     (() => {
       const trigger = document.getElementById('showcaseSearchableTrigger');
       const panel = document.getElementById('showcaseSearchablePanel');
@@ -3838,7 +3867,7 @@ export function NodeRow({ name, p95 }: { name: string; p95: number }) {
         setTimeout(() => { copyBtn.textContent = original; }, 1500);
       });
 
-      // v4.6.4 a11y: arrow-key roaming for Tabs & SegmentedControl, Space on Dropzone
+      // v4.6.5 a11y: arrow-key roaming for Tabs & SegmentedControl, Space on Dropzone
       const rovingKeyboard = (container, itemSelector, activate) => {
         container?.addEventListener('keydown', (event) => {
           if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;

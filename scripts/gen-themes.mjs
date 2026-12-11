@@ -10,25 +10,25 @@ const themes = [
     id: 'dark-nebula', label: 'Dark Nebula', kind: 'dark', note: 'Refined modern dark tech (default).',
     canvas: '#090a0f', surface: '#12141c', elevated: '#1a1d28', overlay: '#232736', pressed: '#2c3144',
     borderSubtle: 'rgba(255, 255, 255, 0.07)', borderStandard: 'rgba(255, 255, 255, 0.12)', borderStrong: 'rgba(255, 255, 255, 0.22)',
-    textPrimary: '#f8fafc', textSecondary: '#94a3b8', textTertiary: '#64748b', textMuted: '#475569', textInverse: '#090a0f',
+    textPrimary: '#f8fafc', textSecondary: '#94a3b8', textTertiary: '#8694a8', textMuted: '#8494ac', textInverse: '#090a0f',
   },
   {
     id: 'clean-light', label: 'Clean Light', kind: 'light', note: 'Neutral daylight for B2B SaaS.',
     canvas: '#f8fafc', surface: '#ffffff', elevated: '#f1f5f9', overlay: '#e2e8f0', pressed: '#cbd5e1',
     borderSubtle: 'rgba(0, 0, 0, 0.06)', borderStandard: 'rgba(0, 0, 0, 0.12)', borderStrong: 'rgba(0, 0, 0, 0.22)',
-    textPrimary: '#0f172a', textSecondary: '#475569', textTertiary: '#64748b', textMuted: '#94a3b8', textInverse: '#ffffff',
+    textPrimary: '#0f172a', textSecondary: '#475569', textTertiary: '#576579', textMuted: '#54657e', textInverse: '#ffffff',
   },
   {
     id: 'slate-obsidian', label: 'Slate Obsidian', kind: 'dark', note: 'Minimalist high-end dark tech.',
     canvas: '#0b0f19', surface: '#111827', elevated: '#1f2937', overlay: '#374151', pressed: '#4b5563',
     borderSubtle: 'rgba(255, 255, 255, 0.08)', borderStandard: 'rgba(255, 255, 255, 0.14)', borderStrong: 'rgba(255, 255, 255, 0.24)',
-    textPrimary: '#f9fafb', textSecondary: '#cbd5e1', textTertiary: '#94a3b8', textMuted: '#64748b', textInverse: '#0b0f19',
+    textPrimary: '#f9fafb', textSecondary: '#cbd5e1', textTertiary: '#a6b2c4', textMuted: '#a8b2c0', textInverse: '#0b0f19',
   },
   {
     id: 'warm-sepia', label: 'Warm Sepia', kind: 'light', note: 'Classic paper and editorial long-read.',
     canvas: '#fbf8f2', surface: '#f3eee3', elevated: '#eae3d5', overlay: '#dfd6c4', pressed: '#d3c7b2',
     borderSubtle: 'rgba(60, 48, 36, 0.08)', borderStandard: 'rgba(60, 48, 36, 0.16)', borderStrong: 'rgba(60, 48, 36, 0.3)',
-    textPrimary: '#2c251e', textSecondary: '#5c4f42', textTertiary: '#877665', textMuted: '#b5a492', textInverse: '#fbf8f2',
+    textPrimary: '#2c251e', textSecondary: '#5c4f42', textTertiary: '#64574b', textMuted: '#675746', textInverse: '#fbf8f2',
   },
   {
     id: 'high-contrast', label: 'High Contrast', kind: 'dark', note: 'WCAG 2.2 AAA black canvas, forced yellow accent.',
@@ -41,37 +41,37 @@ const themes = [
     id: 'glass-frosted', label: 'Glass Frosted', kind: 'light', note: 'Frosted daylight glass; blur 6-8px on overlays only.',
     canvas: '#e9eef6', surface: '#f7fafd', elevated: '#ffffff', overlay: '#dde5ef', pressed: '#cbd6e3',
     borderSubtle: 'rgba(15, 23, 42, 0.06)', borderStandard: 'rgba(15, 23, 42, 0.12)', borderStrong: 'rgba(15, 23, 42, 0.22)',
-    textPrimary: '#0b1220', textSecondary: '#45536a', textTertiary: '#64748b', textMuted: '#9aa8bb', textInverse: '#ffffff',
+    textPrimary: '#0b1220', textSecondary: '#45536a', textTertiary: '#556377', textMuted: '#52637a', textInverse: '#ffffff',
   },
   {
     id: 'midnight-navy', label: 'Midnight Navy', kind: 'dark', note: 'Deep blue enterprise night shift.',
     canvas: '#060b16', surface: '#0b1322', elevated: '#111c30', overlay: '#18263d', pressed: '#223351',
     borderSubtle: 'rgba(255, 255, 255, 0.07)', borderStandard: 'rgba(255, 255, 255, 0.12)', borderStrong: 'rgba(255, 255, 255, 0.22)',
-    textPrimary: '#f5f8ff', textSecondary: '#a9b9d3', textTertiary: '#7186a3', textMuted: '#4d5f7a', textInverse: '#060b16',
+    textPrimary: '#f5f8ff', textSecondary: '#a9b9d3', textTertiary: '#8093ad', textMuted: '#8093af', textInverse: '#060b16',
   },
   {
     id: 'forest-moss', label: 'Forest Moss', kind: 'dark', note: 'Calm green ops and monitoring canvas.',
     canvas: '#07110c', surface: '#0c1811', elevated: '#122219', overlay: '#1a2f23', pressed: '#24402f',
     borderSubtle: 'rgba(255, 255, 255, 0.07)', borderStandard: 'rgba(255, 255, 255, 0.12)', borderStrong: 'rgba(255, 255, 255, 0.22)',
-    textPrimary: '#f2f8f3', textSecondary: '#a7bdad', textTertiary: '#6f8c77', textMuted: '#4c6555', textInverse: '#07110c',
+    textPrimary: '#f2f8f3', textSecondary: '#a7bdad', textTertiary: '#839d8a', textMuted: '#7e9e89', textInverse: '#07110c',
   },
   {
     id: 'porcelain', label: 'Porcelain', kind: 'light', note: 'Cool industrial daylight with crisp hairlines.',
     canvas: '#f2f4f7', surface: '#ffffff', elevated: '#e9edf2', overlay: '#dbe1e9', pressed: '#c8d0db',
     borderSubtle: 'rgba(15, 23, 42, 0.06)', borderStandard: 'rgba(15, 23, 42, 0.12)', borderStrong: 'rgba(15, 23, 42, 0.22)',
-    textPrimary: '#0d131b', textSecondary: '#44505f', textTertiary: '#63707f', textMuted: '#98a4b3', textInverse: '#ffffff',
+    textPrimary: '#0d131b', textSecondary: '#44505f', textTertiary: '#55606d', textMuted: '#536171', textInverse: '#ffffff',
   },
   {
     id: 'sand-dune', label: 'Sand Dune', kind: 'light', note: 'Warm sand surface for hospitality and field tools.',
     canvas: '#f6f1e6', surface: '#fffcf5', elevated: '#ede4d1', overlay: '#e0d3ba', pressed: '#cfbf9f',
     borderSubtle: 'rgba(63, 50, 33, 0.07)', borderStandard: 'rgba(63, 50, 33, 0.14)', borderStrong: 'rgba(63, 50, 33, 0.28)',
-    textPrimary: '#231d15', textSecondary: '#574c3c', textTertiary: '#7f7360', textMuted: '#b0a38d', textInverse: '#fffcf5',
+    textPrimary: '#231d15', textSecondary: '#574c3c', textTertiary: '#605749', textMuted: '#615644', textInverse: '#fffcf5',
   },
   {
     id: 'carbon-mono', label: 'Carbon Mono', kind: 'dark', note: 'Pure neutral graphite, zero blue tint.',
     canvas: '#0b0b0c', surface: '#131315', elevated: '#1b1b1e', overlay: '#252529', pressed: '#333338',
     borderSubtle: 'rgba(255, 255, 255, 0.08)', borderStandard: 'rgba(255, 255, 255, 0.13)', borderStrong: 'rgba(255, 255, 255, 0.2)',
-    textPrimary: '#fafafa', textSecondary: '#babac0', textTertiary: '#8b8b93', textMuted: '#62626a', textInverse: '#0b0b0c',
+    textPrimary: '#fafafa', textSecondary: '#babac0', textTertiary: '#909097', textMuted: '#909098', textInverse: '#0b0b0c',
   },
   {
     id: 'high-contrast-light', label: 'High Contrast Light', kind: 'light', note: 'WCAG 2.2 AAA paper canvas, forced navy accent.',
@@ -144,7 +144,17 @@ for (const t of themes) {
   const primaryOnSurface = check('text-primary/surface', t.textPrimary, t.surface, 7);
   const secondaryOnCanvas = check('text-secondary/canvas', t.textSecondary, t.canvas, 4.5);
   const secondaryOnSurface = check('text-secondary/surface', t.textSecondary, t.surface, 4.5);
-  const tertiaryOnCanvas = check('text-tertiary/canvas', t.textTertiary, t.canvas, 3);
+  // Tertiary and muted text render at small sizes (10-12px labels/hints),
+  // so they must meet the same 4.5:1 floor as secondary on every surface
+  // they can sit on — not a relaxed 3:1 large-text allowance.
+  const tertiaryOnCanvas = check('text-tertiary/canvas', t.textTertiary, t.canvas, 4.5);
+  check('text-tertiary/surface', t.textTertiary, t.surface, 4.5);
+  check('text-tertiary/elevated', t.textTertiary, t.elevated, 4.5);
+  check('text-tertiary/overlay', t.textTertiary, t.overlay, 4.5);
+  check('text-muted/canvas', t.textMuted, t.canvas, 4.5);
+  check('text-muted/surface', t.textMuted, t.surface, 4.5);
+  check('text-muted/elevated', t.textMuted, t.elevated, 4.5);
+  check('text-muted/overlay', t.textMuted, t.overlay, 4.5);
   const accentOnCanvas = check('accent/canvas', baseline.primary, t.canvas, 4.5);
   const accentOnSurface = check('accent/surface', baseline.primary, t.surface, 4.5);
   rows.push([
@@ -270,7 +280,8 @@ ${lightOverride}[data-r-ui-accent="${a.id}"] {
  * Principles: Zero-Neon, Anti-Heavy Shadows, Timeless Agency Refinement,
  *             strict separation between canvas tokens and accent tokens.
  * Contrast: every one of the ${themes.length * accents.length} pairings passes WCAG 2.2 AA
- *           text contrast (4.5:1 accent and secondary text, 7:1 primary text).
+ *           text contrast (4.5:1 accent, secondary, tertiary and muted text
+ *           on canvas/surface/elevated/overlay; 7:1 primary text).
  */
 
 @import "./r-ui-color-themes.css";

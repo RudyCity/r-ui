@@ -1,5 +1,5 @@
 /**
- * r-ui Multi-Theme Engine (v4.6.4)
+ * r-ui Multi-Theme Engine (v4.6.5)
  * Namespace: --r-ui-*
  * Canvas themes (12): dark-nebula | clean-light | slate-obsidian | warm-sepia | high-contrast | glass-frosted | midnight-navy | forest-moss | porcelain | sand-dune | carbon-mono | high-contrast-light
  * Accent themes (12): authored in r-ui-color-themes.css
@@ -7,7 +7,8 @@
  * Principles: Zero-Neon, Anti-Heavy Shadows, Timeless Agency Refinement,
  *             strict separation between canvas tokens and accent tokens.
  * Contrast: every one of the 144 pairings passes WCAG 2.2 AA
- *           text contrast (4.5:1 accent and secondary text, 7:1 primary text).
+ *           text contrast (4.5:1 accent, secondary, tertiary and muted text
+ *           on canvas/surface/elevated/overlay; 7:1 primary text).
  */
 
 @import "./r-ui-color-themes.css";
@@ -32,8 +33,8 @@
 
   --r-ui-color-text-primary: #f8fafc;
   --r-ui-color-text-secondary: #94a3b8;
-  --r-ui-color-text-tertiary: #64748b;
-  --r-ui-color-text-muted: #475569;
+  --r-ui-color-text-tertiary: #8694a8;
+  --r-ui-color-text-muted: #8494ac;
   --r-ui-color-text-inverse: #090a0f;
 }
 
@@ -56,8 +57,8 @@
 
   --r-ui-color-text-primary: #0f172a;
   --r-ui-color-text-secondary: #475569;
-  --r-ui-color-text-tertiary: #64748b;
-  --r-ui-color-text-muted: #94a3b8;
+  --r-ui-color-text-tertiary: #576579;
+  --r-ui-color-text-muted: #54657e;
   --r-ui-color-text-inverse: #ffffff;
   /* Default accent when no data-r-ui-accent is present. A selected accent
      overrides this block through the :is(...) rules in r-ui-color-themes.css. */
@@ -86,8 +87,8 @@
 
   --r-ui-color-text-primary: #f9fafb;
   --r-ui-color-text-secondary: #cbd5e1;
-  --r-ui-color-text-tertiary: #94a3b8;
-  --r-ui-color-text-muted: #64748b;
+  --r-ui-color-text-tertiary: #a6b2c4;
+  --r-ui-color-text-muted: #a8b2c0;
   --r-ui-color-text-inverse: #0b0f19;
 }
 
@@ -110,8 +111,8 @@
 
   --r-ui-color-text-primary: #2c251e;
   --r-ui-color-text-secondary: #5c4f42;
-  --r-ui-color-text-tertiary: #877665;
-  --r-ui-color-text-muted: #b5a492;
+  --r-ui-color-text-tertiary: #64574b;
+  --r-ui-color-text-muted: #675746;
   --r-ui-color-text-inverse: #fbf8f2;
   /* Default accent when no data-r-ui-accent is present. A selected accent
      overrides this block through the :is(...) rules in r-ui-color-themes.css. */
@@ -170,8 +171,8 @@
 
   --r-ui-color-text-primary: #0b1220;
   --r-ui-color-text-secondary: #45536a;
-  --r-ui-color-text-tertiary: #64748b;
-  --r-ui-color-text-muted: #9aa8bb;
+  --r-ui-color-text-tertiary: #556377;
+  --r-ui-color-text-muted: #52637a;
   --r-ui-color-text-inverse: #ffffff;
   /* Default accent when no data-r-ui-accent is present. A selected accent
      overrides this block through the :is(...) rules in r-ui-color-themes.css. */
@@ -200,8 +201,8 @@
 
   --r-ui-color-text-primary: #f5f8ff;
   --r-ui-color-text-secondary: #a9b9d3;
-  --r-ui-color-text-tertiary: #7186a3;
-  --r-ui-color-text-muted: #4d5f7a;
+  --r-ui-color-text-tertiary: #8093ad;
+  --r-ui-color-text-muted: #8093af;
   --r-ui-color-text-inverse: #060b16;
 }
 
@@ -224,8 +225,8 @@
 
   --r-ui-color-text-primary: #f2f8f3;
   --r-ui-color-text-secondary: #a7bdad;
-  --r-ui-color-text-tertiary: #6f8c77;
-  --r-ui-color-text-muted: #4c6555;
+  --r-ui-color-text-tertiary: #839d8a;
+  --r-ui-color-text-muted: #7e9e89;
   --r-ui-color-text-inverse: #07110c;
 }
 
@@ -248,8 +249,8 @@
 
   --r-ui-color-text-primary: #0d131b;
   --r-ui-color-text-secondary: #44505f;
-  --r-ui-color-text-tertiary: #63707f;
-  --r-ui-color-text-muted: #98a4b3;
+  --r-ui-color-text-tertiary: #55606d;
+  --r-ui-color-text-muted: #536171;
   --r-ui-color-text-inverse: #ffffff;
   /* Default accent when no data-r-ui-accent is present. A selected accent
      overrides this block through the :is(...) rules in r-ui-color-themes.css. */
@@ -278,8 +279,8 @@
 
   --r-ui-color-text-primary: #231d15;
   --r-ui-color-text-secondary: #574c3c;
-  --r-ui-color-text-tertiary: #7f7360;
-  --r-ui-color-text-muted: #b0a38d;
+  --r-ui-color-text-tertiary: #605749;
+  --r-ui-color-text-muted: #615644;
   --r-ui-color-text-inverse: #fffcf5;
   /* Default accent when no data-r-ui-accent is present. A selected accent
      overrides this block through the :is(...) rules in r-ui-color-themes.css. */
@@ -308,8 +309,8 @@
 
   --r-ui-color-text-primary: #fafafa;
   --r-ui-color-text-secondary: #babac0;
-  --r-ui-color-text-tertiary: #8b8b93;
-  --r-ui-color-text-muted: #62626a;
+  --r-ui-color-text-tertiary: #909097;
+  --r-ui-color-text-muted: #909098;
   --r-ui-color-text-inverse: #0b0b0c;
 }
 

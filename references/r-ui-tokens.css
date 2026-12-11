@@ -1,5 +1,5 @@
 /**
- * r-ui Design Tokens (v4.6.4)
+ * r-ui Design Tokens (v4.6.5)
  * Default Namespace: --r-ui-* (Baseline for greenfield projects)
  * Adaptive Rule: In projects with an existing design system/tokens, map directly to project tokens without forcing --r-ui-*
  * Principles: Zero-Neon, Anti-Heavy Shadows, Crisp Micro-Elevation, W3C Standards
@@ -23,8 +23,8 @@
   /* Typography / Text Colors (Calibrated Contrast) */
   --r-ui-color-text-primary: #f8fafc;
   --r-ui-color-text-secondary: #94a3b8;
-  --r-ui-color-text-tertiary: #64748b;
-  --r-ui-color-text-muted: #475569;
+  --r-ui-color-text-tertiary: #8694a8;
+  --r-ui-color-text-muted: #8494ac;
   --r-ui-color-text-inverse: #090a0f;
 
   /* Accent & Interactive (Calibrated Optical Shades, Zero-Neon) */

@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [4.6.5] - 2026-12-11
+
+### Added
+- `scripts/lighthouse-audit.mjs` (+ runner): Lighthouse gate that serves `references/` over a local HTTP server and audits the showcase in Chrome/Edge for accessibility, best-practices, and SEO (100/100/100 at release). Added to the SKILL release checklist. Note: the in-app preview sandbox cannot load the showcase's parent-folder CSS, so scores must be measured over HTTP or `file://` in a full browser — preview-pane scores are invalid for this page.
+
+### Fixed
+- Theme text tokens raised to the WCAG AA small-text floor: `textTertiary` and `textMuted` now clear 4.5:1 on canvas/surface/elevated/overlay in all 12 canvas themes (20 token values adjusted in the generator, CSS regenerated, default tokens in `r-ui-tokens.css` aligned). The generator gate now enforces 4.5:1 for tertiary and muted on every surface instead of a relaxed 3:1 canvas-only check. SKILL typography doctrine updated: hierarchy below secondary is carried by size/weight/hue, never by dropping small text under 4.5:1.
+- Showcase semantics: meta description added; segmented control buttons carry `role="tab"`/`aria-selected` (synced by JS); combobox panel options carry `role="option"`/`aria-selected` (synced on selection); canvas-theme trigger `aria-label` now contains the visible theme name and stays in sync on selection; dropzone `aria-label` contains the full visible text; number-stepper input has an associated accessible label.
+- Showcase semantic intent colors are theme-kind aware (400-level hues on dark canvases, 700-level on light canvases) via kind-scoped token overrides, and alert titles/destructive button consume the tokens instead of fixed hex — error intent text now clears 4.5:1 on both kind surfaces. Password toggle button background made transparent so its label no longer renders on the UA grey button face.
+- Showcase gained an inline SVG favicon, eliminating the favicon 404 console error that cost the best-practices category its perfect score.
+
 ## [4.6.4] - 2026-12-11
 
 ### Added
